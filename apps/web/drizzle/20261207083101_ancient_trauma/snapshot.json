@@ -1,0 +1,684 @@
+{
+  "type": "diff",
+  "version": "9",
+  "dialect": "postgres",
+  "id": "f7fcf78e-68a8-4e72-acae-4beb292d77e6",
+  "prevIds": [
+    "65bd6f37-6859-4c61-b647-d53fdd83c3a5"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "quiz_content_status"
+      ],
+      "writes": [
+        "s|enum|public.quiz_content_status",
+        "n|enum|public.quiz_content_status",
+        "e|enum|public.quiz_content_status",
+        "n|type|public.quiz_content_status"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "quiz_content_batches"
+      ],
+      "writes": [
+        "s|tbl|public.quiz_content_batches",
+        "n|tbl|public.quiz_content_batches",
+        "e|tbl|public.quiz_content_batches",
+        "n|rel|public.quiz_content_batches",
+        "n|type|public.quiz_content_batches",
+        "n|rel|public.quiz_content_batches_pkey"
+      ],
+      "reads": [
+        "n|sch|public",
+        "n|enum|public.quiz_content_status"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "quiz_listening_questions"
+      ],
+      "writes": [
+        "s|tbl|public.quiz_listening_questions",
+        "n|tbl|public.quiz_listening_questions",
+        "e|tbl|public.quiz_listening_questions",
+        "n|rel|public.quiz_listening_questions",
+        "n|type|public.quiz_listening_questions",
+        "n|rel|public.quiz_listening_questions_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "quiz_content_batches",
+        "quiz_content_batches_status_created_idx"
+      ],
+      "writes": [
+        "s|idx|public.quiz_content_batches_status_created_idx",
+        "n|idx|public.quiz_content_batches_status_created_idx",
+        "e|idx|public.quiz_content_batches_status_created_idx",
+        "n|rel|public.quiz_content_batches_status_created_idx"
+      ],
+      "reads": [
+        "n|tbl|public.quiz_content_batches",
+        "n|sch|public",
+        "n|col|public.quiz_content_batches.status",
+        "n|col|public.quiz_content_batches.created_at"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "quiz_listening_questions",
+        "quiz_listening_scenario_key_unique"
+      ],
+      "writes": [
+        "s|idx|public.quiz_listening_scenario_key_unique",
+        "n|idx|public.quiz_listening_scenario_key_unique",
+        "e|idx|public.quiz_listening_scenario_key_unique",
+        "n|rel|public.quiz_listening_scenario_key_unique"
+      ],
+      "reads": [
+        "n|tbl|public.quiz_listening_questions",
+        "n|sch|public",
+        "n|col|public.quiz_listening_questions.scenario_slug",
+        "n|col|public.quiz_listening_questions.question_key"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "quiz_listening_questions",
+        "quiz_listening_batch_sort_idx"
+      ],
+      "writes": [
+        "s|idx|public.quiz_listening_batch_sort_idx",
+        "n|idx|public.quiz_listening_batch_sort_idx",
+        "e|idx|public.quiz_listening_batch_sort_idx",
+        "n|rel|public.quiz_listening_batch_sort_idx"
+      ],
+      "reads": [
+        "n|tbl|public.quiz_listening_questions",
+        "n|sch|public",
+        "n|col|public.quiz_listening_questions.batch_id",
+        "n|col|public.quiz_listening_questions.sort_order"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "quiz_listening_questions",
+        "quiz_listening_audio_idx"
+      ],
+      "writes": [
+        "s|idx|public.quiz_listening_audio_idx",
+        "n|idx|public.quiz_listening_audio_idx",
+        "e|idx|public.quiz_listening_audio_idx",
+        "n|rel|public.quiz_listening_audio_idx"
+      ],
+      "reads": [
+        "n|tbl|public.quiz_listening_questions",
+        "n|sch|public",
+        "n|col|public.quiz_listening_questions.audio_asset_id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "quiz_listening_questions"
+      ],
+      "writes": [
+        "s|fk|public.quiz_listening_questions.quiz_listening_questions_batch_id_quiz_content_batches_id_fkey",
+        "n|fk|public.quiz_listening_questions.quiz_listening_questions_batch_id_quiz_content_batches_id_fkey",
+        "e|fk|public.quiz_listening_questions.quiz_listening_questions_batch_id_quiz_content_batches_id_fkey",
+        "n|con|public.quiz_listening_questions.quiz_listening_questions_batch_id_quiz_content_batches_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.quiz_listening_questions",
+        "n|sch|public",
+        "n|tbl|public.quiz_content_batches",
+        "n|sch|public",
+        "n|col|public.quiz_listening_questions.batch_id",
+        "n|col|public.quiz_content_batches.id",
+        "e|uniqueness|public.quiz_content_batches.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "quiz_listening_questions"
+      ],
+      "writes": [
+        "s|fk|public.quiz_listening_questions.quiz_listening_questions_audio_asset_id_audio_assets_id_fkey",
+        "n|fk|public.quiz_listening_questions.quiz_listening_questions_audio_asset_id_audio_assets_id_fkey",
+        "e|fk|public.quiz_listening_questions.quiz_listening_questions_audio_asset_id_audio_assets_id_fkey",
+        "n|con|public.quiz_listening_questions.quiz_listening_questions_audio_asset_id_audio_assets_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.quiz_listening_questions",
+        "n|sch|public",
+        "n|tbl|public.audio_assets",
+        "n|sch|public",
+        "n|col|public.quiz_listening_questions.audio_asset_id",
+        "n|col|public.audio_assets.id",
+        "e|uniqueness|public.audio_assets.id"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "quiz_content_batches",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "quiz_listening_questions",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "quiz_content_status",
+        "values": [
+          "draft",
+          "published",
+          "unpublished"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "quiz_content_batches",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "quiz_content_batches",
+        "name": "workbook_name",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "quiz_content_batches",
+        "name": "created_by_email",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "quiz_content_batches",
+        "name": "status",
+        "type": "quiz_content_status",
+        "typeSchema": "public",
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'draft'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "quiz_content_batches",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "quiz_content_batches",
+        "name": "published_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "quiz_listening_questions",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "quiz_listening_questions",
+        "name": "batch_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "quiz_listening_questions",
+        "name": "scenario_slug",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "quiz_listening_questions",
+        "name": "question_key",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "quiz_listening_questions",
+        "name": "prompt",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "quiz_listening_questions",
+        "name": "correct_answer",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "quiz_listening_questions",
+        "name": "accepted_answers",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 1,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "quiz_listening_questions",
+        "name": "audio_filename",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "quiz_listening_questions",
+        "name": "audio_asset_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "quiz_listening_questions",
+        "name": "sort_order",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "quiz_listening_questions",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "quiz_content_batches",
+        "name": "quiz_content_batches_status_created_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "status",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "created_at",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "quiz_listening_questions",
+        "name": "quiz_listening_scenario_key_unique",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "scenario_slug",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "question_key",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "quiz_listening_questions",
+        "name": "quiz_listening_batch_sort_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "batch_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "sort_order",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "quiz_listening_questions",
+        "name": "quiz_listening_audio_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "audio_asset_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "quiz_listening_questions",
+        "name": "quiz_listening_questions_batch_id_quiz_content_batches_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "batch_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "quiz_content_batches",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "quiz_listening_questions",
+        "name": "quiz_listening_questions_audio_asset_id_audio_assets_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "audio_asset_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "audio_assets",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "SET NULL",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "quiz_content_batches",
+        "name": "quiz_content_batches_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "quiz_listening_questions",
+        "name": "quiz_listening_questions_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    }
+  ]
+}

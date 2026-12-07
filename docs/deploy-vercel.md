@@ -13,6 +13,7 @@ This repo is a monorepo. The app to deploy is `apps/web` (Next.js 16).
 ## 2) Environment variables
 
 Set variables from `apps/web/.env.example` in:
+
 - Preview
 - Production
 
@@ -25,6 +26,13 @@ Minimum required for current functionality:
 - For OpenAI mode:
   - `OPENAI_API_KEY` (or `GPT_API_KEY`)
 - `VOCHAI_API_KEY` (or `VOCHAI_TOKEN`)
+
+To enable the Content Studio, also configure `NEON_AUTH_BASE_URL`,
+`NEON_AUTH_COOKIE_SECRET`, `CONTENT_EDITOR_EMAILS`,
+`AZURE_STORAGE_CONNECTION_STRING`, and `AZURE_STORAGE_CONTAINER`. Apply the
+content schema migration before publishing listening questions. See
+[Content Studio handoff](./content-studio.md) for the setup and verification
+steps.
 
 Recommended defaults:
 

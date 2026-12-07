@@ -17,6 +17,12 @@
     "AZURE_STORAGE_CONNECTION_STRING",
     "AZURE_STORAGE_CONTAINER"
   ],
+  "globalPassThroughEnv": [
+    "DATABASE_URL_UNPOOLED",
+    "NEON_AUTH_BASE_URL",
+    "NEON_AUTH_COOKIE_SECRET",
+    "CONTENT_EDITOR_EMAILS"
+  ],
   "ui": "tui",
   "tasks": {
     "build": {

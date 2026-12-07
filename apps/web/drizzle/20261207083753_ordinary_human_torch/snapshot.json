@@ -1,0 +1,101 @@
+{
+  "type": "diff",
+  "version": "9",
+  "dialect": "postgres",
+  "id": "010bde61-b93e-4bbd-bba9-3b5bf3e37776",
+  "prevIds": [
+    "f7fcf78e-68a8-4e72-acae-4beb292d77e6"
+  ],
+  "footprints": [
+    {
+      "statementType": "drop_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "quiz_listening_questions",
+        "quiz_listening_scenario_key_unique"
+      ],
+      "writes": [
+        "s|idx|public.quiz_listening_scenario_key_unique",
+        "n|idx|public.quiz_listening_scenario_key_unique",
+        "e|idx|public.quiz_listening_scenario_key_unique",
+        "n|rel|public.quiz_listening_scenario_key_unique"
+      ],
+      "reads": [
+        "n|tbl|public.quiz_listening_questions",
+        "n|sch|public",
+        "e|col|public.quiz_listening_questions.scenario_slug",
+        "e|col|public.quiz_listening_questions.question_key"
+      ],
+      "sharedWrites": [
+        "e|uniqueness|public.quiz_listening_questions.question_key.scenario_slug"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "quiz_listening_questions",
+        "quiz_listening_batch_scenario_key_unique"
+      ],
+      "writes": [
+        "s|idx|public.quiz_listening_batch_scenario_key_unique",
+        "n|idx|public.quiz_listening_batch_scenario_key_unique",
+        "e|idx|public.quiz_listening_batch_scenario_key_unique",
+        "n|rel|public.quiz_listening_batch_scenario_key_unique"
+      ],
+      "reads": [
+        "n|tbl|public.quiz_listening_questions",
+        "n|sch|public",
+        "n|col|public.quiz_listening_questions.batch_id",
+        "n|col|public.quiz_listening_questions.scenario_slug",
+        "n|col|public.quiz_listening_questions.question_key"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "quiz_listening_questions",
+        "name": "quiz_listening_batch_scenario_key_unique",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "batch_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "scenario_slug",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "question_key",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"quiz_listening_scenario_key_unique\"]"
+    }
+  ]
+}

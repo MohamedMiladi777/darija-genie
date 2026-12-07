@@ -1,0 +1,2 @@
+DROP INDEX "quiz_listening_scenario_key_unique";--> statement-breakpoint
+CREATE UNIQUE INDEX "quiz_listening_batch_scenario_key_unique" ON "quiz_listening_questions" ("batch_id","scenario_slug","question_key");

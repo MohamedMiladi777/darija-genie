@@ -9,7 +9,7 @@ import {
   timestamp,
   uniqueIndex,
   uuid,
-} from "drizzle-orm/pg-core";
+} from "drizzle-orm/pg-core"
 
 /**
  * Content model for Darija Genie.
@@ -23,12 +23,18 @@ export const audioKindEnum = pgEnum("audio_kind", [
   "vocab", // single-term pronunciation clip
   "grammar", // example sentence / grammar drill audio
   "dialogue", // longer conversation audio
-]);
+])
 
 export const vocabularyAudioRoleEnum = pgEnum("vocabulary_audio_role", [
   "pronunciation", // how to say the term itself
   "example", // clip of the example sentence
-]);
+])
+
+export const quizContentStatusEnum = pgEnum("quiz_content_status", [
+  "draft",
+  "published",
+  "unpublished",
+])
 
 export const lessons = pgTable(
   "lessons",
@@ -39,11 +45,15 @@ export const lessons = pgTable(
     // beginner | intermediate | advanced
     level: text("level").notNull().default("beginner"),
     sortOrder: integer("sort_order").notNull().default(0),
-    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
-    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
   },
-  (table) => [uniqueIndex("lessons_slug_unique").on(table.slug)],
-);
+  (table) => [uniqueIndex("lessons_slug_unique").on(table.slug)]
+)
 
 export const grammarPoints = pgTable(
   "grammar_points",
@@ -56,23 +66,27 @@ export const grammarPoints = pgTable(
     explanation: text("explanation").notNull(),
     sortOrder: integer("sort_order").notNull().default(0),
   },
-  (table) => [index("grammar_points_lesson_idx").on(table.lessonId)],
-);
+  (table) => [index("grammar_points_lesson_idx").on(table.lessonId)]
+)
 
 export const vocabulary = pgTable(
   "vocabulary",
   {
     id: uuid("id").defaultRandom().primaryKey(),
-    lessonId: uuid("lesson_id").references(() => lessons.id, { onDelete: "set null" }),
+    lessonId: uuid("lesson_id").references(() => lessons.id, {
+      onDelete: "set null",
+    }),
     // Darija term as written (Arabic script)
     term: text("term").notNull(),
     translation: text("translation").notNull(),
     transliteration: text("transliteration"),
     notes: text("notes"),
-    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
   },
-  (table) => [index("vocabulary_lesson_idx").on(table.lessonId)],
-);
+  (table) => [index("vocabulary_lesson_idx").on(table.lessonId)]
+)
 
 export const examples = pgTable(
   "examples",
@@ -85,8 +99,8 @@ export const examples = pgTable(
     translation: text("translation").notNull(),
     sortOrder: integer("sort_order").notNull().default(0),
   },
-  (table) => [index("examples_vocabulary_idx").on(table.vocabularyId)],
-);
+  (table) => [index("examples_vocabulary_idx").on(table.vocabularyId)]
+)
 
 /**
  * One row per audio file in Azure Blob Storage.
@@ -104,12 +118,17 @@ export const audioAssets = pgTable(
     contentType: text("content_type"),
     durationSeconds: real("duration_seconds"),
     transcript: text("transcript"),
-    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
   },
   (table) => [
-    uniqueIndex("audio_assets_container_key_unique").on(table.container, table.storageKey),
-  ],
-);
+    uniqueIndex("audio_assets_container_key_unique").on(
+      table.container,
+      table.storageKey
+    ),
+  ]
+)
 
 /** Links vocabulary terms to their audio clips (a clip can be reused by terms). */
 export const vocabularyAudio = pgTable(
@@ -124,10 +143,65 @@ export const vocabularyAudio = pgTable(
     role: vocabularyAudioRoleEnum("role").notNull().default("pronunciation"),
   },
   (table) => [
-    primaryKey({ columns: [table.vocabularyId, table.audioAssetId, table.role] }),
+    primaryKey({
+      columns: [table.vocabularyId, table.audioAssetId, table.role],
+    }),
     index("vocabulary_audio_audio_idx").on(table.audioAssetId),
-  ],
-);
+  ]
+)
+
+/** Excel-imported listening quiz batches and their question rows. */
+export const quizContentBatches = pgTable(
+  "quiz_content_batches",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    workbookName: text("workbook_name").notNull(),
+    createdByEmail: text("created_by_email").notNull(),
+    status: quizContentStatusEnum("status").notNull().default("draft"),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+    publishedAt: timestamp("published_at", { withTimezone: true }),
+  },
+  (table) => [
+    index("quiz_content_batches_status_created_idx").on(
+      table.status,
+      table.createdAt
+    ),
+  ]
+)
+
+export const quizListeningQuestions = pgTable(
+  "quiz_listening_questions",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    batchId: uuid("batch_id")
+      .notNull()
+      .references(() => quizContentBatches.id, { onDelete: "cascade" }),
+    scenarioSlug: text("scenario_slug").notNull(),
+    questionKey: text("question_key").notNull(),
+    prompt: text("prompt").notNull(),
+    correctAnswer: text("correct_answer").notNull(),
+    acceptedAnswers: text("accepted_answers").array().notNull(),
+    audioFilename: text("audio_filename").notNull(),
+    audioAssetId: uuid("audio_asset_id").references(() => audioAssets.id, {
+      onDelete: "set null",
+    }),
+    sortOrder: integer("sort_order").notNull().default(0),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+  },
+  (table) => [
+    uniqueIndex("quiz_listening_batch_scenario_key_unique").on(
+      table.batchId,
+      table.scenarioSlug,
+      table.questionKey
+    ),
+    index("quiz_listening_batch_sort_idx").on(table.batchId, table.sortOrder),
+    index("quiz_listening_audio_idx").on(table.audioAssetId),
+  ]
+)
 
 /**
  * Value banks: the authored vocabulary a scenario may draw from.
@@ -146,7 +220,7 @@ export const valueItemKindEnum = pgEnum("value_item_kind", [
   "vocab",
   "instruction",
   "intent",
-]);
+])
 
 export const valuePools = pgTable(
   "value_pools",
@@ -159,12 +233,17 @@ export const valuePools = pgTable(
     slot: text("slot").notNull(),
     label: text("label").notNull(),
     sortOrder: integer("sort_order").notNull().default(0),
-    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
   },
   (table) => [
-    uniqueIndex("value_pools_scenario_key_unique").on(table.scenarioSlug, table.key),
-  ],
-);
+    uniqueIndex("value_pools_scenario_key_unique").on(
+      table.scenarioSlug,
+      table.key
+    ),
+  ]
+)
 
 export const valueItems = pgTable(
   "value_items",
@@ -181,21 +260,25 @@ export const valueItems = pgTable(
     english: text("english"),
     transliteration: text("transliteration"),
     sortOrder: integer("sort_order").notNull().default(0),
-    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
   },
   (table) => [
     uniqueIndex("value_items_pool_key_unique").on(table.poolId, table.itemKey),
     index("value_items_pool_idx").on(table.poolId),
-  ],
-);
+  ]
+)
 
-export type Lesson = typeof lessons.$inferSelect;
-export type NewLesson = typeof lessons.$inferInsert;
-export type GrammarPoint = typeof grammarPoints.$inferSelect;
-export type VocabularyItem = typeof vocabulary.$inferSelect;
-export type Example = typeof examples.$inferSelect;
-export type AudioAsset = typeof audioAssets.$inferSelect;
-export type ValuePool = typeof valuePools.$inferSelect;
-export type NewValuePool = typeof valuePools.$inferInsert;
-export type ValueItem = typeof valueItems.$inferSelect;
-export type NewValueItem = typeof valueItems.$inferInsert;
+export type Lesson = typeof lessons.$inferSelect
+export type NewLesson = typeof lessons.$inferInsert
+export type GrammarPoint = typeof grammarPoints.$inferSelect
+export type VocabularyItem = typeof vocabulary.$inferSelect
+export type Example = typeof examples.$inferSelect
+export type AudioAsset = typeof audioAssets.$inferSelect
+export type ValuePool = typeof valuePools.$inferSelect
+export type NewValuePool = typeof valuePools.$inferInsert
+export type ValueItem = typeof valueItems.$inferSelect
+export type NewValueItem = typeof valueItems.$inferInsert
+export type QuizContentBatch = typeof quizContentBatches.$inferSelect
+export type QuizListeningQuestion = typeof quizListeningQuestions.$inferSelect
