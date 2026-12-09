@@ -1,38 +1,51 @@
-import { ViewTransition } from "react"
-import LogoMark from "@/components/assets/logo"
+import type { Metadata } from "next"
 import Link from "next/link"
+import { ViewTransition } from "react"
+
+import {
+  ChefchaouenScene,
+  PaintedLettering,
+  PaintEdge,
+} from "@/components/assets/chefchaouen"
+import LogoMark from "@/components/assets/logo"
+import { OnboardingShell } from "@/components/onboarding-shell"
 import { buttonVariants } from "@workspace/ui/components/button"
 
-import { OnboardingShell } from "@/components/onboarding-shell"
+export const metadata: Metadata = { title: "Welcome" }
 
-function MainContent() {
+/**
+ * Light mode centres the logo and copy on a plain page. Dark mode turns the
+ * same two blocks into a painted wall: the logo sits on the Chefchaouen scene
+ * and the copy on the brighter coat of paint, stacked in portrait and side by
+ * side in landscape.
+ */
+export default function WelcomeScreen(): React.JSX.Element {
   return (
-    <OnboardingShell>
-      <div className="flex flex-col items-center justify-center rounded-lg px-8 py-3">
-        <div className="text-base leading-6 font-medium">
-          <ViewTransition name="darija-genie-logo" share="logo-morph">
-            <LogoMark
-              className="h-[clamp(8rem,26dvh,16rem)] w-auto max-w-full"
-              priority
-            />
-          </ViewTransition>
-        </div>
+    <OnboardingShell className="theme-chefchaouen dark:items-stretch dark:gap-0 dark:self-stretch dark:bg-background dark:p-0 dark:portrait:flex-col dark:landscape:flex-row">
+      <div className="relative isolate flex flex-col items-center justify-center px-8 py-3 dark:flex-1 dark:items-start dark:justify-start dark:p-6 dark:lg:landscape:p-12">
+        <ChefchaouenScene className="-z-10 hidden dark:block" />
+        <ViewTransition name="darija-genie-logo" share="logo-morph">
+          <LogoMark
+            className="h-[clamp(8rem,26dvh,16rem)] w-auto max-w-full dark:h-[clamp(4.5rem,20dvh-2.5rem,10rem)]"
+            priority
+          />
+        </ViewTransition>
       </div>
-      <div className="flex w-full max-w-96 flex-col gap-6 lg:items-start">
-        <h1 className="w-full text-center font-sans text-3xl leading-10 font-bold tracking-tight text-balance text-foreground lg:text-left">
+      <div className="relative flex w-full max-w-96 flex-col gap-6 lg:items-start dark:@container dark:max-w-none dark:items-stretch dark:gap-4 dark:bg-(--wall-paint) dark:px-6 dark:pt-4 dark:pb-8 dark:landscape:flex-1 dark:landscape:justify-center dark:lg:landscape:px-16">
+        <PaintEdge className="hidden text-(--wall-paint) dark:portrait:block" />
+        <PaintedLettering className="hidden dark:block" />
+        <h1 className="w-full text-center font-sans text-3xl leading-10 font-bold tracking-tight text-balance text-foreground lg:text-left dark:text-left dark:text-[clamp(1.5rem,0.75rem+4vw,2rem)] dark:leading-tight">
           Learn Moroccan Darija with DarijaGenie
         </h1>
-        <p className="text-center font-sans text-lg leading-7 font-normal text-pretty text-foreground/80 lg:text-left">
-          A Darija Friendly learning platform to enhance your listening and
-          reading skills.
+        <p className="text-center font-sans text-lg leading-7 font-normal text-pretty text-muted-foreground lg:text-left dark:text-left">
+          A friendly way to build your Darija listening and reading skills.
         </p>
-        <div className="flex flex-col items-center lg:items-start">
+        <div className="flex flex-col items-center lg:items-start dark:items-stretch dark:sm:items-start">
           <Link
             href="/onboarding/step-3"
             className={buttonVariants({
-              variant: "default",
               size: "lg",
-              className: "bg-sky-950 text-white",
+              className: "h-auto min-h-12 px-7 py-3",
             })}
           >
             Get Started
@@ -41,8 +54,4 @@ function MainContent() {
       </div>
     </OnboardingShell>
   )
-}
-
-export default function WelcomeScreen() {
-  return <MainContent />
 }

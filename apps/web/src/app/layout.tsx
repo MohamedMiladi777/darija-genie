@@ -1,16 +1,20 @@
 import { Geist_Mono, Nunito, Noto_Sans_Arabic } from "next/font/google"
-import type { Viewport } from "next"
+import type { Metadata, Viewport } from "next"
 
 import "@workspace/ui/globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import { cn } from "@workspace/ui/lib/utils"
 
-// Shared components are coded here
+export const metadata: Metadata = {
+  title: { template: "%s | Darija Genie", default: "Darija Genie" },
+  description: "Learn Moroccan Darija through everyday conversations.",
+}
 
 export const viewport: Viewport & { viewportFit: "cover" } = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
+  colorScheme: "light dark",
 }
 
 // Nunito is a friendly, rounded, highly legible Latin UI font. Keep one

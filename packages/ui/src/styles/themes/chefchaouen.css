@@ -1,0 +1,15 @@
+/*
+ * Dark palette inspired by Chefchaouen's blue walls. It only overrides the
+ * shared semantic tokens, so any component inside `.theme-chefchaouen` adopts
+ * it in dark mode. Light mode keeps the default palette.
+ */
+.dark .theme-chefchaouen {
+  --background: #121b47;
+  --foreground: #f7f9ff;
+  --muted-foreground: #e6ecff;
+  --primary: #f0f4ff;
+  --primary-foreground: #16307f;
+  --ring: #f0f4ff;
+  /* Brighter lower coat of paint, for panels on top of the background. */
+  --wall-paint: #2448b8;
+}

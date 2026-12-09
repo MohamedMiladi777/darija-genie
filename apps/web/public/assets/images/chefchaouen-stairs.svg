@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="336" viewBox="0 150 390 336">
+  <defs>
+    <g id="leaf">
+      <path d="M0 0C10 -14 26 -10 33 0C26 10 10 14 0 0Z" />
+      <path d="M4 0H26" stroke="#121b47" opacity=".35" />
+    </g>
+    <!-- Petals take the fill of whoever uses them; "color" holds the second shade. -->
+    <g id="bloom">
+      <ellipse cy="-5" rx="3.7" ry="4.5" />
+      <ellipse cy="-5" rx="3.7" ry="4.5" transform="rotate(72)" />
+      <ellipse cy="-5" rx="3.7" ry="4.5" transform="rotate(144)" />
+      <ellipse cy="-5" rx="3.7" ry="4.5" transform="rotate(216)" />
+      <ellipse cy="-5" rx="3.7" ry="4.5" transform="rotate(288)" />
+      <circle r="2.1" fill="#ffe9b0" />
+    </g>
+    <ellipse id="shadow" cx="3" rx="25" ry="6" fill="#0a1030" opacity=".45" />
+    <g id="tall">
+      <use href="#leaf" fill="#2a7150" transform="translate(0 -30) rotate(-150) scale(1.09)" />
+      <use href="#leaf" fill="#37895f" transform="translate(0 -30) rotate(-135) scale(1.30)" />
+      <use href="#leaf" fill="#215c43" transform="translate(0 -30) rotate(-120) scale(1.09)" />
+      <use href="#leaf" fill="#2a7150" transform="translate(0 -30) rotate(-105) scale(1.30)" />
+      <use href="#leaf" fill="#37895f" transform="translate(0 -30) rotate(-90) scale(1.09)" />
+      <use href="#leaf" fill="#215c43" transform="translate(0 -30) rotate(-75) scale(1.30)" />
+      <use href="#leaf" fill="#2a7150" transform="translate(0 -30) rotate(-60) scale(1.09)" />
+      <use href="#leaf" fill="#37895f" transform="translate(0 -30) rotate(-45) scale(1.30)" />
+      <use href="#leaf" fill="#215c43" transform="translate(0 -30) rotate(-30) scale(1.09)" />
+      <use href="#bloom" transform="translate(-16 -62) scale(1.00)" />
+      <use href="#bloom" fill="currentColor" transform="translate(4 -74) scale(1.00)" />
+      <use href="#bloom" transform="translate(20 -58) scale(1.00)" />
+      <use href="#bloom" fill="currentColor" transform="translate(-4 -54) scale(1.00)" />
+      <use href="#bloom" transform="translate(12 -46) scale(1.00)" />
+    </g>
+    <g id="bush">
+      <circle cx="-15" cy="-42" r="14" fill="#2a7150" />
+      <circle cx="14" cy="-43" r="15" fill="#37895f" />
+      <circle cx="0" cy="-54" r="16" fill="#2a7150" />
+      <circle cx="0" cy="-38" r="15" fill="#215c43" />
+      <use href="#bloom" transform="translate(-18 -46) scale(0.81)" />
+      <use href="#bloom" fill="currentColor" transform="translate(-4 -60) scale(0.81)" />
+      <use href="#bloom" transform="translate(12 -52) scale(0.81)" />
+      <use href="#bloom" fill="currentColor" transform="translate(20 -40) scale(0.81)" />
+      <use href="#bloom" transform="translate(-6 -42) scale(0.81)" />
+      <use href="#bloom" fill="currentColor" transform="translate(6 -36) scale(0.81)" />
+    </g>
+    <g id="fern">
+      <use href="#leaf" fill="#2a7150" transform="translate(0 -29) rotate(-165) scale(1.27)" />
+      <use href="#leaf" fill="#37895f" transform="translate(0 -29) rotate(-150) scale(0.91)" />
+      <use href="#leaf" fill="#215c43" transform="translate(0 -29) rotate(-135) scale(1.27)" />
+      <use href="#leaf" fill="#2a7150" transform="translate(0 -29) rotate(-120) scale(0.91)" />
+      <use href="#leaf" fill="#37895f" transform="translate(0 -29) rotate(-105) scale(1.27)" />
+      <use href="#leaf" fill="#215c43" transform="translate(0 -29) rotate(-90) scale(0.91)" />
+      <use href="#leaf" fill="#2a7150" transform="translate(0 -29) rotate(-75) scale(1.27)" />
+      <use href="#leaf" fill="#37895f" transform="translate(0 -29) rotate(-60) scale(0.91)" />
+      <use href="#leaf" fill="#215c43" transform="translate(0 -29) rotate(-45) scale(1.27)" />
+      <use href="#leaf" fill="#2a7150" transform="translate(0 -29) rotate(-30) scale(0.91)" />
+      <use href="#leaf" fill="#37895f" transform="translate(0 -29) rotate(-15) scale(1.27)" />
+    </g>
+    <g id="pot-terracotta">
+      <path d="M-17 -27H17L12 -1Q0 3 -12 -1Z" fill="#c4633f" />
+      <path d="M6 -27H17L12 -1Q8 1 4 1Z" fill="#0f1840" opacity=".2" />
+      <rect x="-20" y="-33" width="40" height="8" rx="2" fill="#dd7d57" />
+    </g>
+    <g id="pot-white">
+      <path d="M-17 -27H17L12 -1Q0 3 -12 -1Z" fill="#e9eefc" />
+      <path d="M6 -27H17L12 -1Q8 1 4 1Z" fill="#0f1840" opacity=".2" />
+      <rect x="-20" y="-33" width="40" height="8" rx="2" fill="#fff" />
+    </g>
+    <g id="pot-blue">
+      <path d="M-17 -27H17L12 -1Q0 3 -12 -1Z" fill="#2f6fd6" />
+      <path d="M6 -27H17L12 -1Q8 1 4 1Z" fill="#0f1840" opacity=".2" />
+      <rect x="-20" y="-33" width="40" height="8" rx="2" fill="#5b93ea" />
+    </g>
+  </defs>
+
+  <g id="walls">
+    <path d="M0 150L138 214V500H0Z" fill="#1a2a6c" />
+    <path d="M390 150L252 214V500H390Z" fill="#17255f" />
+    <path d="M0 306L138 262V500H0Z" fill="#2443a6" />
+    <path d="M390 306L252 262V500H390Z" fill="#203c96" />
+    <path d="M138 190H252V302H138Z" fill="#16225a" />
+  </g>
+
+  <g id="door">
+    <path d="M164 294V239A31 31 0 0 1 226 239V294Z" fill="#8fa9ee" />
+    <path d="M171 294V240A24 24 0 0 1 219 240V294Z" fill="#1f8f9c" />
+    <path d="M195 216V294" stroke="#0d4d58" stroke-width="1.5" />
+    <path d="M179 244V281M187 244V281M203 244V281M211 244V281" stroke="#0d4d58" stroke-width="3" stroke-linecap="round" stroke-dasharray="0 12" />
+  </g>
+
+  <!-- Steps run from the door down to the viewer, each with its two plants. -->
+  <g>
+    <path d="M149 294H241L251 301H139Z" fill="#7896ea" />
+    <rect x="139" y="301" width="112" height="10" fill="#2e4eb8" />
+  </g>
+  <g>
+    <path d="M139 311H251L265.5 320H124.5Z" fill="#7896ea" />
+    <rect x="124.5" y="320" width="141" height="14.6" fill="#3456c4" />
+    <g transform="translate(137.7 318) scale(0.54)" fill="#f06aa8" color="#e0408c"><use href="#shadow" /><use href="#bush" /><use href="#pot-terracotta" /></g>
+    <g transform="translate(252.3 318) scale(0.54)"><use href="#shadow" /><use href="#fern" /><use href="#pot-blue" /></g>
+  </g>
+  <g>
+    <path d="M124.5 334.6H265.5L284.5 345.6H105.5Z" fill="#7896ea" />
+    <rect x="105.5" y="345.6" width="179" height="19.2" fill="#2e4eb8" />
+    <g transform="translate(120.7 343.6) scale(0.66)"><use href="#shadow" /><use href="#fern" /><use href="#pot-white" /></g>
+    <g transform="translate(269.3 343.6) scale(0.66)" fill="#ee5a52" color="#f06aa8"><use href="#shadow" /><use href="#tall" /><use href="#pot-terracotta" /></g>
+  </g>
+  <g>
+    <path d="M105.5 364.8H284.5L308 377.8H82Z" fill="#7896ea" />
+    <rect x="82" y="377.8" width="226" height="23.8" fill="#3456c4" />
+    <g transform="translate(99.3 375.8) scale(0.78)" fill="#ee5a52" color="#f06aa8"><use href="#shadow" /><use href="#tall" /><use href="#pot-blue" /></g>
+    <g transform="translate(290.7 375.8) scale(0.78)" fill="#e0408c" color="#f06aa8"><use href="#shadow" /><use href="#bush" /><use href="#pot-white" /></g>
+  </g>
+  <g>
+    <path d="M82 401.6H308L336 416.6H54Z" fill="#7896ea" />
+    <rect x="54" y="416.6" width="282" height="28.4" fill="#2e4eb8" />
+    <g transform="translate(73.3 414.6) scale(0.90)" fill="#fff5f0" color="#f06aa8"><use href="#shadow" /><use href="#bush" /><use href="#pot-terracotta" /></g>
+    <g transform="translate(316.7 414.6) scale(0.90)"><use href="#shadow" /><use href="#fern" /><use href="#pot-terracotta" /></g>
+  </g>
+  <g>
+    <path d="M54 445H336L368.5 462H21.5Z" fill="#7896ea" />
+    <rect x="21.5" y="462" width="347" height="33" fill="#3456c4" />
+    <g transform="translate(42.8 460) scale(1.02)"><use href="#shadow" /><use href="#fern" /><use href="#pot-white" /></g>
+    <g transform="translate(347.2 460) scale(1.02)" fill="#f06aa8" color="#e0408c"><use href="#shadow" /><use href="#tall" /><use href="#pot-blue" /></g>
+  </g>
+</svg>
