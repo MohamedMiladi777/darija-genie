@@ -17,6 +17,7 @@
     "AZURE_STORAGE_CONNECTION_STRING",
     "AZURE_STORAGE_CONTAINER"
   ],
+  "globalPassThroughEnv": ["CI"],
   "ui": "tui",
   "tasks": {
     "build": {
