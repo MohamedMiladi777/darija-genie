@@ -18,7 +18,8 @@ export default function LogoMark({
         alt="Darija Genie Logo"
         width={500}
         height={440}
-        priority={priority}
+        loading={priority ? "eager" : "lazy"}
+        fetchPriority={priority ? "high" : undefined}
         className={`${className} dark:hidden`}
       />
       <Image
@@ -26,7 +27,8 @@ export default function LogoMark({
         alt="Darija Genie Logo"
         width={500}
         height={440}
-        priority={priority}
+        // Lazy images that are display: none are never downloaded.
+        loading="lazy"
         className={`${className} hidden dark:block`}
       />
     </div>

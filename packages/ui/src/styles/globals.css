@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
+@import "./themes/chefchaouen.css";
 
 @custom-variant dark (&:is(.dark *));
 @source "../../../apps/*/src/**/*.{ts,tsx}";
@@ -39,6 +40,13 @@
     --color-input: var(--input);
     --color-border: var(--border);
     --color-destructive: var(--destructive);
+    --color-link: var(--link);
+    --color-info: var(--info);
+    --color-info-foreground: var(--info-foreground);
+    --color-success: var(--success);
+    --color-success-foreground: var(--success-foreground);
+    --color-danger: var(--danger);
+    --color-danger-foreground: var(--danger-foreground);
     --color-accent-foreground: var(--accent-foreground);
     --color-accent: var(--accent);
     --color-muted-foreground: var(--muted-foreground);
@@ -65,6 +73,8 @@
 }
 
 :root {
+    /* next-themes also sets this inline; declaring it here covers first paint. */
+    color-scheme: light;
     /* Backward-compatible font aliases: all Latin UI copy uses Nunito. */
     --font-inter: var(--font-sans);
     --font-lato: var(--font-sans);
@@ -73,33 +83,41 @@
     --border-radii-absolute-radius-infinite: 9999px;
     --border-radii-rounded-full: var(--border-radii-absolute-radius-infinite);
     --border-radii-rounded-lg: var(--border-radii-absolute-radius-8);
+    /* Brand cream: the only surface colour without a Tailwind equivalent. */
     --background: #f2efe4;
-    --foreground: #162456;
-    --card: #ffffff;
-    --card-foreground: #162456;
-    --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.145 0 0);
-    --primary: oklch(0.205 0 0);
-    --primary-foreground: oklch(0.985 0 0);
-    --secondary: oklch(0.97 0 0);
-    --secondary-foreground: oklch(0.205 0 0);
+    --foreground: var(--color-blue-950);
+    --card: var(--color-white);
+    --card-foreground: var(--color-blue-950);
+    --popover: var(--color-white);
+    --popover-foreground: var(--color-blue-950);
+    --primary: var(--color-blue-950);
+    --primary-foreground: var(--color-neutral-50);
+    --secondary: var(--color-neutral-100);
+    --secondary-foreground: var(--color-neutral-900);
     --muted: #f8f6ef;
-    --muted-foreground: #79716b;
-    --accent: oklch(0.97 0 0);
-    --accent-foreground: oklch(0.205 0 0);
-    --destructive: oklch(0.577 0.245 27.325);
-    --border: #e5e5e5;
-    --input: #e5e5e5;
-    --ring: oklch(0.708 0 0);
+    --muted-foreground: var(--color-stone-600);
+    --accent: var(--color-neutral-100);
+    --accent-foreground: var(--color-neutral-900);
+    --destructive: var(--color-red-600);
+    --link: var(--color-blue-800);
+    --info: var(--color-indigo-100);
+    --info-foreground: var(--color-blue-800);
+    --success: var(--color-emerald-50);
+    --success-foreground: var(--color-emerald-900);
+    --danger: var(--color-red-50);
+    --danger-foreground: var(--color-red-800);
+    --border: var(--color-neutral-200);
+    --input: var(--color-neutral-300);
+    --ring: var(--color-blue-700);
     --chart-1: oklch(0.87 0 0);
     --chart-2: oklch(0.556 0 0);
     --chart-3: oklch(0.439 0 0);
     --chart-4: oklch(0.371 0 0);
     --chart-5: oklch(0.269 0 0);
     --radius: 0.625rem;
-    --sidebar: #162456;
+    --sidebar: var(--color-blue-950);
     --sidebar-foreground: #f2efe4;
-    --sidebar-primary: #193cb8;
+    --sidebar-primary: var(--color-blue-800);
     --sidebar-primary-foreground: #f2efe4;
     --sidebar-accent: rgb(255 255 255 / 8%);
     --sidebar-accent-foreground: #f2efe4;
@@ -171,6 +189,13 @@
     --accent: #373329;
     --accent-foreground: #f4efe3;
     --destructive: #c97569;
+    --link: var(--color-blue-300);
+    --info: #302e27;
+    --info-foreground: #f4efe3;
+    --success: var(--color-emerald-950);
+    --success-foreground: var(--color-emerald-200);
+    --danger: var(--color-red-950);
+    --danger-foreground: var(--color-red-200);
     --border: #433e32;
     --input: #514936;
     --ring: #d3b16d;
