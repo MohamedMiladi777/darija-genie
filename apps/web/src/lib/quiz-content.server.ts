@@ -25,7 +25,9 @@ export type QuizContentBatchSummary = {
   id: string
   workbookName: string
   createdByEmail: string
-  status: "draft" | "published" | "unpublished"
+  replacesBatchId: string | null
+  draftRevisionId: string | null
+  status: "draft" | "published" | "unpublished" | "replaced"
   createdAt: string
   publishedAt: string | null
   questionCount: number
@@ -73,6 +75,20 @@ export async function listQuizContentBatches(): Promise<
         id: batch.id,
         workbookName: batch.workbookName,
         createdByEmail: batch.createdByEmail,
+        replacesBatchId: batch.replacesBatchId,
+        draftRevisionId:
+          (
+            await db
+              .select({ id: quizContentBatches.id })
+              .from(quizContentBatches)
+              .where(
+                and(
+                  eq(quizContentBatches.replacesBatchId, batch.id),
+                  eq(quizContentBatches.status, "draft")
+                )
+              )
+              .limit(1)
+          )[0]?.id ?? null,
         status: batch.status,
         createdAt: batch.createdAt.toISOString(),
         publishedAt: batch.publishedAt?.toISOString() ?? null,
@@ -128,11 +144,23 @@ export async function getQuizContentBatch(
     audioUrl: audioAssetId ? `/api/content/audio/${audioAssetId}` : null,
     sortOrder: question.sortOrder,
   }))
+  const [draftRevision] = await db
+    .select({ id: quizContentBatches.id })
+    .from(quizContentBatches)
+    .where(
+      and(
+        eq(quizContentBatches.replacesBatchId, batch.id),
+        eq(quizContentBatches.status, "draft")
+      )
+    )
+    .limit(1)
 
   return {
     id: batch.id,
     workbookName: batch.workbookName,
     createdByEmail: batch.createdByEmail,
+    replacesBatchId: batch.replacesBatchId,
+    draftRevisionId: draftRevision?.id ?? null,
     status: batch.status,
     createdAt: batch.createdAt.toISOString(),
     publishedAt: batch.publishedAt?.toISOString() ?? null,

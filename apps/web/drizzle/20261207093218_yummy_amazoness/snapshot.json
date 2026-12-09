@@ -1,0 +1,134 @@
+{
+  "type": "diff",
+  "version": "9",
+  "dialect": "postgres",
+  "id": "f6477cfa-aa70-4153-8f26-d216b7ebeabf",
+  "prevIds": [
+    "010bde61-b93e-4bbd-bba9-3b5bf3e37776"
+  ],
+  "footprints": [
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "quiz_content_batches",
+        "replaces_batch_id"
+      ],
+      "writes": [
+        "s|col|public.quiz_content_batches.replaces_batch_id",
+        "n|col|public.quiz_content_batches.replaces_batch_id",
+        "e|col|public.quiz_content_batches.replaces_batch_id"
+      ],
+      "reads": [
+        "n|tbl|public.quiz_content_batches",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "quiz_content_batches",
+        "quiz_content_batches_replaces_draft_unique"
+      ],
+      "writes": [
+        "s|idx|public.quiz_content_batches_replaces_draft_unique",
+        "n|idx|public.quiz_content_batches_replaces_draft_unique",
+        "e|idx|public.quiz_content_batches_replaces_draft_unique",
+        "n|rel|public.quiz_content_batches_replaces_draft_unique"
+      ],
+      "reads": [
+        "n|tbl|public.quiz_content_batches",
+        "n|sch|public",
+        "n|col|public.quiz_content_batches.replaces_batch_id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "quiz_content_batches"
+      ],
+      "writes": [
+        "s|fk|public.quiz_content_batches.quiz_content_batches_QnAYRk0sCmaM_fkey",
+        "n|fk|public.quiz_content_batches.quiz_content_batches_QnAYRk0sCmaM_fkey",
+        "e|fk|public.quiz_content_batches.quiz_content_batches_QnAYRk0sCmaM_fkey",
+        "n|con|public.quiz_content_batches.quiz_content_batches_QnAYRk0sCmaM_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.quiz_content_batches",
+        "n|sch|public",
+        "n|tbl|public.quiz_content_batches",
+        "n|sch|public",
+        "n|col|public.quiz_content_batches.replaces_batch_id",
+        "n|col|public.quiz_content_batches.id",
+        "e|uniqueness|public.quiz_content_batches.id"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "quiz_content_batches",
+        "name": "replaces_batch_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "quiz_content_batches",
+        "name": "quiz_content_batches_replaces_draft_unique",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "replaces_batch_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": "\"replaces_batch_id\" IS NOT NULL AND \"status\" = 'draft'",
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "quiz_content_batches",
+        "name": "quiz_content_batches_QnAYRk0sCmaM_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "replaces_batch_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "quiz_content_batches",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "SET NULL",
+        "entityType": "fks"
+      }
+    }
+  ]
+}

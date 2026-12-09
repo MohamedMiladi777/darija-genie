@@ -1,0 +1,3 @@
+ALTER TABLE "quiz_content_batches" ADD COLUMN "replaces_batch_id" uuid;--> statement-breakpoint
+CREATE UNIQUE INDEX "quiz_content_batches_replaces_draft_unique" ON "quiz_content_batches" ("replaces_batch_id") WHERE "replaces_batch_id" IS NOT NULL AND "status" = 'draft';--> statement-breakpoint
+ALTER TABLE "quiz_content_batches" ADD CONSTRAINT "quiz_content_batches_QnAYRk0sCmaM_fkey" FOREIGN KEY ("replaces_batch_id") REFERENCES "quiz_content_batches"("id") ON DELETE SET NULL;

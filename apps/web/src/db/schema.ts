@@ -1,4 +1,6 @@
+import { sql } from "drizzle-orm"
 import {
+  type AnyPgColumn,
   index,
   integer,
   pgEnum,
@@ -34,6 +36,7 @@ export const quizContentStatusEnum = pgEnum("quiz_content_status", [
   "draft",
   "published",
   "unpublished",
+  "replaced",
 ])
 
 export const lessons = pgTable(
@@ -157,6 +160,10 @@ export const quizContentBatches = pgTable(
     id: uuid("id").defaultRandom().primaryKey(),
     workbookName: text("workbook_name").notNull(),
     createdByEmail: text("created_by_email").notNull(),
+    replacesBatchId: uuid("replaces_batch_id").references(
+      (): AnyPgColumn => quizContentBatches.id,
+      { onDelete: "set null" }
+    ),
     status: quizContentStatusEnum("status").notNull().default("draft"),
     createdAt: timestamp("created_at", { withTimezone: true })
       .notNull()
@@ -168,6 +175,11 @@ export const quizContentBatches = pgTable(
       table.status,
       table.createdAt
     ),
+    uniqueIndex("quiz_content_batches_replaces_draft_unique")
+      .on(table.replacesBatchId)
+      .where(
+        sql`${table.replacesBatchId} IS NOT NULL AND ${table.status} = 'draft'`
+      ),
   ]
 )
 

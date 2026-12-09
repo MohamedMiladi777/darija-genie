@@ -268,3 +268,13 @@
     animation-duration: 1ms;
   }
 }
+
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgb(22 36 86 / 45%);
+}

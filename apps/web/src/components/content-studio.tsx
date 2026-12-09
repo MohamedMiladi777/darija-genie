@@ -17,7 +17,9 @@ type BatchSummary = {
   id: string
   workbookName: string
   createdByEmail: string
-  status: "draft" | "published" | "unpublished"
+  replacesBatchId: string | null
+  draftRevisionId: string | null
+  status: "draft" | "published" | "unpublished" | "replaced"
   createdAt: string
   publishedAt: string | null
   questionCount: number
@@ -339,7 +341,7 @@ export default function ContentStudio({
                           {batch.questionCount} questions ·{" "}
                           {batch.scenarios.join(", ") || "No scenarios"} ·{" "}
                           {batch.missingAudioFilenames.length} recordings
-                          missing
+                          missing · {batch.status}
                         </p>
                       </div>
                       <Link
@@ -347,8 +349,12 @@ export default function ContentStudio({
                         className="inline-flex min-h-11 items-center rounded-md px-3 text-sm font-medium text-sidebar-primary underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
                       >
                         {batch.status === "published"
-                          ? "Manage"
-                          : "Review draft"}
+                          ? "Manage published batch"
+                          : batch.status === "draft"
+                            ? "Review draft"
+                            : batch.status === "unpublished"
+                              ? "Review unpublished batch"
+                              : "View replaced version"}
                       </Link>
                     </CardContent>
                   </Card>

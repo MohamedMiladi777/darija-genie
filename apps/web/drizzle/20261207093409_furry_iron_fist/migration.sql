@@ -1,0 +1,1 @@
+ALTER TYPE "quiz_content_status" ADD VALUE 'replaced';

@@ -9,6 +9,7 @@ import {
 import { requireContentEditor } from "@/lib/content-editor-auth"
 import { deleteAudio, uploadAudio } from "@/lib/azure-blob"
 import { MAX_AUDIO_BYTES } from "@/lib/quiz-workbook.server"
+import { deleteUnreferencedAudioAssets } from "@/lib/quiz-audio-cleanup.server"
 
 export const runtime = "nodejs"
 export const maxDuration = 30
@@ -94,6 +95,7 @@ export async function POST(
     return Response.json({ error: "Upload one audio file." }, { status: 400 })
   }
   const file = formData.get("audio")
+  const replaceExisting = formData.get("replace") === "true"
   if (!(file instanceof File) || file.size === 0) {
     return Response.json({ error: "Choose an audio file." }, { status: 400 })
   }
@@ -125,6 +127,12 @@ export async function POST(
       { status: 409 }
     )
   }
+  if (batch.status === "replaced") {
+    return Response.json(
+      { error: "This older version has been replaced. Edit the latest batch." },
+      { status: 409 }
+    )
+  }
 
   const batchQuestions = await db
     .select({
@@ -144,7 +152,10 @@ export async function POST(
       { status: 404 }
     )
   }
-  if (matchingQuestions.some((question) => question.audioAssetId)) {
+  if (
+    !replaceExisting &&
+    matchingQuestions.some((question) => question.audioAssetId)
+  ) {
     return Response.json(
       { error: `Audio for "${file.name}" has already been uploaded.` },
       { status: 409 }
@@ -161,6 +172,13 @@ export async function POST(
   }
 
   const storageKey = `quiz/${batchId}/${crypto.randomUUID()}.${detected.extension}`
+  const previousAudioAssetIds = [
+    ...new Set(
+      matchingQuestions
+        .map((question) => question.audioAssetId)
+        .filter((audioAssetId): audioAssetId is string => audioAssetId !== null)
+    ),
+  ]
   let uploaded: Awaited<ReturnType<typeof uploadAudio>> | null = null
   try {
     uploaded = await uploadAudio(buffer, {
@@ -170,6 +188,27 @@ export async function POST(
 
     const audioAssetId = crypto.randomUUID()
     await db.transaction(async (transaction) => {
+      const [currentBatch] = await transaction
+        .select({
+          id: quizContentBatches.id,
+          status: quizContentBatches.status,
+        })
+        .from(quizContentBatches)
+        .where(
+          and(
+            eq(quizContentBatches.id, batchId),
+            eq(quizContentBatches.createdByEmail, editor.email)
+          )
+        )
+        .for("update")
+      if (
+        !currentBatch ||
+        currentBatch.status === "published" ||
+        currentBatch.status === "replaced"
+      ) {
+        throw new Error("The batch can no longer accept audio changes.")
+      }
+
       await transaction.insert(audioAssets).values({
         id: audioAssetId,
         kind: "dialogue",
@@ -189,11 +228,17 @@ export async function POST(
             and(
               eq(quizListeningQuestions.batchId, batchId),
               eq(quizListeningQuestions.audioFilename, expectedFilename),
-              isNull(quizListeningQuestions.audioAssetId)
+              ...(replaceExisting
+                ? []
+                : [isNull(quizListeningQuestions.audioAssetId)])
             )
           )
       }
     })
+
+    if (replaceExisting) {
+      await deleteUnreferencedAudioAssets(previousAudioAssetIds).catch(() => {})
+    }
 
     return Response.json({
       audioFilename: file.name,
