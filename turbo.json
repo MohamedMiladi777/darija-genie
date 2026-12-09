@@ -18,6 +18,7 @@
     "AZURE_STORAGE_CONTAINER"
   ],
   "globalPassThroughEnv": [
+    "CI",
     "DATABASE_URL_UNPOOLED",
     "NEON_AUTH_BASE_URL",
     "NEON_AUTH_COOKIE_SECRET",
