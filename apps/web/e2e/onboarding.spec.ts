@@ -64,8 +64,10 @@ test.describe("welcome screen", () => {
         { width: 390, height: 844 },
         { width: 768, height: 1024 },
         { width: 844, height: 390 },
+        { width: 1024, height: 500 },
         { width: 1024, height: 768 },
         { width: 1280, height: 800 },
+        { width: 1366, height: 625 },
         { width: 1920, height: 1080 },
       ]) {
         test(`fits a ${viewport.width}x${viewport.height} screen`, async ({
@@ -101,6 +103,31 @@ test.describe("welcome screen", () => {
     const heading = await main.getByRole("heading").boundingBox()
     expect(logo!.x + logo!.width).toBeLessThanOrEqual(heading!.x)
   })
+
+  for (const viewport of [
+    { width: 1024, height: 560 },
+    { width: 1280, height: 600 },
+    { width: 1366, height: 625 },
+  ]) {
+    // Laptop windows lose height to the browser's toolbars, and still show
+    // the vine above the text, as on a large screen.
+    test(`shows the vine above the text at ${viewport.width}x${viewport.height}`, async ({
+      page,
+    }) => {
+      await page.setViewportSize(viewport)
+
+      await page.goto(welcomePath)
+
+      const vine = page.locator('use[href$="#wall-vine"]')
+      await expect(vine).toBeVisible()
+      // The vine hangs to about 235 drawing units, so the lettering starts
+      // below that. The drawing is 660 x 800 units and covers its box.
+      const wall = (await page.locator("svg", { has: vine }).boundingBox())!
+      const unit = Math.max(wall.width / 660, wall.height / 800)
+      const lettering = (await page.getByText("T3allim Darija").boundingBox())!
+      expect(lettering.y).toBeGreaterThanOrEqual(wall.y + 230 * unit)
+    })
+  }
 
   for (const viewport of [
     { width: 390, height: 844 },

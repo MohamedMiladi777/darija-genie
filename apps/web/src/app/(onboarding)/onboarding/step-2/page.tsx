@@ -75,8 +75,11 @@ export default function WelcomeScreen(): React.JSX.Element {
       </div>
 
       {/* Copy. It is a container so the lettering can scale to its width. On
-          tall landscape screens the padding keeps it below the wall's top. */}
-      <div className="@container relative isolate flex min-w-0 flex-col gap-4 bg-(--wall-paint) px-6 pt-4 pb-8 landscape:flex-1 landscape:justify-center lg:landscape:px-16 tall-landscape:pt-[max(14.4vw,23.75dvh)]">
+          tall landscape screens the padding keeps it below the vine on the
+          wall: 235 drawing units, written in viewport units because this box
+          is not a size container. Each half is 50vw wide, so one unit is
+          max(50vw / 660, 100dvh / 800). */}
+      <div className="@container relative isolate flex min-w-0 flex-col gap-4 bg-(--wall-paint) px-6 pt-4 pb-8 landscape:flex-1 landscape:justify-center lg:landscape:px-16 tall-landscape:pt-[max(17.8vw,29.4dvh)]">
         {/* Uneven brushed edge where the paint meets the stairs. It overlaps
             the wall by 1px so no seam shows. */}
         <svg
