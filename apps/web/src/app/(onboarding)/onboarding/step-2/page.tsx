@@ -26,52 +26,57 @@ const scene = "/assets/images/welcome-scene.svg"
 export default function WelcomeScreen(): React.JSX.Element {
   return (
     <OnboardingShell className="theme-chefchaouen flex-col items-stretch gap-0 self-stretch p-0 sm:p-0 lg:flex-col lg:gap-0 lg:p-0 landscape:flex-row lg:landscape:flex-row">
-      {/* Scene. It is a size container, so the logo can use the drawing's own
-          units and stay under the arch at any size. */}
-      <div className="[container-type:size] relative isolate min-h-52 flex-1 overflow-clip">
-        {/* Covers the box and keeps the arch: spare height is cut at the stairs. */}
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 660 800"
-          preserveAspectRatio="xMidYMin slice"
-          className="chefchaouen-sky absolute inset-0 -z-10 size-full"
-        >
-          {/* Safari looks for gradients in the page, not in the drawing file,
+      {/* Scene. It is a size container, so the drawing and the logo can use
+          the drawing's own units. `min-w-0` keeps both halves equally wide, so
+          they share one unit and the vine lines up across them. */}
+      <div className="[container-type:size] relative isolate min-h-52 min-w-0 flex-1 overflow-clip">
+        {/* Stage: the drawing at a size that covers the box. Spare height is
+            cut at the stairs. Upright screens centre it; wide screens pin it
+            to the text wall, so the arch's foot meets the vine there. */}
+        <div className="absolute top-0 left-1/2 -z-10 h-[calc(var(--scene-unit)*800)] w-[calc(var(--scene-unit)*660)] -translate-x-1/2 landscape:right-0 landscape:left-auto landscape:translate-x-0">
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 660 800"
+            className="chefchaouen-sky size-full"
+          >
+            {/* Safari looks for gradients in the page, not in the drawing file,
               so the glows of the moon, sun and lantern are defined here too. */}
-          <defs>
-            <radialGradient id="glow">
-              <stop offset="0" stopColor="#ffd479" stopOpacity=".75" />
-              <stop offset="1" stopColor="#ffb347" stopOpacity="0" />
-            </radialGradient>
-            <radialGradient id="halo">
-              <stop offset="0" stopColor="#fff6d8" stopOpacity=".55" />
-              <stop offset="1" stopColor="#fff6d8" stopOpacity="0" />
-            </radialGradient>
-          </defs>
-          <use href={`${scene}#sky-alley`} />
-          {/* Wide screens show the moon or sun above the text wall instead. */}
-          <g transform="translate(486 158) scale(0.7)">
-            <use
-              href={`${scene}#sky-light`}
-              className="tall-landscape:hidden"
-            />
-          </g>
-          <use href={`${scene}#alley`} />
-          <use href={`${scene}#arch`} />
-        </svg>
-        <div className="absolute inset-x-0 top-[calc(var(--scene-unit)*82)] flex justify-center">
-          <ViewTransition name="darija-genie-logo" share="logo-morph">
-            <LogoMark
-              className="h-[calc(var(--scene-unit)*136)] w-auto"
-              priority
-            />
-          </ViewTransition>
+            <defs>
+              <radialGradient id="glow">
+                <stop offset="0" stopColor="#ffd479" stopOpacity=".75" />
+                <stop offset="1" stopColor="#ffb347" stopOpacity="0" />
+              </radialGradient>
+              <radialGradient id="halo">
+                <stop offset="0" stopColor="#fff6d8" stopOpacity=".55" />
+                <stop offset="1" stopColor="#fff6d8" stopOpacity="0" />
+              </radialGradient>
+            </defs>
+            <use href={`${scene}#sky-alley`} />
+            {/* Wide screens show the moon or sun above the text wall instead. */}
+            <g transform="translate(486 158) scale(0.7)">
+              <use
+                href={`${scene}#sky-light`}
+                className="tall-landscape:hidden"
+              />
+            </g>
+            <use href={`${scene}#alley`} />
+            <use href={`${scene}#arch`} />
+          </svg>
+          {/* The logo is centred on the stage, under the middle of the arch. */}
+          <div className="absolute inset-x-0 top-[calc(var(--scene-unit)*82)] flex justify-center">
+            <ViewTransition name="darija-genie-logo" share="logo-morph">
+              <LogoMark
+                className="h-[calc(var(--scene-unit)*136)] w-auto"
+                priority
+              />
+            </ViewTransition>
+          </div>
         </div>
       </div>
 
       {/* Copy. It is a container so the lettering can scale to its width. On
           tall landscape screens the padding keeps it below the wall's top. */}
-      <div className="@container relative isolate flex flex-col gap-4 bg-(--wall-paint) px-6 pt-4 pb-8 landscape:flex-1 landscape:justify-center lg:landscape:px-16 tall-landscape:pt-[max(14.4vw,23.75dvh)]">
+      <div className="@container relative isolate flex min-w-0 flex-col gap-4 bg-(--wall-paint) px-6 pt-4 pb-8 landscape:flex-1 landscape:justify-center lg:landscape:px-16 tall-landscape:pt-[max(14.4vw,23.75dvh)]">
         {/* Uneven brushed edge where the paint meets the stairs. It overlaps
             the wall by 1px so no seam shows. */}
         <svg
