@@ -5,6 +5,7 @@ import { saveTheme, themes } from "./helpers/theme"
 
 const welcomePath = "/onboarding/step-2"
 
+// Covers the first onboarding screen in both themes and at common screen sizes.
 test.describe("welcome screen", () => {
   test("has a page title", async ({ page }) => {
     await page.goto(welcomePath)
