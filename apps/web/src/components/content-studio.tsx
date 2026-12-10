@@ -210,7 +210,7 @@ export default function ContentStudio({
           <CardContent className="grid gap-5">
             <a
               href="/api/content/template"
-              className="text-sm font-medium text-blue-700 underline underline-offset-4 hover:text-blue-800 dark:text-blue-300 dark:hover:text-blue-200"
+              className="text-sm font-medium text-link underline underline-offset-4 hover:text-link/80"
             >
               Download the Excel template
             </a>

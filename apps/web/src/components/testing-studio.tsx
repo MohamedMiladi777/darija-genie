@@ -220,7 +220,7 @@ export function TestingScenarioChooser(): React.JSX.Element {
                 key={scenario.id}
                 href={`/learning/scenarios/${scenario.id}/quiz`}
                 aria-label={`Start ${scenario.title} practice`}
-                className="group block rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-[#1f2f63] focus-visible:ring-offset-2"
+                className="group block rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
               >
                 <Card className="h-full overflow-hidden rounded-2xl border border-border bg-card p-0 shadow-sm transition-transform group-hover:-translate-y-0.5 group-hover:shadow-md">
                   <div
@@ -962,8 +962,8 @@ export function TestingStudio({ scenario }: { scenario: ScenarioId }): React.JSX
               role="status"
               className={`flex flex-col gap-3 rounded-xl border p-4 sm:flex-row sm:items-center sm:justify-between ${
                 feedback === "success"
-                  ? "border-emerald-200 bg-emerald-50 text-emerald-900"
-                  : "border-rose-200 bg-rose-50 text-rose-900"
+                  ? "border-success-foreground/20 bg-success text-success-foreground"
+                  : "border-danger-foreground/20 bg-danger text-danger-foreground"
               }`}
             >
               <div className="flex items-start gap-3">
@@ -1043,7 +1043,7 @@ export function ScenarioReview({ scenario }: { scenario: ScenarioId }): React.JS
         >
           <ArrowLeftIcon aria-hidden="true" className="size-4" /> Back to scenario
         </Link>
-        <p className="mt-8 text-[11px] tracking-[0.18em] text-[#a86d3f] uppercase">Review</p>
+        <p className="mt-8 text-[11px] tracking-[0.18em] text-muted-foreground uppercase">Review</p>
         <h1 className="mt-2 text-3xl font-semibold tracking-tight">Your practice, revisited.</h1>
         <p className="mt-2 text-sm leading-6 text-muted-foreground">{scenarioLabel(scenario)}</p>
 
@@ -1091,7 +1091,7 @@ export function ScenarioReview({ scenario }: { scenario: ScenarioId }): React.JS
                       <p className="mt-2 text-xs text-muted-foreground">Your answer</p>
                       <p className="mt-0.5 text-sm">{result.response || "No answer entered"}</p>
                       <p className="mt-3 text-xs text-muted-foreground">Correct answer</p>
-                      <p className="mt-0.5 text-sm font-medium text-emerald-700 dark:text-emerald-300">{result.correctAnswer}</p>
+                      <p className="mt-0.5 text-sm font-medium text-success-foreground">{result.correctAnswer}</p>
                     </Card>
                   ))}
                 </div>

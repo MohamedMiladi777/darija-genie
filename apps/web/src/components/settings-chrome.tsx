@@ -66,7 +66,7 @@ export default function SettingsChrome({
         <button
           type="button"
           aria-label="More options"
-          className="flex size-9 items-center justify-center rounded-[10px] border border-border bg-card outline-none focus-visible:ring-2 focus-visible:ring-[#1447e6]"
+          className="flex size-9 items-center justify-center rounded-[10px] border border-border bg-card outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           <Image
             src="/assets/scenarios/more.svg"
@@ -91,7 +91,7 @@ export default function SettingsChrome({
         <button
           type="button"
           aria-label="Notifications"
-          className="relative flex size-9 items-center justify-center rounded-xl border border-border bg-card outline-none focus-visible:ring-2 focus-visible:ring-[#1447e6]"
+          className="relative flex size-9 items-center justify-center rounded-xl border border-border bg-card outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           <Image
             src="/assets/settings/bell.svg"
@@ -100,7 +100,7 @@ export default function SettingsChrome({
             height={16}
             className="size-4 dark:brightness-0 dark:invert"
           />
-          <span className="absolute top-[7px] right-[7px] size-1.5 rounded-full border border-white bg-[#e7000b]" />
+          <span className="absolute top-[7px] right-[7px] size-1.5 rounded-full border border-white bg-destructive" />
         </button>
       </header>
 
@@ -118,7 +118,7 @@ export default function SettingsChrome({
           <button
             type="button"
             aria-label="More options"
-            className="flex size-9 items-center justify-center rounded-xl border border-border bg-card outline-none focus-visible:ring-2 focus-visible:ring-[#1447e6]"
+            className="flex size-9 items-center justify-center rounded-xl border border-border bg-card outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <Image
               src="/assets/settings/more.svg"

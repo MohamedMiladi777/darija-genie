@@ -264,7 +264,7 @@ function MessageBubble({ message }: { message: Message }): React.JSX.Element {
               type="button"
               aria-expanded={showTranslation}
               onClick={() => setShowTranslation((visible) => !visible)}
-              className="flex items-center gap-1.5 font-[family-name:var(--font-inter)] text-xs font-medium text-[#1e40af] hover:underline dark:text-[#8fc6ff]"
+              className="flex items-center gap-1.5 font-[family-name:var(--font-inter)] text-xs font-medium text-link hover:underline"
             >
               <Image
                 src="/assets/genie-chat/translate.svg"
@@ -739,7 +739,7 @@ export default function GenieChatDialogue({
           {error ? (
             <div
               role="alert"
-              className="flex items-center justify-between gap-3 rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-800 dark:border-red-900/60 dark:bg-red-950/30 dark:text-red-200"
+              className="flex items-center justify-between gap-3 rounded-xl border border-danger-foreground/20 bg-danger px-3 py-2 text-xs text-danger-foreground"
             >
               <span>{error}</span>
               {history.length === 0 ? (
@@ -855,7 +855,7 @@ export default function GenieChatDialogue({
               Waiting for microphone permission...
             </p>
           ) : recordingState === "recording" ? (
-            <p className="font-[family-name:var(--font-inter)] text-xs text-[#b91c1c]">
+            <p className="font-[family-name:var(--font-inter)] text-xs text-danger-foreground">
               Recording ({recordingSeconds}s)... hold while you speak, release
               to transcribe.
             </p>
@@ -871,7 +871,7 @@ export default function GenieChatDialogue({
           {recordingError ? (
             <p
               role="alert"
-              className="mt-1 font-[family-name:var(--font-inter)] text-xs text-red-700 dark:text-red-300"
+              className="mt-1 font-[family-name:var(--font-inter)] text-xs text-danger-foreground"
             >
               {recordingError}
             </p>

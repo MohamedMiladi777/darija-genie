@@ -131,7 +131,7 @@ export default function OnboardingPreference({
   return (
     <main className="flex min-h-svh items-center justify-center bg-background px-6 py-10 text-foreground">
       <div className="flex w-full max-w-4xl flex-col items-center gap-10 lg:flex-row lg:justify-center lg:gap-16">
-        <div className="flex size-44 shrink-0 items-center justify-center rounded-full bg-[#e0e7ff] text-blue-950 shadow-sm dark:bg-primary/15 dark:text-primary md:size-52">
+        <div className="flex size-44 shrink-0 items-center justify-center rounded-full bg-info text-primary shadow-sm md:size-52">
           <Illustration
             aria-hidden="true"
             className="size-20 md:size-24"
@@ -161,14 +161,14 @@ export default function OnboardingPreference({
                   type="button"
                   aria-pressed={selected}
                   onClick={() => select(option.value)}
-                  className={`flex min-h-16 items-center gap-4 rounded-2xl border bg-card px-4 py-3 text-left shadow-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 ${
+                  className={`flex min-h-16 items-center gap-4 rounded-2xl border bg-card px-4 py-3 text-left shadow-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${
                     selected
-                       ? "border-blue-950 ring-1 ring-blue-950 dark:border-primary dark:ring-primary"
-                       : "border-neutral-200 dark:border-border"
+                       ? "border-primary ring-1 ring-primary"
+                       : "border-border"
                   }`}
                 >
                   <span
-                    className={`flex size-11 shrink-0 items-center justify-center rounded-xl bg-[#e0e7ff] font-[family-name:var(--font-simplified-arabic)] font-semibold text-blue-950 dark:bg-primary/15 dark:text-primary ${option.preview}`}
+                    className={`flex size-11 shrink-0 items-center justify-center rounded-xl bg-info font-[family-name:var(--font-simplified-arabic)] font-semibold text-primary ${option.preview}`}
                   >
                     {kind === "script" && option.value === "arabic"
                       ? "ع"
@@ -196,8 +196,8 @@ export default function OnboardingPreference({
                   <span
                     className={`flex size-5 shrink-0 items-center justify-center rounded-full border ${
                       selected
-                        ? "border-blue-950 bg-blue-950 text-white dark:border-primary dark:bg-primary dark:text-primary-foreground"
-                        : "border-neutral-300 dark:border-border"
+                        ? "border-primary bg-primary text-primary-foreground"
+                        : "border-input"
                     }`}
                     aria-hidden="true"
                   >
@@ -211,7 +211,7 @@ export default function OnboardingPreference({
           <Button
             type="button"
             onClick={() => router.push(nextHref)}
-            className="mt-7 h-12 w-full rounded-full bg-blue-950 text-neutral-50 hover:bg-blue-900 dark:bg-primary dark:text-primary-foreground dark:hover:bg-primary/90"
+            className="mt-7 h-auto min-h-12 w-full rounded-full"
           >
             Continue <ArrowRightIcon aria-hidden="true" className="size-4" />
           </Button>

@@ -141,10 +141,10 @@ function SelectionBox({
   return (
     <span
       aria-hidden="true"
-      className={`flex shrink-0 items-center justify-center rounded-[4px] border shadow-[0_1px_2px_rgba(0,0,0,0.05)] ${sizeClassName} ${
+      className={`flex shrink-0 items-center justify-center rounded-[4px] border shadow-xs ${sizeClassName} ${
         selected
-          ? "border-[#1e40af] bg-[#1e40af] dark:border-primary dark:bg-primary"
-          : "border-[#d4d4d4] bg-card dark:border-border"
+          ? "border-primary bg-primary"
+          : "border-input bg-card"
       }`}
     >
       {selected ? (
@@ -225,7 +225,7 @@ export default function PreferenceSelector({
               type="button"
               aria-pressed={selected}
               onClick={() => togglePreference(option.value)}
-              className="flex h-[66px] w-full items-start gap-3 border-x border-t border-border bg-muted p-3 text-left outline-none last:border-b focus-visible:z-10 focus-visible:ring-2 focus-visible:ring-[#1447e6] focus-visible:ring-inset"
+              className="flex h-[66px] w-full items-start gap-3 border-x border-t border-border bg-muted p-3 text-left outline-none last:border-b focus-visible:z-10 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
             >
               <span className="min-w-0 flex-1">
                 <span className="block font-[family-name:var(--font-inter)] text-sm leading-5 text-foreground">
@@ -267,15 +267,15 @@ export default function PreferenceSelector({
                 type="button"
                 aria-pressed={selected}
                 onClick={() => togglePreference(option.value)}
-                className={`flex h-[90px] w-full items-center gap-4 rounded-2xl border bg-card p-4 text-left transition-colors outline-none focus-visible:ring-2 focus-visible:ring-[#1447e6] focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
+                className={`flex h-[90px] w-full items-center gap-4 rounded-2xl border bg-card p-4 text-left transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
                   selected
-                    ? "border-[#162456] dark:border-primary"
-                    : "border-border shadow-[0_1px_1px_rgba(0,0,0,0.05)]"
+                    ? "border-primary"
+                    : "border-border shadow-xs"
                 }`}
               >
                 <span
                   className={`flex size-14 shrink-0 items-center justify-center rounded-xl ${
-                    selected ? "bg-[#162456]" : "bg-muted"
+                    selected ? "bg-primary" : "bg-muted"
                   }`}
                 >
                   {option.icon ? (
@@ -284,7 +284,7 @@ export default function PreferenceSelector({
                       alt=""
                       width={24}
                       height={24}
-                      className={`size-6 ${selected ? "brightness-0 invert" : "opacity-70 brightness-0"}`}
+                      className={`size-6 ${selected ? "brightness-0 invert dark:invert-0" : "opacity-70 brightness-0"}`}
                     />
                   ) : (
                     <span
@@ -296,8 +296,8 @@ export default function PreferenceSelector({
                             : "text-lg"
                       } ${
                         selected
-                          ? "text-white"
-                          : "text-[#525252] dark:text-[#c6b89b]"
+                          ? "text-primary-foreground"
+                          : "text-muted-foreground"
                       }`}
                     >
                       {option.monogram}
@@ -321,7 +321,7 @@ export default function PreferenceSelector({
         </div>
 
         {kind === "interaction" ? (
-          <div className="mt-6 flex min-h-11 items-start gap-3 rounded-xl bg-[#e0e7ff] px-4 py-3 dark:bg-[#302e27]">
+          <div className="mt-6 flex min-h-11 items-start gap-3 rounded-xl bg-info px-4 py-3">
             <Image
               src="/assets/settings/interaction-info.svg"
               alt=""
@@ -329,7 +329,7 @@ export default function PreferenceSelector({
               height={16}
               className="mt-0.5 size-4 shrink-0"
             />
-            <p className="font-[family-name:var(--font-inter)] text-xs leading-[19.5px] text-[#1e40af] dark:text-[#f4efe3]">
+            <p className="font-[family-name:var(--font-inter)] text-xs leading-[19.5px] text-info-foreground">
               You can enable <strong className="font-bold">both</strong> modes
               at once. Audio mode requires microphone access.
             </p>

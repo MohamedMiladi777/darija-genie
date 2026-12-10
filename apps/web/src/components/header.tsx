@@ -8,7 +8,7 @@ export const Header = (): React.JSX.Element => {
   return (
     <>
       <section
-        className="flex min-h-[220px] w-full flex-col justify-center gap-[13px] bg-[#162456] px-4 py-[7px] sm:min-h-[208px] sm:px-6 md:hidden"
+        className="flex min-h-[220px] w-full flex-col justify-center gap-[13px] bg-sidebar px-4 py-[7px] sm:min-h-[208px] sm:px-6 md:hidden"
         aria-labelledby="mobile-learning-welcome-title"
       >
         <div className="flex min-h-[84px] items-start justify-between">
@@ -28,11 +28,11 @@ export const Header = (): React.JSX.Element => {
         <header>
           <h1
             id="mobile-learning-welcome-title"
-            className="text-2xl leading-[33.6px] font-bold text-[#f2efe4]"
+            className="text-2xl leading-[33.6px] font-bold text-sidebar-foreground"
           >
             Learn Darija!
           </h1>
-          <p className="font-[family-name:var(--font-lato)] text-lg leading-[27px] tracking-[-0.18px] text-[#95938f]">
+          <p className="font-[family-name:var(--font-lato)] text-lg leading-[27px] tracking-[-0.18px] text-sidebar-foreground/70">
             What would you like to learn today?
           </p>
         </header>

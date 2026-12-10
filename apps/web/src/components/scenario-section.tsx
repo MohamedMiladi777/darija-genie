@@ -89,7 +89,7 @@ export const ScenarioSection = (): React.JSX.Element => (
             </div>
             <span
               aria-hidden="true"
-              className="flex size-9 shrink-0 items-center justify-center rounded-full bg-blue-50 text-blue-700 transition-transform group-hover:translate-x-0.5 group-focus-visible:translate-x-0.5 motion-reduce:transition-none dark:bg-blue-950/40 dark:text-blue-300"
+              className="flex size-9 shrink-0 items-center justify-center rounded-full bg-info text-info-foreground transition-transform group-hover:translate-x-0.5 group-focus-visible:translate-x-0.5 motion-reduce:transition-none"
             >
               <ArrowRightIcon className="size-5" />
             </span>

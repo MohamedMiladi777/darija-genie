@@ -61,7 +61,7 @@ function DialogueHeader({ scenario }: { scenario: string }): React.JSX.Element {
             height={16}
             className="size-4 dark:brightness-0 dark:invert"
           />
-          <span className="absolute top-[6px] right-[7px] size-2 rounded-full bg-[#fb2c36]" />
+          <span className="absolute top-[6px] right-[7px] size-2 rounded-full bg-destructive" />
         </Button>
       </header>
       <div className="flex h-[53px] shrink-0 items-center justify-between border-b border-border bg-card px-4">
@@ -85,7 +85,7 @@ function DialogueHeader({ scenario }: { scenario: string }): React.JSX.Element {
             variant: "ghost",
             size: "sm",
             className:
-              "h-7 rounded-lg bg-[#fee2e2] px-3 font-[family-name:var(--font-inter)] text-xs font-medium text-[#991b1b] hover:bg-[#fecaca] hover:text-[#991b1b] dark:bg-red-950/40 dark:text-red-200 dark:hover:bg-red-950/60",
+              "h-7 rounded-lg bg-danger px-3 font-[family-name:var(--font-inter)] text-xs font-medium text-danger-foreground hover:bg-danger/70 hover:text-danger-foreground",
           })}
         >
           End Dialogue

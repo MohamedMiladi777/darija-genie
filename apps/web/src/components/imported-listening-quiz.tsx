@@ -178,7 +178,7 @@ export default function ImportedListeningQuiz({
                 role="status"
                 className={
                   checked
-                    ? "rounded-md border border-green-700/20 bg-green-700/5 p-3 text-sm text-green-800 dark:text-green-300"
+                    ? "rounded-md border border-success-foreground/20 bg-success p-3 text-sm text-success-foreground"
                     : "rounded-md border border-destructive/20 bg-destructive/5 p-3 text-sm text-destructive"
                 }
               >

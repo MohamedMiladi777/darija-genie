@@ -46,7 +46,7 @@ function SettingsRow({
 
   const content = (
     <>
-      <span className="hidden size-9 shrink-0 items-center justify-center rounded-lg bg-[#e0e7ff] text-[#193cb8] md:flex dark:bg-[#263a57] dark:text-[#c6b89b]">
+      <span className="hidden size-9 shrink-0 items-center justify-center rounded-lg bg-info text-info-foreground md:flex">
         <Icon aria-hidden="true" className="size-[18px]" />
       </span>
       <span className="min-w-0 flex-1">
@@ -65,7 +65,7 @@ function SettingsRow({
   )
 
   const className =
-    "flex h-20 w-full items-center gap-4 px-4 text-left outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#1447e6] md:h-[78px] md:gap-4 md:px-4"
+    "flex h-20 w-full items-center gap-4 px-4 text-left outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring md:h-[78px] md:gap-4 md:px-4"
 
   if ("href" in item) {
     return (
@@ -89,18 +89,18 @@ export default function SettingsPage(): React.JSX.Element {
         <SettingsChrome mobileTitle="Settings" mobileBackHref="/learning" />
 
         <section className="mx-auto w-full max-w-[402px] pt-[18px] pb-20 md:max-w-2xl md:px-8 md:pt-6 md:pb-10">
-          <div className="grid h-[33px] grid-cols-2 gap-1 border-b border-[#a3a3a3] md:h-[37px] dark:border-border">
+          <div className="grid h-[33px] grid-cols-2 gap-1 border-b border-foreground/20 md:h-[37px]">
             <button
               type="button"
               aria-selected="true"
-              className="relative flex items-start justify-center font-[family-name:var(--font-inter)] text-sm leading-5 font-medium text-foreground outline-none after:absolute after:inset-x-0 after:bottom-[-1px] after:h-0.5 after:bg-[#0a0a0a] focus-visible:ring-2 focus-visible:ring-[#1447e6] focus-visible:ring-inset md:items-center dark:after:bg-white"
+              className="relative flex items-start justify-center font-[family-name:var(--font-inter)] text-sm leading-5 font-medium text-foreground outline-none after:absolute after:inset-x-0 after:bottom-[-1px] after:h-0.5 after:bg-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset md:items-center"
             >
               Preferences
             </button>
             <button
               type="button"
               aria-selected="false"
-              className="flex items-start justify-center gap-2 font-[family-name:var(--font-inter)] text-sm leading-5 font-medium text-[#999] outline-none focus-visible:ring-2 focus-visible:ring-[#1447e6] focus-visible:ring-inset md:items-center dark:text-[#c6b89b]/70"
+              className="flex items-start justify-center gap-2 font-[family-name:var(--font-inter)] text-sm leading-5 font-medium text-muted-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset md:items-center"
             >
               <DownloadIcon
                 aria-hidden="true"
@@ -110,12 +110,12 @@ export default function SettingsPage(): React.JSX.Element {
             </button>
           </div>
 
-          <div className="overflow-hidden md:mt-11 md:rounded-2xl md:border md:border-border md:bg-card md:shadow-[0_1px_2px_rgba(0,0,0,0.05)]">
+          <div className="overflow-hidden md:mt-11 md:rounded-2xl md:border md:border-border md:bg-card md:shadow-xs">
             {settingsItems.map((item, index) => (
               <div key={item.title}>
                 <SettingsRow item={item} />
                 {index < settingsItems.length - 1 ? (
-                  <div className="h-px bg-[#737373] md:mx-4 md:bg-[#e5e5e5] dark:bg-border md:dark:bg-border" />
+                  <div className="h-px bg-foreground/20 md:mx-4 md:bg-border" />
                 ) : null}
               </div>
             ))}

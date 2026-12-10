@@ -382,7 +382,7 @@ export default function ContentBatchReview({
               {batch.scenarios.join(", ")}
             </p>
             {batch.replacesBatchId && batch.status === "draft" ? (
-              <p className="mt-2 max-w-xl rounded-md border border-blue-700/20 bg-blue-700/5 p-3 text-sm text-muted-foreground">
+              <p className="mt-2 max-w-xl rounded-md border border-info-foreground/20 bg-info p-3 text-sm text-info-foreground">
                 This is a correction draft. Learners still see the published
                 version until you publish this batch.
               </p>
