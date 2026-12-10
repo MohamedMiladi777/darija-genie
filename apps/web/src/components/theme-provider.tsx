@@ -34,8 +34,21 @@ function isTypingTarget(target: EventTarget | null) {
   )
 }
 
-function ThemeHotkey() {
+/**
+ * Returns a function that flips between light and dark mode. `resolvedTheme`
+ * is the theme on screen, so this also works when the choice is "system".
+ */
+function useToggleTheme(): () => void {
   const { resolvedTheme, setTheme } = useTheme()
+
+  return React.useCallback(() => {
+    setTheme(resolvedTheme === "dark" ? "light" : "dark")
+  }, [resolvedTheme, setTheme])
+}
+
+/** Lets people press "D" to switch theme, except while typing in a field. */
+function ThemeHotkey() {
+  const toggleTheme = useToggleTheme()
 
   React.useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
@@ -55,7 +68,7 @@ function ThemeHotkey() {
         return
       }
 
-      setTheme(resolvedTheme === "dark" ? "light" : "dark")
+      toggleTheme()
     }
 
     window.addEventListener("keydown", onKeyDown)
@@ -63,9 +76,9 @@ function ThemeHotkey() {
     return () => {
       window.removeEventListener("keydown", onKeyDown)
     }
-  }, [resolvedTheme, setTheme])
+  }, [toggleTheme])
 
   return null
 }
 
-export { ThemeProvider }
+export { ThemeProvider, useToggleTheme }

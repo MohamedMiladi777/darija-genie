@@ -1,9 +1,17 @@
 import { Geist_Mono, Nunito, Noto_Sans_Arabic } from "next/font/google"
 import type { Metadata, Viewport } from "next"
+import dynamic from "next/dynamic"
 
 import "@workspace/ui/globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import { cn } from "@workspace/ui/lib/utils"
+
+// Testing aid for `next dev`. NODE_ENV is replaced at build time, so production
+// builds drop this branch together with the import inside it.
+const DevThemeToggle =
+  process.env.NODE_ENV === "development"
+    ? dynamic(() => import("@/components/dev-theme-toggle"))
+    : null
 
 export const metadata: Metadata = {
   title: { template: "%s | Darija Genie", default: "Darija Genie" },
@@ -53,7 +61,11 @@ export default function RootLayout({
       )}
     >
       <body className="bg-background text-foreground">
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider>
+          {children}
+          {/* Last in the page, so it never comes before real content on Tab. */}
+          {DevThemeToggle ? <DevThemeToggle /> : null}
+        </ThemeProvider>
       </body>
     </html>
   )

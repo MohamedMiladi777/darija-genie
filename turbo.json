@@ -1,6 +1,7 @@
 {
   "$schema": "https://turbo.build/schema.json",
   "globalEnv": [
+    "NODE_ENV",
     "GENIECHAT_PROVIDER",
     "GOOGLE_GENAI_API_KEY",
     "GEMINI_API_KEY",
