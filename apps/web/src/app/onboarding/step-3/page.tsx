@@ -12,10 +12,10 @@ function MainContent() {
 
       <div className="flex max-w-96 flex-col gap-8">
         <div className="space-y-3">
-          <h1 className="text-2xl font-medium tracking-wide text-blue-950">
+          <h1 className="text-2xl font-medium tracking-wide text-foreground">
             Choose your theme
           </h1>
-          <p className="max-w-sm text-sm leading-6 text-blue-950/70">
+          <p className="max-w-sm text-sm leading-6 text-muted-foreground">
             Select your preferred theme. You can always change this later in
             settings.
           </p>
@@ -27,7 +27,7 @@ function MainContent() {
             className={buttonVariants({
               variant: null,
               className:
-                "flex items-center justify-center gap-2 rounded-full bg-blue-950 px-6 py-3 text-sm font-medium text-neutral-50 shadow-md hover:bg-blue-900",
+                "flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-medium text-primary-foreground shadow-md hover:bg-primary/90",
             })}
           >
             <SunIcon aria-hidden="true" />
@@ -40,7 +40,7 @@ function MainContent() {
               variant: null,
               size: "lg",
               className:
-                "click:bg-blue-100 flex items-center justify-center gap-2 rounded-full border border-neutral-200 bg-card px-6 py-3 text-sm font-medium text-blue-950 shadow-sm hover:bg-blue-50",
+                "flex items-center justify-center gap-2 rounded-full border border-border bg-card px-6 py-3 text-sm font-medium text-card-foreground shadow-sm hover:bg-muted",
             })}
           >
             {" "}

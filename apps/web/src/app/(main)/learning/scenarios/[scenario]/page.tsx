@@ -52,7 +52,7 @@ function LearningOptionCard({
 
   const card = (
     <Card
-      className={`gap-0 rounded-[14px] bg-card py-0 shadow-[0_1px_2px_rgba(0,0,0,0.05)] ring-border transition-transform md:rounded-2xl ${
+      className={`gap-0 rounded-[14px] bg-card py-0 shadow-xs ring-border transition-transform md:rounded-2xl ${
         isFeatured
           ? "min-h-[164px] w-full md:min-h-[306px]"
           : "min-h-[204px] min-w-0 md:min-h-[271px]"
@@ -114,7 +114,7 @@ function LearningOptionCard({
       <ScenarioChatLaunchLink
         scenario={scenario}
         ariaLabel="Open GenieChat"
-        className="group w-full max-w-[668px] rounded-[14px] outline-none focus-visible:ring-2 focus-visible:ring-[#1447e6] focus-visible:ring-offset-2 md:rounded-2xl [&_[data-slot=card]]:group-hover:-translate-y-0.5"
+        className="group w-full max-w-[668px] rounded-[14px] outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 md:rounded-2xl [&_[data-slot=card]]:group-hover:-translate-y-0.5"
       >
         {card}
       </ScenarioChatLaunchLink>
@@ -126,7 +126,7 @@ function LearningOptionCard({
       <Link
         href={`/learning/scenarios/${scenario}/preview`}
         aria-label="Open Preview"
-        className="group h-full w-full min-w-0 rounded-[14px] outline-none focus-visible:ring-2 focus-visible:ring-[#1447e6] focus-visible:ring-offset-2 md:rounded-2xl [&_[data-slot=card]]:group-hover:-translate-y-0.5"
+        className="group h-full w-full min-w-0 rounded-[14px] outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 md:rounded-2xl [&_[data-slot=card]]:group-hover:-translate-y-0.5"
       >
         {card}
       </Link>
@@ -138,7 +138,7 @@ function LearningOptionCard({
       <Link
         href={`/learning/scenarios/${scenario}/quiz`}
         aria-label="Open Scenario Quiz"
-        className="group w-full max-w-[476px] rounded-[14px] outline-none focus-visible:ring-2 focus-visible:ring-[#1447e6] focus-visible:ring-offset-2 md:rounded-2xl [&_[data-slot=card]]:group-hover:-translate-y-0.5"
+        className="group w-full max-w-[476px] rounded-[14px] outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 md:rounded-2xl [&_[data-slot=card]]:group-hover:-translate-y-0.5"
       >
         {card}
       </Link>
@@ -150,7 +150,7 @@ function LearningOptionCard({
       <Link
         href={`/learning/scenarios/${scenario}/review`}
         aria-label="Open Review"
-        className="group h-full w-full min-w-0 rounded-[14px] outline-none focus-visible:ring-2 focus-visible:ring-[#1447e6] focus-visible:ring-offset-2 md:rounded-2xl [&_[data-slot=card]]:group-hover:-translate-y-0.5"
+        className="group h-full w-full min-w-0 rounded-[14px] outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 md:rounded-2xl [&_[data-slot=card]]:group-hover:-translate-y-0.5"
       >
         {card}
       </Link>
@@ -213,7 +213,7 @@ function ActivityChart(): React.JSX.Element {
         </div>
 
         <div className="absolute top-[153px] right-0 left-0 flex items-center justify-center gap-1 font-[family-name:var(--font-inter)] text-[8px] leading-none text-muted-foreground md:text-xs">
-          <span className="size-1.5 rounded-[1px] bg-[#8fc6ff]" />
+          <span className="size-1.5 rounded-[1px] bg-blue-300" />
           <span>Activity</span>
         </div>
       </div>

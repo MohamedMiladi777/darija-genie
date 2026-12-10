@@ -301,12 +301,12 @@ export default function TestingQuizDeck({
                 key={item.key}
                 type="button"
                 onClick={() => selectScenario(item.key)}
-                className="group rounded-[14px] text-left outline-none focus-visible:ring-2 focus-visible:ring-[#1447e6] focus-visible:ring-offset-2 md:rounded-2xl"
+                className="group rounded-[14px] text-left outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 md:rounded-2xl"
               >
                 <Card
-                  className={`gap-0 rounded-[inherit] bg-card py-0 shadow-[0_1px_2px_rgba(0,0,0,0.05)] transition-all ${
+                  className={`gap-0 rounded-[inherit] bg-card py-0 shadow-xs transition-all ${
                     selected
-                      ? "ring-2 ring-[#162456] dark:ring-[#8ab4ff]"
+                      ? "ring-2 ring-primary"
                       : "ring-border group-hover:-translate-y-0.5"
                   }`}
                 >
@@ -327,7 +327,7 @@ export default function TestingQuizDeck({
                   </div>
 
                   <CardContent className="min-h-[112px] px-4 py-3">
-                    <p className="text-xs font-semibold tracking-[0.2px] text-[#c6b89b] uppercase">
+                    <p className="text-xs font-semibold tracking-[0.2px] text-muted-foreground uppercase">
                       {item.subtitle}
                     </p>
                     <h4 className="pt-0.5 text-base font-semibold text-foreground">{item.title}</h4>
