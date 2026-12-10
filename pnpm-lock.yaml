@@ -115,6 +115,9 @@ importers:
       postgres:
         specifier: 4.1.0
         version: 4.1.0
+      react-devtools-cdt-mcp:
+        specifier: 0.1.0
+        version: 0.1.0
       typescript:
         specifier: ^5
         version: 5.9.3
@@ -4111,6 +4114,9 @@ packages:
   rc@1.2.8:
     resolution: {integrity: sha512-y3bGgqKj3QBdxLbLkomlohkvsA8gdAiUQlSBJnBhfn+BPxg4bc62d8TcBW15wavDfgexCgccckhcZvywyQYPOw==}
     hasBin: true
+
+  react-devtools-cdt-mcp@0.1.0:
+    resolution: {integrity: sha512-ruEhlMq+iTNl5uAIIUXfuKwbfLqADwE2BogM7mk7PtwE2FCTC5/rzu86YmWlCgKz5DjELre5AL6597y96/ziFQ==}
 
   react-dom@19.2.4:
     resolution: {integrity: sha512-AXJdLo8kgMbimY95O2aKQqsz2iWi9jMgKJhRBAxECE4IFxfcazB2LmzloIoibJI3C12IlY20+KFaLv+71bUJeQ==}
@@ -8666,6 +8672,8 @@ snapshots:
       minimist: 1.2.8
       strip-json-comments: 2.0.1
     optional: true
+
+  react-devtools-cdt-mcp@0.1.0: {}
 
   react-dom@19.2.4(react@19.2.4):
     dependencies:

@@ -12,6 +12,13 @@
       "command": "npx",
       "args": ["-y", "next-devtools-mcp@latest"]
     },
+    "chrome-devtools": {
+      "command": "sh",
+      "args": [
+        "-c",
+        "cd \"${CLAUDE_PROJECT_DIR:-.}/apps/web\" && exec npx -y chrome-devtools-mcp@latest --executablePath \"$(node -p \"require('@playwright/test').chromium.executablePath()\")\" --headless --isolated --categoryExperimentalThirdParty --no-usage-statistics --no-performance-crux"
+      ]
+    },
     "vercel": {
       "type": "http",
       "url": "https://mcp.vercel.com"
