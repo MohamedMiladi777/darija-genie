@@ -3,6 +3,7 @@
   "compilerOptions": {
     "paths": {
       "@/*": ["./src/*"],
+      "@content/*": ["../../content/*"],
       "@workspace/ui/*": ["../../packages/ui/src/*"]
     },
     "plugins": [

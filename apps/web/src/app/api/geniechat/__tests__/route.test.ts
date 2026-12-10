@@ -3,10 +3,10 @@ import { describe, it, expect, vi, beforeEach, type Mock } from "vitest"
 vi.stubEnv("GENIECHAT_PROVIDER", "openai")
 vi.stubEnv("OPENAI_API_KEY", "test-key-123")
 
-vi.mock("@/lib/value-bank", () => ({
+vi.mock("@/app/api/geniechat/_lib/value-bank", () => ({
   loadValueBankPrompt: vi.fn().mockResolvedValue(null),
 }))
-vi.mock("@/lib/geniechat-system-prompt", () => ({
+vi.mock("@/app/api/geniechat/_lib/geniechat-system-prompt", () => ({
   GENIECHAT_SYSTEM_PROMPT: "Test system prompt",
 }))
 

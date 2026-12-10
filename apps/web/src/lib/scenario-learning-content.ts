@@ -1,4 +1,4 @@
-import type { ScenarioId } from "@/app/(main)/learning/scenarios/scenario-data"
+import type { ScenarioId } from "@/lib/scenarios"
 
 export type ScenarioFamily = "restaurant" | "shopping"
 export type WordType = "noun" | "adjective" | "verb"

@@ -1,5 +1,5 @@
-import { GENIECHAT_SYSTEM_PROMPT } from "@/lib/geniechat-system-prompt"
-import { loadValueBankPrompt } from "@/lib/value-bank"
+import { GENIECHAT_SYSTEM_PROMPT } from "@/app/api/geniechat/_lib/geniechat-system-prompt"
+import { loadValueBankPrompt } from "@/app/api/geniechat/_lib/value-bank"
 
 export const runtime = "nodejs"
 export const maxDuration = 60

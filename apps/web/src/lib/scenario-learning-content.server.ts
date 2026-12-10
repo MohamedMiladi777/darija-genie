@@ -2,7 +2,7 @@ import "server-only"
 
 import { and, asc, eq, inArray } from "drizzle-orm"
 
-import type { ScenarioId } from "@/app/(main)/learning/scenarios/scenario-data"
+import type { ScenarioId } from "@/lib/scenarios"
 import { getDb } from "@/db"
 import { valueItems, valuePools } from "@/db/schema"
 
@@ -12,8 +12,8 @@ import {
   type ScenarioProfile,
   type WordType,
 } from "./scenario-learning-content"
-import restaurantSnapshot from "../../../../content/value-bank/restaurant-v2.json"
-import shoppingSnapshot from "../../../../content/value-bank/shopping-v1.json"
+import restaurantSnapshot from "@content/value-bank/restaurant-v2.json"
+import shoppingSnapshot from "@content/value-bank/shopping-v1.json"
 
 type Snapshot = {
   scenario: string
