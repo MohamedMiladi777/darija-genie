@@ -1,0 +1,627 @@
+<!--
+  Source of the welcome scene. Edit this file, then run "pnpm svg:optimize",
+  which writes the small copy that the app loads from public/.
+
+  - Each group with a comment is one piece. The page places pieces by id.
+  - Colours that differ between light and dark are CSS custom properties, set
+    in packages/ui/src/styles/themes/chefchaouen.css. Gradients cannot use
+    them, because browsers do not pass page colours into a gradient here.
+  - The scene is drawn on a grid 660 units wide and 800 units high.
+-->
+<svg xmlns="http://www.w3.org/2000/svg">
+<defs>
+<!-- Small shapes that the pieces below repeat. -->
+<g id="leaf">
+<path d="M0 0C10 -14 26 -10 33 0C26 10 10 14 0 0Z"/>
+<path d="M4 0H26" stroke="#0d2b2a" opacity=".3"/></g>
+<g id="flower">
+<path id="petal" d="M0 0C-8 -5 -5 -11 0 -14C5 -11 8 -5 0 0Z"/>
+<use href="#petal" transform="rotate(120)"/>
+<use href="#petal" transform="rotate(240)"/>
+<circle r="2" fill="#fff3d6"/></g>
+<radialGradient id="glow"><stop offset="0" stop-color="#ffd479" stop-opacity=".75"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient>
+<radialGradient id="halo"><stop offset="0" stop-color="#fff6d8" stop-opacity=".55"/><stop offset="1" stop-color="#fff6d8" stop-opacity="0"/></radialGradient>
+
+<!-- One length of green vine. Every vine in the scene repeats this piece. -->
+<g id="vine">
+<path d="M-4 0C20 -5 48 5 76 0" fill="none" stroke="var(--scene-stem)" stroke-width="3.5" stroke-linecap="round"/>
+<use href="#leaf" fill="var(--scene-leaf-1)" transform="translate(0 -3) rotate(208.2) scale(0.7)"/>
+<use href="#leaf" fill="var(--scene-leaf-2)" transform="translate(5.1 0) rotate(141.6) scale(0.9)"/>
+<use href="#leaf" fill="var(--scene-leaf-3)" transform="translate(10.3 0.4) rotate(52.7) scale(0.8)"/>
+<use href="#leaf" fill="var(--scene-leaf-4)" transform="translate(15.4 -1.7) rotate(216.7) scale(0.8)"/>
+<use href="#leaf" fill="var(--scene-leaf-1)" transform="translate(20.6 2.8) rotate(149.4) scale(0.9)"/>
+<use href="#leaf" fill="var(--scene-leaf-2)" transform="translate(25.7 -0.9) rotate(19.4) scale(0.7)"/>
+<use href="#leaf" fill="var(--scene-leaf-3)" transform="translate(30.9 0.6) rotate(288.8) scale(0.7)"/>
+<use href="#leaf" fill="var(--scene-leaf-4)" transform="translate(36 -1.6) rotate(24.4) scale(0.8)"/>
+<use href="#leaf" fill="var(--scene-leaf-1)" transform="translate(41.1 -2.1) rotate(116.3) scale(0.7)"/>
+<use href="#leaf" fill="var(--scene-leaf-2)" transform="translate(46.3 2.1) rotate(357.1) scale(0.8)"/>
+<use href="#leaf" fill="var(--scene-leaf-3)" transform="translate(51.4 2.5) rotate(52.7) scale(0.8)"/>
+<use href="#leaf" fill="var(--scene-leaf-4)" transform="translate(56.6 0.4) rotate(299.9) scale(1)"/>
+<use href="#leaf" fill="var(--scene-leaf-1)" transform="translate(61.7 0.5) rotate(27.7) scale(1)"/>
+<use href="#leaf" fill="var(--scene-leaf-2)" transform="translate(66.9 -0.7) rotate(347.2) scale(0.9)"/>
+<use href="#leaf" fill="var(--scene-leaf-3)" transform="translate(72 1) rotate(14.5) scale(0.9)"/>
+<use href="#flower" fill="#ffffff" transform="translate(16 -6) rotate(104.7) scale(.85)"/>
+<use href="#flower" fill="#f4ead0" transform="translate(50 6) rotate(69.6) scale(.85)"/>
+</g>
+
+<!-- Vine arch over the alley, standing on the tops of both walls. -->
+<g id="arch">
+<use href="#vine" transform="translate(81 240) rotate(-79.8) scale(1 1)"/>
+<use href="#vine" transform="translate(91.1 183.9) rotate(-60.3) scale(1 -1)"/>
+<use href="#vine" transform="translate(120.5 132.4) rotate(-42.7) scale(1 1)"/>
+<use href="#vine" transform="translate(166.9 89.6) rotate(-27.2) scale(1 -1)"/>
+<use href="#vine" transform="translate(226.6 59) rotate(-13.2) scale(1 1)"/>
+<use href="#vine" transform="translate(294.6 43) rotate(0) scale(1 -1)"/>
+<use href="#vine" transform="translate(365.4 43) rotate(13.2) scale(1 1)"/>
+<use href="#vine" transform="translate(433.4 59) rotate(27.2) scale(1 -1)"/>
+<use href="#vine" transform="translate(493.1 89.6) rotate(42.7) scale(1 1)"/>
+<use href="#vine" transform="translate(539.5 132.4) rotate(60.3) scale(1 -1)"/>
+<use href="#vine" transform="translate(568.9 183.9) rotate(79.8) scale(1 1)"/>
+<use href="#vine" transform="translate(65 240) rotate(-80) scale(1 1)"/>
+<use href="#vine" transform="translate(75.7 179.4) rotate(-60.6) scale(1 -1)"/>
+<use href="#vine" transform="translate(107.1 123.8) rotate(-43.1) scale(1 1)"/>
+<use href="#vine" transform="translate(156.5 77.5) rotate(-27.5) scale(1 -1)"/>
+<use href="#vine" transform="translate(219.9 44.4) rotate(-13.4) scale(1 1)"/>
+<use href="#vine" transform="translate(292.3 27.2) rotate(0) scale(1 -1)"/>
+<use href="#vine" transform="translate(367.7 27.2) rotate(13.4) scale(1 1)"/>
+<use href="#vine" transform="translate(440.1 44.4) rotate(27.5) scale(1 -1)"/>
+<use href="#vine" transform="translate(503.5 77.5) rotate(43.1) scale(1 1)"/>
+<use href="#vine" transform="translate(552.9 123.8) rotate(60.6) scale(1 -1)"/>
+<use href="#vine" transform="translate(584.3 179.4) rotate(80) scale(1 1)"/>
+<use href="#vine" transform="translate(-8 186) rotate(28.9) scale(1 1)"/>
+<use href="#vine" transform="translate(32.3 208.3) rotate(35.5) scale(1 -1)"/>
+<use href="#vine" transform="translate(20 200) rotate(89.4) scale(0.85 0.85)"/>
+<use href="#vine" transform="translate(20.5 247.7) rotate(85.5) scale(0.85 -0.85)"/>
+<use href="#vine" transform="translate(586 238) rotate(-34.3) scale(1 1)"/>
+<use href="#vine" transform="translate(635.8 204) rotate(-16.4) scale(1 -1)"/>
+<use href="#vine" transform="translate(632 196) rotate(86.9) scale(0.85 0.85)"/>
+</g>
+
+<!-- Vine along the top of the text wall, for wide screens. -->
+<g id="wall-vine">
+<use href="#vine" transform="translate(-20 188) rotate(3) scale(0.95 0.95)"/>
+<use href="#vine" transform="translate(42 192) rotate(2) scale(0.95 -0.95)"/>
+<use href="#vine" transform="translate(104 194) rotate(-2) scale(0.95 0.95)"/>
+<use href="#vine" transform="translate(166 191) rotate(-4) scale(0.95 -0.95)"/>
+<use href="#vine" transform="translate(228 187) rotate(0) scale(0.95 0.95)"/>
+<use href="#vine" transform="translate(290 188) rotate(3) scale(0.95 -0.95)"/>
+<use href="#vine" transform="translate(352 192) rotate(2) scale(0.95 0.95)"/>
+<use href="#vine" transform="translate(414 194) rotate(-2) scale(0.95 -0.95)"/>
+<use href="#vine" transform="translate(476 191) rotate(-4) scale(0.95 0.95)"/>
+<use href="#vine" transform="translate(538 187) rotate(0) scale(0.95 -0.95)"/>
+<use href="#vine" transform="translate(600 188) rotate(3) scale(0.95 0.95)"/>
+<use href="#vine" transform="translate(662 192) rotate(2) scale(0.95 -0.95)"/>
+<use href="#vine" transform="translate(46 190) rotate(84.8) scale(0.85 0.85)"/>
+<use href="#vine" transform="translate(350 190) rotate(84) scale(0.85 0.85)"/>
+<use href="#vine" transform="translate(520 190) rotate(86.1) scale(0.85 0.85)"/>
+<use href="#vine" transform="translate(612 190) rotate(89.4) scale(0.85 0.85)"/>
+<use href="#vine" transform="translate(612.5 239.8) rotate(85.7) scale(0.85 -0.85)"/>
+</g>
+
+<!-- Stars and cloud above the alley. -->
+<g id="sky-alley">
+<g opacity="var(--scene-night)">
+<circle cx="610.4" cy="7.4" r="1.1" fill="#fff8e0" opacity="0.6"/>
+<circle cx="58.5" cy="138" r="1.6" fill="#fff8e0" opacity="0.7"/>
+<circle cx="606.7" cy="162.4" r="1.4" fill="#fff8e0" opacity="0.6"/>
+<circle cx="126.3" cy="92.2" r="0.7" fill="#fff8e0" opacity="0.6"/>
+<circle cx="45.3" cy="119.2" r="0.8" fill="#fff8e0" opacity="0.8"/>
+<circle cx="55.6" cy="186.2" r="1.5" fill="#fff8e0" opacity="0.9"/>
+<circle cx="49.5" cy="123" r="1.4" fill="#fff8e0" opacity="0.5"/>
+<circle cx="621.2" cy="61.2" r="1.4" fill="#fff8e0" opacity="0.6"/>
+<circle cx="84.4" cy="168.2" r="1.5" fill="#fff8e0" opacity="0.6"/>
+<circle cx="2.5" cy="79.7" r="0.8" fill="#fff8e0" opacity="0.8"/>
+<circle cx="165.5" cy="66.5" r="1.6" fill="#fff8e0" opacity="0.5"/>
+<circle cx="551.2" cy="101.5" r="1.2" fill="#fff8e0" opacity="0.7"/>
+<circle cx="439.2" cy="197.9" r="1.5" fill="#fff8e0" opacity="0.8"/>
+<circle cx="71" cy="27.5" r="1.4" fill="#fff8e0" opacity="0.5"/>
+<circle cx="502.3" cy="125.1" r="1.3" fill="#fff8e0" opacity="0.7"/>
+<circle cx="129.9" cy="163.4" r="1.1" fill="#fff8e0" opacity="0.8"/>
+<circle cx="487.3" cy="217.5" r="1" fill="#fff8e0" opacity="0.8"/>
+<circle cx="515.4" cy="191.9" r="1" fill="#fff8e0" opacity="0.6"/>
+<circle cx="1" cy="200.9" r="1.1" fill="#fff8e0" opacity="0.6"/>
+<circle cx="62.2" cy="206.4" r="1" fill="#fff8e0" opacity="0.5"/>
+<circle cx="166.9" cy="62.2" r="1.5" fill="#fff8e0" opacity="0.6"/>
+<circle cx="568.5" cy="186.6" r="1.3" fill="#fff8e0" opacity="0.7"/></g>
+<g transform="translate(40 96) scale(1)">
+<g fill="var(--scene-cloud)" opacity="var(--scene-cloud-opacity)">
+<rect x="-46" y="-10" width="92" height="18" rx="9"/>
+<circle cx="-16" cy="-12" r="15"/>
+<circle cx="10" cy="-16" r="19"/>
+<circle cx="30" cy="-8" r="11"/></g></g>
+</g>
+
+<!-- Stars, clouds and birds above the text wall. -->
+<g id="sky-wall">
+<g opacity="var(--scene-night)">
+<circle cx="239.6" cy="113.7" r="1.5" fill="#fff8e0" opacity="0.7"/>
+<circle cx="110.8" cy="78.5" r="1.4" fill="#fff8e0" opacity="0.7"/>
+<circle cx="67.3" cy="169" r="1.5" fill="#fff8e0" opacity="0.6"/>
+<circle cx="241.5" cy="129.7" r="1.2" fill="#fff8e0" opacity="0.8"/>
+<circle cx="110.8" cy="20" r="0.9" fill="#fff8e0" opacity="0.8"/>
+<circle cx="627.7" cy="154" r="1.5" fill="#fff8e0" opacity="0.6"/>
+<circle cx="452.2" cy="107.5" r="1.1" fill="#fff8e0" opacity="0.9"/>
+<circle cx="467.2" cy="54.6" r="1" fill="#fff8e0" opacity="0.7"/>
+<circle cx="47" cy="153.2" r="1.6" fill="#fff8e0" opacity="0.7"/>
+<circle cx="378.5" cy="79.2" r="1.1" fill="#fff8e0" opacity="0.9"/>
+<circle cx="295.8" cy="84.7" r="1" fill="#fff8e0" opacity="0.6"/>
+<circle cx="343.9" cy="123.5" r="0.9" fill="#fff8e0" opacity="0.8"/>
+<circle cx="424.5" cy="92.6" r="1.2" fill="#fff8e0" opacity="0.9"/>
+<circle cx="151.3" cy="152.5" r="0.9" fill="#fff8e0" opacity="0.5"/>
+<circle cx="174.6" cy="71.5" r="1.2" fill="#fff8e0" opacity="0.7"/>
+<circle cx="111.6" cy="29.2" r="0.7" fill="#fff8e0" opacity="0.7"/>
+<circle cx="443.5" cy="131" r="0.9" fill="#fff8e0" opacity="0.8"/>
+<circle cx="157.1" cy="99.9" r="1.1" fill="#fff8e0" opacity="0.9"/>
+<circle cx="564.4" cy="40.4" r="1.6" fill="#fff8e0" opacity="0.9"/>
+<circle cx="304.7" cy="67.6" r="1.6" fill="#fff8e0" opacity="0.9"/>
+<circle cx="433.4" cy="91" r="1" fill="#fff8e0" opacity="0.8"/>
+<circle cx="104.8" cy="23.7" r="1.3" fill="#fff8e0" opacity="0.7"/>
+<circle cx="570.2" cy="44.8" r="1.2" fill="#fff8e0" opacity="0.9"/>
+<circle cx="220.7" cy="28" r="1.1" fill="#fff8e0" opacity="0.7"/>
+<circle cx="284.6" cy="35.2" r="0.9" fill="#fff8e0" opacity="0.7"/>
+<circle cx="1.8" cy="74.6" r="1.1" fill="#fff8e0" opacity="0.7"/>
+<circle cx="61.7" cy="99.3" r="1.4" fill="#fff8e0" opacity="0.5"/>
+<circle cx="429.4" cy="68.4" r="1.3" fill="#fff8e0" opacity="0.5"/>
+<circle cx="353.6" cy="141.7" r="1.1" fill="#fff8e0" opacity="0.6"/>
+<circle cx="109.5" cy="11.4" r="1.6" fill="#fff8e0" opacity="0.7"/>
+<circle cx="441.7" cy="54.5" r="0.8" fill="#fff8e0" opacity="0.6"/>
+<circle cx="22.7" cy="156.1" r="1.1" fill="#fff8e0" opacity="0.9"/>
+<circle cx="563.8" cy="142.3" r="1.3" fill="#fff8e0" opacity="0.9"/>
+<circle cx="553.2" cy="120.3" r="1.6" fill="#fff8e0" opacity="0.6"/></g>
+<g transform="translate(60 92) scale(1.1)">
+<g fill="var(--scene-cloud)" opacity="var(--scene-cloud-opacity)">
+<rect x="-46" y="-10" width="92" height="18" rx="9"/>
+<circle cx="-16" cy="-12" r="15"/>
+<circle cx="10" cy="-16" r="19"/>
+<circle cx="30" cy="-8" r="11"/></g></g>
+<g transform="translate(510 140) scale(1.2)">
+<g fill="var(--scene-cloud)" opacity="var(--scene-cloud-opacity)">
+<rect x="-46" y="-10" width="92" height="18" rx="9"/>
+<circle cx="-16" cy="-12" r="15"/>
+<circle cx="10" cy="-16" r="19"/>
+<circle cx="30" cy="-8" r="11"/></g></g>
+<g opacity="var(--scene-day)" fill="none" stroke="#172554" stroke-width="1.8" stroke-linecap="round">
+<path transform="translate(160 120) scale(1.2)" d="M-9 -3Q-4 -8 0 0Q4 -8 9 -3"/>
+<path transform="translate(198 104) scale(1)" d="M-9 -3Q-4 -8 0 0Q4 -8 9 -3"/>
+<path transform="translate(440 70) scale(1)" d="M-9 -3Q-4 -8 0 0Q4 -8 9 -3"/></g>
+</g>
+
+<!-- Crescent moon at night, sun by day. Centred on 0,0. -->
+<g id="sky-light">
+<circle cx="0" cy="0" r="90" fill="url(#halo)"/>
+<path d="M10.5 -28.2A30 30 0 1 0 28.2 10.5A24 24 0 0 1 10.5 -28.2Z" fill="#fff3cf" opacity="var(--scene-night)"/>
+<circle cx="0" cy="0" r="30" fill="#f6dfa0" opacity="var(--scene-day)"/>
+</g>
+
+<!-- The alley: mountains, town, house, walls, stairs and pots. -->
+<g id="alley">
+<g>
+<path d="M-20 390V322L76 298L228.4 190L296.8 258L350 286L448.8 210L532.4 290L684 270L780 318V390Z" fill="var(--scene-mountain-far)"/>
+<path d="M-20 390V350L136.8 322L304 358L471.2 330L623.2 354L780 326V390Z" fill="var(--scene-mountain-near)"/>
+<rect x="128.4" y="318.3" width="39.5" height="67.7" fill="var(--scene-house-3)"/>
+<rect x="126.8" y="318.3" width="42.6" height="4.2" fill="var(--scene-cope)"/>
+<rect x="156.8" y="318.3" width="11.1" height="67.7" fill="#0a1030" opacity=".1"/>
+<path d="M144.4 341.5V333.6A3.7 3.7 0 0 1 151.8 333.6V341.5Z" fill="var(--scene-window)"/>
+<rect x="168.7" y="328.7" width="39.5" height="57.3" fill="var(--scene-house-1)"/>
+<rect x="167.2" y="328.7" width="42.7" height="4.2" fill="var(--scene-cope)"/>
+<rect x="197.2" y="328.7" width="11.1" height="57.3" fill="#0a1030" opacity=".1"/>
+<path d="M184.8 351.9V344A3.7 3.7 0 0 1 192.2 344V351.9Z" fill="var(--scene-window-lit)"/>
+<rect x="206.8" y="310.1" width="52" height="75.9" fill="var(--scene-house-2)"/>
+<rect x="205.2" y="310.1" width="55.2" height="4.2" fill="var(--scene-cope)"/>
+<rect x="244.2" y="310.1" width="14.6" height="75.9" fill="#0a1030" opacity=".1"/>
+<path d="M220.4 333.3V325.4A3.7 3.7 0 0 1 227.8 325.4V333.3Z" fill="var(--scene-window)"/>
+<path d="M237.7 333.3V325.4A3.7 3.7 0 0 1 245.1 325.4V333.3Z" fill="var(--scene-window)"/>
+<rect x="260.4" y="328.1" width="44.3" height="57.9" fill="var(--scene-house-3)"/>
+<rect x="258.8" y="328.1" width="47.5" height="4.2" fill="var(--scene-cope)"/>
+<rect x="292.3" y="328.1" width="12.4" height="57.9" fill="#0a1030" opacity=".1"/>
+<path d="M271.5 351.3V343.4A3.7 3.7 0 0 1 278.9 343.4V351.3Z" fill="var(--scene-window)"/>
+<path d="M286.3 351.3V343.4A3.7 3.7 0 0 1 293.6 343.4V351.3Z" fill="var(--scene-window)"/>
+<rect x="307.6" y="331.5" width="33" height="54.5" fill="var(--scene-house-2)"/>
+<rect x="306" y="331.5" width="36.2" height="4.2" fill="var(--scene-cope)"/>
+<rect x="331.4" y="331.5" width="9.2" height="54.5" fill="#0a1030" opacity=".1"/>
+<path d="M320.4 354.7V346.8A3.7 3.7 0 0 1 327.8 346.8V354.7Z" fill="var(--scene-window)"/>
+<rect x="340.6" y="315.1" width="44" height="70.9" fill="var(--scene-house-3)"/>
+<rect x="339" y="315.1" width="47.2" height="4.2" fill="var(--scene-cope)"/>
+<rect x="372.3" y="315.1" width="12.3" height="70.9" fill="#0a1030" opacity=".1"/>
+<path d="M351.6 338.3V330.4A3.7 3.7 0 0 1 359 330.4V338.3Z" fill="var(--scene-window-lit)"/>
+<path d="M366.3 338.3V330.4A3.7 3.7 0 0 1 373.7 330.4V338.3Z" fill="var(--scene-window)"/>
+<rect x="384.2" y="326.2" width="37.7" height="59.8" fill="var(--scene-house-4)"/>
+<rect x="382.6" y="326.2" width="40.9" height="4.2" fill="var(--scene-cope)"/>
+<rect x="411.4" y="326.2" width="10.6" height="59.8" fill="#0a1030" opacity=".1"/>
+<path d="M399.4 349.4V341.5A3.7 3.7 0 0 1 406.8 341.5V349.4Z" fill="var(--scene-window)"/>
+<rect x="421.4" y="320.8" width="53.4" height="65.2" fill="var(--scene-house-4)"/>
+<rect x="419.9" y="320.8" width="56.6" height="4.2" fill="var(--scene-cope)"/>
+<rect x="459.9" y="320.8" width="15" height="65.2" fill="#0a1030" opacity=".1"/>
+<path d="M435.5 344V336.1A3.7 3.7 0 0 1 442.9 336.1V344Z" fill="var(--scene-window-lit)"/>
+<path d="M453.3 344V336.1A3.7 3.7 0 0 1 460.7 336.1V344Z" fill="var(--scene-window)"/>
+<rect x="473.6" y="313.7" width="35.3" height="72.3" fill="var(--scene-house-4)"/>
+<rect x="472" y="313.7" width="38.5" height="4.2" fill="var(--scene-cope)"/>
+<rect x="499" y="313.7" width="9.9" height="72.3" fill="#0a1030" opacity=".1"/>
+<path d="M487.6 336.9V329A3.7 3.7 0 0 1 494.9 329V336.9Z" fill="var(--scene-window-lit)"/>
+<rect x="513" y="312" width="41.4" height="74" fill="var(--scene-house-4)"/>
+<rect x="511.4" y="312" width="44.5" height="4.2" fill="var(--scene-cope)"/>
+<rect x="542.8" y="312" width="11.6" height="74" fill="#0a1030" opacity=".1"/>
+<path d="M530 335.2V327.3A3.7 3.7 0 0 1 537.4 327.3V335.2Z" fill="var(--scene-window)"/>
+<rect x="111.1" y="339.5" width="44.2" height="46.5" fill="var(--scene-house-3)"/>
+<rect x="109.5" y="339.5" width="47.4" height="4.2" fill="var(--scene-cope)"/>
+<rect x="142.9" y="339.5" width="12.4" height="46.5" fill="#0a1030" opacity=".1"/>
+<path d="M122.1 362.7V354.8A3.7 3.7 0 0 1 129.5 354.8V362.7Z" fill="var(--scene-window-lit)"/>
+<path d="M136.9 362.7V354.8A3.7 3.7 0 0 1 144.2 354.8V362.7Z" fill="var(--scene-window-lit)"/>
+<rect x="158.2" y="341.4" width="46.8" height="44.6" fill="var(--scene-house-1)"/>
+<rect x="156.6" y="341.4" width="50" height="4.2" fill="var(--scene-cope)"/>
+<rect x="191.9" y="341.4" width="13.1" height="44.6" fill="#0a1030" opacity=".1"/>
+<path d="M170.1 364.6V356.7A3.7 3.7 0 0 1 177.5 356.7V364.6Z" fill="var(--scene-window-lit)"/>
+<path d="M185.7 364.6V356.7A3.7 3.7 0 0 1 193.1 356.7V364.6Z" fill="var(--scene-window)"/>
+<rect x="205.1" y="351" width="38.4" height="35" fill="var(--scene-house-3)"/>
+<rect x="203.5" y="351" width="41.5" height="4.2" fill="var(--scene-cope)"/>
+<rect x="232.7" y="351" width="10.7" height="35" fill="#0a1030" opacity=".1"/>
+<path d="M220.6 374.2V366.3A3.7 3.7 0 0 1 228 366.3V374.2Z" fill="var(--scene-window-lit)"/>
+<rect x="245.3" y="342.3" width="52" height="43.7" fill="var(--scene-house-4)"/>
+<rect x="243.7" y="342.3" width="55.2" height="4.2" fill="var(--scene-cope)"/>
+<rect x="282.8" y="342.3" width="14.6" height="43.7" fill="#0a1030" opacity=".1"/>
+<path d="M259 365.5V357.6A3.7 3.7 0 0 1 266.3 357.6V365.5Z" fill="var(--scene-window)"/>
+<path d="M276.3 365.5V357.6A3.7 3.7 0 0 1 283.7 357.6V365.5Z" fill="var(--scene-window)"/>
+<rect x="294.7" y="338.5" width="47.5" height="47.5" fill="var(--scene-house-4)"/>
+<rect x="293.1" y="338.5" width="50.7" height="4.2" fill="var(--scene-cope)"/>
+<rect x="328.9" y="338.5" width="13.3" height="47.5" fill="#0a1030" opacity=".1"/>
+<path d="M306.8 361.7V353.8A3.7 3.7 0 0 1 314.2 353.8V361.7Z" fill="var(--scene-window-lit)"/>
+<path d="M322.7 361.7V353.8A3.7 3.7 0 0 1 330 353.8V361.7Z" fill="var(--scene-window)"/>
+<rect x="343.8" y="350.2" width="47.8" height="35.8" fill="var(--scene-house-3)"/>
+<rect x="342.2" y="350.2" width="51" height="4.2" fill="var(--scene-cope)"/>
+<rect x="378.2" y="350.2" width="13.4" height="35.8" fill="#0a1030" opacity=".1"/>
+<path d="M356 373.4V365.5A3.7 3.7 0 0 1 363.4 365.5V373.4Z" fill="var(--scene-window)"/>
+<path d="M372 373.4V365.5A3.7 3.7 0 0 1 379.3 365.5V373.4Z" fill="var(--scene-window-lit)"/>
+<rect x="392.5" y="335.1" width="49" height="50.9" fill="var(--scene-house-2)"/>
+<rect x="390.9" y="335.1" width="52.1" height="4.2" fill="var(--scene-cope)"/>
+<rect x="427.8" y="335.1" width="13.7" height="50.9" fill="#0a1030" opacity=".1"/>
+<path d="M405.2 358.3V350.4A3.7 3.7 0 0 1 412.5 350.4V358.3Z" fill="var(--scene-window)"/>
+<path d="M421.5 358.3V350.4A3.7 3.7 0 0 1 428.9 350.4V358.3Z" fill="var(--scene-window-lit)"/>
+<rect x="440.2" y="353.7" width="48.9" height="32.3" fill="var(--scene-house-2)"/>
+<rect x="438.7" y="353.7" width="52.1" height="4.2" fill="var(--scene-cope)"/>
+<rect x="475.5" y="353.7" width="13.7" height="32.3" fill="#0a1030" opacity=".1"/>
+<path d="M452.9 376.9V369A3.7 3.7 0 0 1 460.2 369V376.9Z" fill="var(--scene-window-lit)"/>
+<path d="M469.2 376.9V369A3.7 3.7 0 0 1 476.6 369V376.9Z" fill="var(--scene-window-lit)"/>
+<rect x="488.9" y="335.3" width="47" height="50.7" fill="var(--scene-house-3)"/>
+<rect x="487.3" y="335.3" width="50.1" height="4.2" fill="var(--scene-cope)"/>
+<rect x="522.7" y="335.3" width="13.1" height="50.7" fill="#0a1030" opacity=".1"/>
+<path d="M500.9 358.5V350.6A3.7 3.7 0 0 1 508.3 350.6V358.5Z" fill="var(--scene-window)"/>
+<path d="M516.5 358.5V350.6A3.7 3.7 0 0 1 523.9 350.6V358.5Z" fill="var(--scene-window-lit)"/>
+<g transform="translate(372 285.2)">
+<rect x="-2.9" y="-3.5" width="2.9" height="85" fill="#d9c9a3"/>
+<circle cx="-1.4" cy="-4.6" r="2.9" fill="#e9c46a"/>
+<path d="M0 0C19.3 -5.4 38.5 5.4 57.8 0V38.5C38.5 43.9 19.3 33.1 0 38.5Z" fill="#c1272e"/>
+<path d="M28.9 7.7L35.7 28.6L17.9 15.7L39.9 15.7L22.1 28.6Z" fill="none" stroke="#006233" stroke-width="2.1" stroke-linejoin="round"/></g></g>
+<g>
+<rect x="246" y="360" width="168" height="120" fill="var(--scene-house-far)"/>
+<rect x="243" y="351.5" width="174" height="10.2" fill="var(--scene-cope)"/>
+<path d="M297.4 480V417.6A32.6 32.6 0 0 1 362.6 417.6V480Z" fill="var(--scene-frame)"/>
+<path d="M304.5 480V417.1A25.5 25.5 0 0 1 355.5 417.1V480Z" fill="var(--scene-door)"/>
+<path d="M330 391.6V480" fill="none" stroke="#0d3b40" stroke-width="1.5"/>
+<circle cx="314.7" cy="420.6" r="1.1" fill="#e9c46a"/>
+<circle cx="314.7" cy="434.5" r="1.1" fill="#e9c46a"/>
+<circle cx="314.7" cy="448.3" r="1.1" fill="#e9c46a"/>
+<circle cx="314.7" cy="462.2" r="1.1" fill="#e9c46a"/>
+<circle cx="322.4" cy="420.6" r="1.1" fill="#e9c46a"/>
+<circle cx="322.4" cy="434.5" r="1.1" fill="#e9c46a"/>
+<circle cx="322.4" cy="448.3" r="1.1" fill="#e9c46a"/>
+<circle cx="322.4" cy="462.2" r="1.1" fill="#e9c46a"/>
+<circle cx="337.6" cy="420.6" r="1.1" fill="#e9c46a"/>
+<circle cx="337.6" cy="434.5" r="1.1" fill="#e9c46a"/>
+<circle cx="337.6" cy="448.3" r="1.1" fill="#e9c46a"/>
+<circle cx="337.6" cy="462.2" r="1.1" fill="#e9c46a"/>
+<circle cx="345.3" cy="420.6" r="1.1" fill="#e9c46a"/>
+<circle cx="345.3" cy="434.5" r="1.1" fill="#e9c46a"/>
+<circle cx="345.3" cy="448.3" r="1.1" fill="#e9c46a"/>
+<circle cx="345.3" cy="462.2" r="1.1" fill="#e9c46a"/>
+<path d="M263.5 414.4V393.2A9.3 9.3 0 0 1 282.2 393.2V414.4Z" fill="var(--scene-window-lit)" stroke="var(--scene-frame)" stroke-width="3"/>
+<path d="M377.8 414.4V393.2A9.3 9.3 0 0 1 396.5 393.2V414.4Z" fill="var(--scene-window-lit)" stroke="var(--scene-frame)" stroke-width="3"/></g>
+<g>
+<polygon points="0,190 246,360 246,480 0,800" fill="var(--scene-wall-left)"/>
+<polygon points="0,568.2 246,434.4 246,480 0,800" fill="var(--scene-wall-low)" opacity=".75"/>
+<polygon points="0,176.4 246,353.2 246,362 0,198.5" fill="var(--scene-cope)"/>
+<polygon points="660,190 414,360 414,480 660,800" fill="var(--scene-wall-right)"/>
+<polygon points="660,568.2 414,434.4 414,480 660,800" fill="var(--scene-wall-low)" opacity=".75"/>
+<polygon points="660,176.4 414,353.2 414,362 660,198.5" fill="var(--scene-cope)"/></g>
+<g>
+<g transform="translate(122 448) scale(1.3) skewY(-7) scale(.9 1)">
+<rect x="-46" y="-54" width="100" height="124" fill="#0a1030" opacity=".28" rx="2"/>
+<path d="M0 -84L-34 -61M0 -84L34 -61" fill="none" stroke="#7a5a2a" stroke-width="2"/>
+<circle cx="0" cy="-85" r="3.4" fill="#e9c46a"/>
+<rect x="-50" y="-62" width="100" height="124" fill="#8a5a2b" rx="2"/>
+<rect x="-46" y="-58" width="92" height="116" fill="#d9a441"/>
+<rect x="-42" y="-54" width="84" height="108" fill="#8a5a2b"/>
+<rect x="-39" y="-51" width="78" height="102" fill="#fff6e2"/>
+<rect x="-33" y="-45" width="66" height="90" fill="#f0b45a"/>
+<path d="M-27 45V-8C-34 -20 -22 -38 0 -42C22 -38 34 -20 27 -8V45Z" fill="#176b78"/>
+<path d="M-22 45V-7C-28 -17 -18 -32 0 -36C18 -32 28 -17 22 -7V45Z" fill="#1f8793"/>
+<rect x="-33" y="25" width="66" height="20" fill="#b5432f"/>
+<path d="M-33 30L-27.5 36L-22 30L-16.5 36L-11 30L-5.5 36L0 30L5.5 36L11 30L16.5 36L22 30L27.5 36L33 30" fill="none" stroke="#ffe1b0" stroke-width="1.6"/>
+<ellipse cx="0" cy="26" rx="30" ry="4" fill="#e9c46a"/>
+<g transform="translate(-3 22) scale(0.46)">
+<path d="M-25 -48C-64 -60 -66 2 -31 -10" fill="none" stroke="#9fabc0" stroke-width="6" stroke-linecap="round"/>
+<path d="M30 -18C52 -20 48 -48 65 -60L73 -55C62 -42 66 -4 30 -4Z" fill="#9fabc0"/>
+<path d="M-34 0C-46 -30 -27 -52 -15 -56H15C27 -52 46 -30 34 0Q0 9 -34 0Z" fill="#dfe5ee"/>
+<path d="M14 -55C26 -51 45 -30 33 0Q22 4 12 4C26 -14 24 -40 14 -55Z" fill="#9fabc0" opacity=".55"/>
+<path d="M-24 -38C-32 -26 -32 -14 -28 -6" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" opacity=".9"/>
+<path d="M-37 -26Q0 -16 37 -26M-39 -17Q0 -7 39 -17" fill="none" stroke="#7b88a1" stroke-width="1.6"/>
+<path d="M-28 -20L-21 -13M-16 -17L-9 -10M-3 -16L4 -9M10 -17L16 -10M22 -19L28 -13" fill="none" stroke="#7b88a1" stroke-width="1.6"/>
+<rect x="-23" y="2" width="46" height="6" fill="#9fabc0" rx="3"/>
+<rect x="-18" y="-62" width="36" height="7" fill="#9fabc0" rx="3"/>
+<path d="M-16 -62C-15 -84 15 -84 16 -62Z" fill="#dfe5ee"/>
+<circle cx="0" cy="-82" r="4.5" fill="#9fabc0"/>
+<circle cx="0" cy="-90" r="3" fill="#dfe5ee"/></g>
+<path d="M29 -10c-3 -4 4 -6 1 -11" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" opacity=".8"/></g></g>
+<g>
+<g transform="translate(540 360) skewY(11) scale(.8 1)">
+<path d="M-29 100V29A29 29 0 0 1 29 29V100Z" fill="var(--scene-window-lit)" stroke="var(--scene-frame)" stroke-width="9.3"/>
+<path d="M0 2V100M-29 50H29" fill="none" stroke="var(--scene-frame)" stroke-width="4"/></g>
+<g transform="translate(455 420) scale(0.95)">
+<circle opacity="var(--scene-night)" r="52" fill="url(#glow)"/>
+<rect x="-0.8" y="-38" width="1.6" height="14" fill="#8a6a2f"/>
+<path d="M-9 -16L0 -27L9 -16Z" fill="#b98a35"/>
+<path d="M-12 -16H12L9 14H-9Z" fill="var(--scene-lantern)"/>
+<path d="M-12 -16H-4L-3 14H-9Z" fill="#d9476c" opacity=".55"/>
+<path d="M4 -16H12L9 14H3Z" fill="#1f8a86" opacity=".6"/>
+<path d="M-12 -16H12L9 14H-9ZM-4 -16L-3 14M4 -16L3 14M-11 -2H11" fill="none" stroke="#8a6a2f" stroke-width="1.8"/>
+<rect x="-7" y="14" width="14" height="4" fill="#b98a35"/></g></g>
+<g>
+<polygon points="246,480 414,480 419.6,487.3 240.4,487.3" fill="var(--scene-tread)"/>
+<polygon points="240.4,487.3 419.6,487.3 427.3,497.3 232.7,497.3" fill="var(--scene-riser)"/>
+<polygon points="232.7,497.3 427.3,497.3 437.5,510.5 222.5,510.5" fill="var(--scene-tread)"/>
+<polygon points="222.5,510.5 437.5,510.5 451.6,528.9 208.4,528.9" fill="var(--scene-riser)"/>
+<polygon points="208.4,528.9 451.6,528.9 464.8,546.1 195.2,546.1" fill="var(--scene-tread)"/>
+<polygon points="195.2,546.1 464.8,546.1 483,569.8 177,569.8" fill="var(--scene-riser)"/>
+<polygon points="177,569.8 483,569.8 498.7,590.1 161.3,590.1" fill="var(--scene-tread)"/>
+<polygon points="161.3,590.1 498.7,590.1 520.3,618.2 139.7,618.2" fill="var(--scene-riser)"/>
+<polygon points="139.7,618.2 520.3,618.2 538,641.3 122,641.3" fill="var(--scene-tread)"/>
+<polygon points="122,641.3 538,641.3 562.5,673.2 97.5,673.2" fill="var(--scene-riser)"/>
+<polygon points="97.5,673.2 562.5,673.2 582.1,698.7 77.9,698.7" fill="var(--scene-tread)"/>
+<polygon points="77.9,698.7 582.1,698.7 609.2,733.9 50.8,733.9" fill="var(--scene-riser)"/>
+<polygon points="50.8,733.9 609.2,733.9 630.5,761.7 29.5,761.7" fill="var(--scene-tread)"/>
+<polygon points="29.5,761.7 630.5,761.7 660,800 0,800" fill="var(--scene-riser)"/></g>
+<g>
+<g transform="translate(239.6 506.8) scale(0.884)">
+<ellipse cx="3" cy="0" rx="25" ry="5" fill="#0a1030" opacity=".22"/>
+<use href="#leaf" fill="var(--scene-leaf-2)" transform="translate(0 -28) rotate(-165) scale(1.2)"/>
+<use href="#leaf" fill="var(--scene-leaf-1)" transform="translate(0 -28) rotate(-150) scale(1.1)"/>
+<use href="#leaf" fill="var(--scene-leaf-1)" transform="translate(0 -28) rotate(-135) scale(1.1)"/>
+<use href="#leaf" fill="var(--scene-leaf-4)" transform="translate(0 -28) rotate(-120) scale(1.1)"/>
+<use href="#leaf" fill="var(--scene-leaf-1)" transform="translate(0 -28) rotate(-105) scale(1.2)"/>
+<use href="#leaf" fill="var(--scene-leaf-2)" transform="translate(0 -28) rotate(-90) scale(1.1)"/>
+<use href="#leaf" fill="var(--scene-leaf-2)" transform="translate(0 -28) rotate(-75) scale(1)"/>
+<use href="#leaf" fill="var(--scene-leaf-2)" transform="translate(0 -28) rotate(-60) scale(1.3)"/>
+<use href="#leaf" fill="var(--scene-leaf-2)" transform="translate(0 -28) rotate(-45) scale(1.2)"/>
+<use href="#leaf" fill="var(--scene-leaf-1)" transform="translate(0 -28) rotate(-30) scale(1.2)"/>
+<use href="#leaf" fill="var(--scene-leaf-3)" transform="translate(0 -28) rotate(-15) scale(1.3)"/>
+<path d="M-16 -26H16L12 0H-12Z" fill="#ffffff"/>
+<path d="M6 -26H16L12 0H4Z" fill="#0a1030" opacity=".14"/>
+<rect x="-19" y="-31" width="38" height="8" fill="#ffffff" rx="2"/>
+<rect x="-19" y="-31" width="38" height="3" fill="#ffffff" opacity=".25" rx="1.5"/></g>
+<g transform="translate(420.4 506.8) scale(0.884)">
+<ellipse cx="3" cy="0" rx="25" ry="5" fill="#0a1030" opacity=".22"/>
+<use href="#leaf" fill="var(--scene-leaf-2)" transform="translate(0 -28) rotate(-165) scale(1.2)"/>
+<use href="#leaf" fill="var(--scene-leaf-2)" transform="translate(0 -28) rotate(-150) scale(1.1)"/>
+<use href="#leaf" fill="var(--scene-leaf-3)" transform="translate(0 -28) rotate(-135) scale(1.1)"/>
+<use href="#leaf" fill="var(--scene-leaf-2)" transform="translate(0 -28) rotate(-120) scale(1.2)"/>
+<use href="#leaf" fill="var(--scene-leaf-1)" transform="translate(0 -28) rotate(-105) scale(1.3)"/>
+<use href="#leaf" fill="var(--scene-leaf-4)" transform="translate(0 -28) rotate(-90) scale(1.1)"/>
+<use href="#leaf" fill="var(--scene-leaf-3)" transform="translate(0 -28) rotate(-75) scale(1.2)"/>
+<use href="#leaf" fill="var(--scene-leaf-1)" transform="translate(0 -28) rotate(-60) scale(1)"/>
+<use href="#leaf" fill="var(--scene-leaf-1)" transform="translate(0 -28) rotate(-45) scale(1.3)"/>
+<use href="#leaf" fill="var(--scene-leaf-3)" transform="translate(0 -28) rotate(-30) scale(1.3)"/>
+<use href="#leaf" fill="var(--scene-leaf-1)" transform="translate(0 -28) rotate(-15) scale(1.3)"/>
+<path d="M-16 -26H16L12 0H-12Z" fill="var(--scene-clay)"/>
+<path d="M6 -26H16L12 0H4Z" fill="#0a1030" opacity=".14"/>
+<rect x="-19" y="-31" width="38" height="8" fill="var(--scene-clay)" rx="2"/>
+<rect x="-19" y="-31" width="38" height="3" fill="#ffffff" opacity=".25" rx="1.5"/></g>
+<g transform="translate(216.4 541.1) scale(1.054)">
+<ellipse cx="3" cy="0" rx="25" ry="5" fill="#0a1030" opacity=".22"/>
+<circle cx="-15" cy="-42" r="14" fill="var(--scene-leaf-1)"/>
+<circle cx="14" cy="-43" r="15" fill="var(--scene-leaf-3)"/>
+<circle cx="0" cy="-54" r="16" fill="var(--scene-leaf-3)"/>
+<circle cx="0" cy="-38" r="15" fill="var(--scene-leaf-4)"/>
+<use href="#flower" fill="#ffffff" transform="translate(-19 -46) rotate(16.3) scale(.62)"/>
+<use href="#flower" fill="#ffffff" transform="translate(-5 -62) rotate(71.6) scale(.62)"/>
+<use href="#flower" fill="#f4c95d" transform="translate(11 -54) rotate(51.7) scale(.62)"/>
+<use href="#flower" fill="#ffffff" transform="translate(20 -40) rotate(2.3) scale(.62)"/>
+<use href="#flower" fill="#ffffff" transform="translate(-7 -43) rotate(10) scale(.62)"/>
+<use href="#flower" fill="#ffffff" transform="translate(6 -36) rotate(15.9) scale(.62)"/>
+<use href="#flower" fill="#ffffff" transform="translate(-14 -56) rotate(105.7) scale(.62)"/>
+<path d="M-16 -26H16L12 0H-12Z" fill="var(--scene-glaze)"/>
+<path d="M6 -26H16L12 0H4Z" fill="#0a1030" opacity=".14"/>
+<rect x="-19" y="-31" width="38" height="8" fill="var(--scene-glaze)" rx="2"/>
+<rect x="-19" y="-31" width="38" height="3" fill="#ffffff" opacity=".25" rx="1.5"/></g>
+<g transform="translate(443.6 541.1) scale(1.054)">
+<ellipse cx="3" cy="0" rx="25" ry="5" fill="#0a1030" opacity=".22"/>
+<circle cx="-15" cy="-42" r="14" fill="var(--scene-leaf-3)"/>
+<circle cx="14" cy="-43" r="15" fill="var(--scene-leaf-3)"/>
+<circle cx="0" cy="-54" r="16" fill="var(--scene-leaf-1)"/>
+<circle cx="0" cy="-38" r="15" fill="var(--scene-leaf-4)"/>
+<use href="#flower" fill="#f4c95d" transform="translate(-19 -46) rotate(72.5) scale(.62)"/>
+<use href="#flower" fill="#ffffff" transform="translate(-5 -62) rotate(97.9) scale(.62)"/>
+<use href="#flower" fill="#ffffff" transform="translate(11 -54) rotate(52.2) scale(.62)"/>
+<use href="#flower" fill="#ffffff" transform="translate(20 -40) rotate(32) scale(.62)"/>
+<use href="#flower" fill="#ffffff" transform="translate(-7 -43) rotate(30.1) scale(.62)"/>
+<use href="#flower" fill="#f4c95d" transform="translate(6 -36) rotate(14.5) scale(.62)"/>
+<use href="#flower" fill="#f4c95d" transform="translate(-14 -56) rotate(75.4) scale(.62)"/>
+<path d="M-16 -26H16L12 0H-12Z" fill="#ffffff"/>
+<path d="M6 -26H16L12 0H4Z" fill="#0a1030" opacity=".14"/>
+<rect x="-19" y="-31" width="38" height="8" fill="#ffffff" rx="2"/>
+<rect x="-19" y="-31" width="38" height="3" fill="#ffffff" opacity=".25" rx="1.5"/></g>
+<g transform="translate(186.5 584.3) scale(1.224)">
+<ellipse cx="3" cy="0" rx="25" ry="5" fill="#0a1030" opacity=".22"/>
+<use href="#leaf" fill="var(--scene-leaf-1)" transform="translate(0 -28) rotate(-165) scale(1.2)"/>
+<use href="#leaf" fill="var(--scene-leaf-4)" transform="translate(0 -28) rotate(-150) scale(1.1)"/>
+<use href="#leaf" fill="var(--scene-leaf-4)" transform="translate(0 -28) rotate(-135) scale(1)"/>
+<use href="#leaf" fill="var(--scene-leaf-3)" transform="translate(0 -28) rotate(-120) scale(1.3)"/>
+<use href="#leaf" fill="var(--scene-leaf-4)" transform="translate(0 -28) rotate(-105) scale(1)"/>
+<use href="#leaf" fill="var(--scene-leaf-4)" transform="translate(0 -28) rotate(-90) scale(1.1)"/>
+<use href="#leaf" fill="var(--scene-leaf-3)" transform="translate(0 -28) rotate(-75) scale(1)"/>
+<use href="#leaf" fill="var(--scene-leaf-3)" transform="translate(0 -28) rotate(-60) scale(1.1)"/>
+<use href="#leaf" fill="var(--scene-leaf-2)" transform="translate(0 -28) rotate(-45) scale(1.3)"/>
+<use href="#leaf" fill="var(--scene-leaf-1)" transform="translate(0 -28) rotate(-30) scale(1)"/>
+<use href="#leaf" fill="var(--scene-leaf-4)" transform="translate(0 -28) rotate(-15) scale(1.2)"/>
+<path d="M-16 -26H16L12 0H-12Z" fill="var(--scene-clay)"/>
+<path d="M6 -26H16L12 0H4Z" fill="#0a1030" opacity=".14"/>
+<rect x="-19" y="-31" width="38" height="8" fill="var(--scene-clay)" rx="2"/>
+<rect x="-19" y="-31" width="38" height="3" fill="#ffffff" opacity=".25" rx="1.5"/></g>
+<g transform="translate(473.5 584.3) scale(1.224)">
+<ellipse cx="3" cy="0" rx="25" ry="5" fill="#0a1030" opacity=".22"/>
+<circle cx="-15" cy="-42" r="14" fill="var(--scene-leaf-4)"/>
+<circle cx="14" cy="-43" r="15" fill="var(--scene-leaf-4)"/>
+<circle cx="0" cy="-54" r="16" fill="var(--scene-leaf-1)"/>
+<circle cx="0" cy="-38" r="15" fill="var(--scene-leaf-3)"/>
+<use href="#flower" fill="#f4c95d" transform="translate(-19 -46) rotate(32.9) scale(.62)"/>
+<use href="#flower" fill="#f4c95d" transform="translate(-5 -62) rotate(78.4) scale(.62)"/>
+<use href="#flower" fill="#ffffff" transform="translate(11 -54) rotate(51.1) scale(.62)"/>
+<use href="#flower" fill="#ffffff" transform="translate(20 -40) rotate(9.7) scale(.62)"/>
+<use href="#flower" fill="#ffffff" transform="translate(-7 -43) rotate(74.4) scale(.62)"/>
+<use href="#flower" fill="#f4c95d" transform="translate(6 -36) rotate(29.4) scale(.62)"/>
+<use href="#flower" fill="#ffffff" transform="translate(-14 -56) rotate(80.1) scale(.62)"/>
+<path d="M-16 -26H16L12 0H-12Z" fill="var(--scene-clay)"/>
+<path d="M6 -26H16L12 0H4Z" fill="#0a1030" opacity=".14"/>
+<rect x="-19" y="-31" width="38" height="8" fill="var(--scene-clay)" rx="2"/>
+<rect x="-19" y="-31" width="38" height="3" fill="#ffffff" opacity=".25" rx="1.5"/></g>
+<g transform="translate(151 634.7) scale(1.3940000000000001)">
+<ellipse cx="3" cy="0" rx="25" ry="5" fill="#0a1030" opacity=".22"/>
+<circle cx="-15" cy="-42" r="14" fill="var(--scene-leaf-2)"/>
+<circle cx="14" cy="-43" r="15" fill="var(--scene-leaf-3)"/>
+<circle cx="0" cy="-54" r="16" fill="var(--scene-leaf-3)"/>
+<circle cx="0" cy="-38" r="15" fill="var(--scene-leaf-1)"/>
+<use href="#flower" fill="#ffffff" transform="translate(-19 -46) rotate(32.7) scale(.62)"/>
+<use href="#flower" fill="#ffffff" transform="translate(-5 -62) rotate(112.5) scale(.62)"/>
+<use href="#flower" fill="#f4c95d" transform="translate(11 -54) rotate(91.3) scale(.62)"/>
+<use href="#flower" fill="#ffffff" transform="translate(20 -40) rotate(7.5) scale(.62)"/>
+<use href="#flower" fill="#f4c95d" transform="translate(-7 -43) rotate(79.4) scale(.62)"/>
+<use href="#flower" fill="#ffffff" transform="translate(6 -36) rotate(38.4) scale(.62)"/>
+<use href="#flower" fill="#ffffff" transform="translate(-14 -56) rotate(40) scale(.62)"/>
+<path d="M-16 -26H16L12 0H-12Z" fill="#ffffff"/>
+<path d="M6 -26H16L12 0H4Z" fill="#0a1030" opacity=".14"/>
+<rect x="-19" y="-31" width="38" height="8" fill="#ffffff" rx="2"/>
+<rect x="-19" y="-31" width="38" height="3" fill="#ffffff" opacity=".25" rx="1.5"/></g>
+<g transform="translate(509 634.7) scale(1.3940000000000001)">
+<ellipse cx="3" cy="0" rx="25" ry="5" fill="#0a1030" opacity=".22"/>
+<use href="#leaf" fill="var(--scene-leaf-4)" transform="translate(0 -28) rotate(-165) scale(1.2)"/>
+<use href="#leaf" fill="var(--scene-leaf-4)" transform="translate(0 -28) rotate(-150) scale(1)"/>
+<use href="#leaf" fill="var(--scene-leaf-3)" transform="translate(0 -28) rotate(-135) scale(1)"/>
+<use href="#leaf" fill="var(--scene-leaf-1)" transform="translate(0 -28) rotate(-120) scale(1.2)"/>
+<use href="#leaf" fill="var(--scene-leaf-3)" transform="translate(0 -28) rotate(-105) scale(1.2)"/>
+<use href="#leaf" fill="var(--scene-leaf-2)" transform="translate(0 -28) rotate(-90) scale(1.2)"/>
+<use href="#leaf" fill="var(--scene-leaf-1)" transform="translate(0 -28) rotate(-75) scale(1)"/>
+<use href="#leaf" fill="var(--scene-leaf-1)" transform="translate(0 -28) rotate(-60) scale(1)"/>
+<use href="#leaf" fill="var(--scene-leaf-3)" transform="translate(0 -28) rotate(-45) scale(1.3)"/>
+<use href="#leaf" fill="var(--scene-leaf-1)" transform="translate(0 -28) rotate(-30) scale(1.2)"/>
+<use href="#leaf" fill="var(--scene-leaf-4)" transform="translate(0 -28) rotate(-15) scale(1.2)"/>
+<path d="M-16 -26H16L12 0H-12Z" fill="#ffffff"/>
+<path d="M6 -26H16L12 0H4Z" fill="#0a1030" opacity=".14"/>
+<rect x="-19" y="-31" width="38" height="8" fill="#ffffff" rx="2"/>
+<rect x="-19" y="-31" width="38" height="3" fill="#ffffff" opacity=".25" rx="1.5"/></g>
+<g transform="translate(110.7 691.4) scale(1.5639999999999998)">
+<ellipse cx="3" cy="0" rx="25" ry="5" fill="#0a1030" opacity=".22"/>
+<circle cx="-15" cy="-42" r="14" fill="var(--scene-leaf-4)"/>
+<circle cx="14" cy="-43" r="15" fill="var(--scene-leaf-2)"/>
+<circle cx="0" cy="-54" r="16" fill="var(--scene-leaf-1)"/>
+<circle cx="0" cy="-38" r="15" fill="var(--scene-leaf-3)"/>
+<use href="#flower" fill="#ffffff" transform="translate(-19 -46) rotate(80.6) scale(.62)"/>
+<use href="#flower" fill="#f4c95d" transform="translate(-5 -62) rotate(23.9) scale(.62)"/>
+<use href="#flower" fill="#ffffff" transform="translate(11 -54) rotate(31.1) scale(.62)"/>
+<use href="#flower" fill="#ffffff" transform="translate(20 -40) rotate(69.4) scale(.62)"/>
+<use href="#flower" fill="#ffffff" transform="translate(-7 -43) rotate(50) scale(.62)"/>
+<use href="#flower" fill="#ffffff" transform="translate(6 -36) rotate(55.1) scale(.62)"/>
+<use href="#flower" fill="#f4c95d" transform="translate(-14 -56) rotate(0.9) scale(.62)"/>
+<path d="M-16 -26H16L12 0H-12Z" fill="var(--scene-clay)"/>
+<path d="M6 -26H16L12 0H4Z" fill="#0a1030" opacity=".14"/>
+<rect x="-19" y="-31" width="38" height="8" fill="var(--scene-clay)" rx="2"/>
+<rect x="-19" y="-31" width="38" height="3" fill="#ffffff" opacity=".25" rx="1.5"/></g>
+<g transform="translate(549.3 691.4) scale(1.5639999999999998)">
+<ellipse cx="3" cy="0" rx="25" ry="5" fill="#0a1030" opacity=".22"/>
+<circle cx="-15" cy="-42" r="14" fill="var(--scene-leaf-2)"/>
+<circle cx="14" cy="-43" r="15" fill="var(--scene-leaf-1)"/>
+<circle cx="0" cy="-54" r="16" fill="var(--scene-leaf-3)"/>
+<circle cx="0" cy="-38" r="15" fill="var(--scene-leaf-3)"/>
+<use href="#flower" fill="#ffffff" transform="translate(-19 -46) rotate(17.1) scale(.62)"/>
+<use href="#flower" fill="#ffffff" transform="translate(-5 -62) rotate(89.7) scale(.62)"/>
+<use href="#flower" fill="#f4c95d" transform="translate(11 -54) rotate(18.7) scale(.62)"/>
+<use href="#flower" fill="#ffffff" transform="translate(20 -40) rotate(9.1) scale(.62)"/>
+<use href="#flower" fill="#f4c95d" transform="translate(-7 -43) rotate(56.3) scale(.62)"/>
+<use href="#flower" fill="#f4c95d" transform="translate(6 -36) rotate(63.2) scale(.62)"/>
+<use href="#flower" fill="#ffffff" transform="translate(-14 -56) rotate(90.8) scale(.62)"/>
+<path d="M-16 -26H16L12 0H-12Z" fill="var(--scene-glaze)"/>
+<path d="M6 -26H16L12 0H4Z" fill="#0a1030" opacity=".14"/>
+<rect x="-19" y="-31" width="38" height="8" fill="var(--scene-glaze)" rx="2"/>
+<rect x="-19" y="-31" width="38" height="3" fill="#ffffff" opacity=".25" rx="1.5"/></g>
+<g transform="translate(66 753.8) scale(1.734)">
+<ellipse cx="3" cy="0" rx="25" ry="5" fill="#0a1030" opacity=".22"/>
+<use href="#leaf" fill="var(--scene-leaf-4)" transform="translate(0 -28) rotate(-165) scale(1.2)"/>
+<use href="#leaf" fill="var(--scene-leaf-2)" transform="translate(0 -28) rotate(-150) scale(1.1)"/>
+<use href="#leaf" fill="var(--scene-leaf-4)" transform="translate(0 -28) rotate(-135) scale(1.2)"/>
+<use href="#leaf" fill="var(--scene-leaf-4)" transform="translate(0 -28) rotate(-120) scale(1.1)"/>
+<use href="#leaf" fill="var(--scene-leaf-4)" transform="translate(0 -28) rotate(-105) scale(1.1)"/>
+<use href="#leaf" fill="var(--scene-leaf-2)" transform="translate(0 -28) rotate(-90) scale(1)"/>
+<use href="#leaf" fill="var(--scene-leaf-3)" transform="translate(0 -28) rotate(-75) scale(1)"/>
+<use href="#leaf" fill="var(--scene-leaf-2)" transform="translate(0 -28) rotate(-60) scale(1.2)"/>
+<use href="#leaf" fill="var(--scene-leaf-1)" transform="translate(0 -28) rotate(-45) scale(1)"/>
+<use href="#leaf" fill="var(--scene-leaf-3)" transform="translate(0 -28) rotate(-30) scale(1.2)"/>
+<use href="#leaf" fill="var(--scene-leaf-4)" transform="translate(0 -28) rotate(-15) scale(1.2)"/>
+<path d="M-16 -26H16L12 0H-12Z" fill="#ffffff"/>
+<path d="M6 -26H16L12 0H4Z" fill="#0a1030" opacity=".14"/>
+<rect x="-19" y="-31" width="38" height="8" fill="#ffffff" rx="2"/>
+<rect x="-19" y="-31" width="38" height="3" fill="#ffffff" opacity=".25" rx="1.5"/></g>
+<g transform="translate(594 753.8) scale(1.734)">
+<ellipse cx="3" cy="0" rx="25" ry="5" fill="#0a1030" opacity=".22"/>
+<use href="#leaf" fill="var(--scene-leaf-3)" transform="translate(0 -28) rotate(-165) scale(1.3)"/>
+<use href="#leaf" fill="var(--scene-leaf-3)" transform="translate(0 -28) rotate(-150) scale(1)"/>
+<use href="#leaf" fill="var(--scene-leaf-1)" transform="translate(0 -28) rotate(-135) scale(1.2)"/>
+<use href="#leaf" fill="var(--scene-leaf-3)" transform="translate(0 -28) rotate(-120) scale(1.1)"/>
+<use href="#leaf" fill="var(--scene-leaf-2)" transform="translate(0 -28) rotate(-105) scale(1)"/>
+<use href="#leaf" fill="var(--scene-leaf-4)" transform="translate(0 -28) rotate(-90) scale(1)"/>
+<use href="#leaf" fill="var(--scene-leaf-2)" transform="translate(0 -28) rotate(-75) scale(1.2)"/>
+<use href="#leaf" fill="var(--scene-leaf-4)" transform="translate(0 -28) rotate(-60) scale(1)"/>
+<use href="#leaf" fill="var(--scene-leaf-4)" transform="translate(0 -28) rotate(-45) scale(1.3)"/>
+<use href="#leaf" fill="var(--scene-leaf-3)" transform="translate(0 -28) rotate(-30) scale(1.3)"/>
+<use href="#leaf" fill="var(--scene-leaf-2)" transform="translate(0 -28) rotate(-15) scale(1.1)"/>
+<path d="M-16 -26H16L12 0H-12Z" fill="var(--scene-clay)"/>
+<path d="M6 -26H16L12 0H4Z" fill="#0a1030" opacity=".14"/>
+<rect x="-19" y="-31" width="38" height="8" fill="var(--scene-clay)" rx="2"/>
+<rect x="-19" y="-31" width="38" height="3" fill="#ffffff" opacity=".25" rx="1.5"/></g></g>
+</g>
+
+<!-- Two pots for the corner of the text wall, in a 160 x 150 box. -->
+<g id="corner-pots">
+<g transform="translate(52 144) scale(1.9)">
+<ellipse cx="3" cy="0" rx="25" ry="5" fill="#0a1030" opacity=".22"/>
+<circle cx="-15" cy="-42" r="14" fill="var(--scene-leaf-1)"/>
+<circle cx="14" cy="-43" r="15" fill="var(--scene-leaf-3)"/>
+<circle cx="0" cy="-54" r="16" fill="var(--scene-leaf-2)"/>
+<circle cx="0" cy="-38" r="15" fill="var(--scene-leaf-1)"/>
+<use href="#flower" fill="#ffffff" transform="translate(-19 -46) rotate(0.2) scale(.62)"/>
+<use href="#flower" fill="#ffffff" transform="translate(-5 -62) rotate(47.9) scale(.62)"/>
+<use href="#flower" fill="#f4c95d" transform="translate(11 -54) rotate(62.9) scale(.62)"/>
+<use href="#flower" fill="#ffffff" transform="translate(20 -40) rotate(36.2) scale(.62)"/>
+<use href="#flower" fill="#ffffff" transform="translate(-7 -43) rotate(80.9) scale(.62)"/>
+<use href="#flower" fill="#ffffff" transform="translate(6 -36) rotate(71.1) scale(.62)"/>
+<use href="#flower" fill="#ffffff" transform="translate(-14 -56) rotate(118.3) scale(.62)"/>
+<path d="M-16 -26H16L12 0H-12Z" fill="var(--scene-clay)"/>
+<path d="M6 -26H16L12 0H4Z" fill="#0a1030" opacity=".14"/>
+<rect x="-19" y="-31" width="38" height="8" fill="var(--scene-clay)" rx="2"/>
+<rect x="-19" y="-31" width="38" height="3" fill="#ffffff" opacity=".25" rx="1.5"/></g>
+<g transform="translate(118 148) scale(1.5)">
+<ellipse cx="3" cy="0" rx="25" ry="5" fill="#0a1030" opacity=".22"/>
+<use href="#leaf" fill="var(--scene-leaf-2)" transform="translate(0 -28) rotate(-165) scale(1.1)"/>
+<use href="#leaf" fill="var(--scene-leaf-4)" transform="translate(0 -28) rotate(-150) scale(1.2)"/>
+<use href="#leaf" fill="var(--scene-leaf-3)" transform="translate(0 -28) rotate(-135) scale(1.2)"/>
+<use href="#leaf" fill="var(--scene-leaf-2)" transform="translate(0 -28) rotate(-120) scale(1.1)"/>
+<use href="#leaf" fill="var(--scene-leaf-3)" transform="translate(0 -28) rotate(-105) scale(1.2)"/>
+<use href="#leaf" fill="var(--scene-leaf-2)" transform="translate(0 -28) rotate(-90) scale(1)"/>
+<use href="#leaf" fill="var(--scene-leaf-4)" transform="translate(0 -28) rotate(-75) scale(1.3)"/>
+<use href="#leaf" fill="var(--scene-leaf-2)" transform="translate(0 -28) rotate(-60) scale(1.2)"/>
+<use href="#leaf" fill="var(--scene-leaf-1)" transform="translate(0 -28) rotate(-45) scale(1.2)"/>
+<use href="#leaf" fill="var(--scene-leaf-2)" transform="translate(0 -28) rotate(-30) scale(1.3)"/>
+<use href="#leaf" fill="var(--scene-leaf-1)" transform="translate(0 -28) rotate(-15) scale(1.2)"/>
+<path d="M-16 -26H16L12 0H-12Z" fill="#ffffff"/>
+<path d="M6 -26H16L12 0H4Z" fill="#0a1030" opacity=".14"/>
+<rect x="-19" y="-31" width="38" height="8" fill="#ffffff" rx="2"/>
+<rect x="-19" y="-31" width="38" height="3" fill="#ffffff" opacity=".25" rx="1.5"/></g>
+</g>
+</defs>
+</svg>

@@ -4,6 +4,8 @@
 @import "./themes/chefchaouen.css";
 
 @custom-variant dark (&:is(.dark *));
+/* Landscape screens tall enough for artwork above the text: not phones. */
+@custom-variant tall-landscape (@media (orientation: landscape) and (min-height: 40rem));
 @source "../../../apps/*/src/**/*.{ts,tsx}";
 @source "../**/*.{ts,tsx}";
 

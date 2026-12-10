@@ -63,7 +63,10 @@ test.describe("welcome screen", () => {
         { width: 320, height: 568 },
         { width: 390, height: 844 },
         { width: 768, height: 1024 },
+        { width: 844, height: 390 },
+        { width: 1024, height: 768 },
         { width: 1280, height: 800 },
+        { width: 1920, height: 1080 },
       ]) {
         test(`fits a ${viewport.width}x${viewport.height} screen`, async ({
           page,
@@ -74,6 +77,9 @@ test.describe("welcome screen", () => {
           await expect(
             page.getByRole("link", { name: "Get Started" })
           ).toBeInViewport({ ratio: 1 })
+          await expect(page.getByRole("main").getByRole("img")).toBeInViewport({
+            ratio: 1,
+          })
           const overflow = await page.evaluate(
             () => document.documentElement.scrollWidth - window.innerWidth
           )
@@ -83,40 +89,70 @@ test.describe("welcome screen", () => {
     })
   }
 
-  test("sits side by side on a sideways phone in dark mode", async ({
+  test("puts the scene beside the text on a sideways phone", async ({
     page,
   }) => {
     await page.setViewportSize({ width: 844, height: 390 })
-    await saveTheme(page, "dark")
 
     await page.goto(welcomePath)
 
-    await expect(
-      page.getByRole("link", { name: "Get Started" })
-    ).toBeInViewport({ ratio: 1 })
+    const main = page.getByRole("main")
+    const logo = await main.getByRole("img").boundingBox()
+    const heading = await main.getByRole("heading").boundingBox()
+    expect(logo!.x + logo!.width).toBeLessThanOrEqual(heading!.x)
   })
 
-  test("shows the Chefchaouen artwork in dark mode", async ({ page }) => {
-    await saveTheme(page, "dark")
-    const artwork = page.waitForResponse(/chefchaouen-stairs\.svg/)
+  for (const viewport of [
+    { width: 390, height: 844 },
+    { width: 1280, height: 800 },
+  ]) {
+    // Only the colours may differ between the themes, never the layout.
+    test(`light and dark share one layout at ${viewport.width}x${viewport.height}`, async ({
+      page,
+    }) => {
+      await page.setViewportSize(viewport)
 
-    await page.goto(welcomePath)
+      const layouts = []
+      for (const theme of themes) {
+        await saveTheme(page, theme)
+        await page.goto(welcomePath)
+        await expect(page.locator("html")).toContainClass(theme)
+        // Text is measured after the fonts load, so its size is final.
+        await page.evaluate(() => document.fonts.ready)
+        const main = page.getByRole("main")
+        // The two logo files differ in width by about a pixel, so the logo
+        // is compared by its centre and height.
+        const logo = (await main.getByRole("img").boundingBox())!
+        layouts.push({
+          logo: {
+            centre: Math.round(logo.x + logo.width / 2),
+            top: logo.y,
+            height: logo.height,
+          },
+          lettering: await main.getByText("T3allim Darija").boundingBox(),
+          heading: await main.getByRole("heading").boundingBox(),
+          button: await main
+            .getByRole("link", { name: "Get Started" })
+            .boundingBox(),
+        })
+      }
 
-    expect((await artwork).ok()).toBe(true)
-    await expect(page.getByText("T3allim Darija")).toBeVisible()
-    // The artwork is decorative, so the logo is the only image announced.
-    await expect(page.getByRole("main").getByRole("img")).toHaveCount(1)
-  })
-
-  test("does not download the artwork in light mode", async ({ page }) => {
-    const artwork: string[] = []
-    page.on("request", (request) => {
-      if (request.url().includes("chefchaouen")) artwork.push(request.url())
+      expect(layouts[0]!.lettering).not.toBeNull()
+      expect(layouts[1]).toEqual(layouts[0])
     })
+  }
 
-    await page.goto(welcomePath, { waitUntil: "networkidle" })
+  for (const theme of themes) {
+    test(`shows the painted scene in ${theme} mode`, async ({ page }) => {
+      await saveTheme(page, theme)
+      const scene = page.waitForResponse(/welcome-scene\.svg/)
 
-    await expect(page.getByText("T3allim Darija")).toBeHidden()
-    expect(artwork).toEqual([])
-  })
+      await page.goto(welcomePath)
+
+      expect((await scene).ok()).toBe(true)
+      await expect(page.getByText("T3allim Darija")).toBeVisible()
+      // The scene is decorative, so the logo is the only image announced.
+      await expect(page.getByRole("main").getByRole("img")).toHaveCount(1)
+    })
+  }
 })

@@ -16,6 +16,7 @@
     "db:push": "drizzle-kit push",
     "db:studio": "drizzle-kit studio",
     "db:seed:value-bank": "node scripts/seed-value-bank.mjs",
+    "svg:optimize": "svgo --config svgo.config.mjs --folder artwork --output public/assets/images",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
@@ -50,6 +51,7 @@
     "jsdom": "^31.0.1",
     "postgres": "4.1.0",
     "react-devtools-cdt-mcp": "0.1.0",
+    "svgo": "4.1.0",
     "typescript": "^5",
     "vite": "^8.4.1",
     "vitest": "^5.1.2"

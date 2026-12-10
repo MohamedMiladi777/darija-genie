@@ -1,49 +1,136 @@
 import type { Metadata } from "next"
+import { Caveat_Brush } from "next/font/google"
 import Link from "next/link"
 import { ViewTransition } from "react"
 
-import {
-  ChefchaouenScene,
-  PaintedLettering,
-  PaintEdge,
-} from "@/app/(onboarding)/_components/chefchaouen"
-import LogoMark from "@/components/assets/logo"
 import { OnboardingShell } from "@/app/(onboarding)/_components/onboarding-shell"
+import LogoMark from "@/components/assets/logo"
 import { buttonVariants } from "@workspace/ui/components/button"
+import { cn } from "@workspace/ui/lib/utils"
 
 export const metadata: Metadata = { title: "Welcome" }
 
+// Hand-painted lettering for "T3allim Darija".
+const brush = Caveat_Brush({ subsets: ["latin"], weight: "400" })
+
+// One file holds every piece of the drawing and is coloured by CSS, so light
+// and dark mode can never differ in shape. Edit artwork/welcome-scene.svg,
+// then run `pnpm svg:optimize`.
+const scene = "/assets/images/welcome-scene.svg"
+
 /**
- * Light mode centres the logo and copy on a plain page. Dark mode turns the
- * same two blocks into a painted wall: the logo sits on the Chefchaouen scene
- * and the copy on the brighter coat of paint, stacked in portrait and side by
- * side in landscape.
+ * A painted Chefchaouen alley with the logo under a vine arch, next to the
+ * wall that carries the copy. The two are stacked on upright screens and side
+ * by side on wide ones. Themes only change colours, never the layout.
  */
 export default function WelcomeScreen(): React.JSX.Element {
   return (
-    <OnboardingShell className="theme-chefchaouen dark:items-stretch dark:gap-0 dark:self-stretch dark:bg-background dark:p-0 dark:portrait:flex-col dark:landscape:flex-row">
-      {/* Logo block. `isolate` keeps the scene behind the logo, not the page. */}
-      <div className="relative isolate flex flex-col items-center justify-center px-8 py-3 dark:flex-1 dark:items-start dark:justify-start dark:p-6 dark:lg:landscape:p-12">
-        <ChefchaouenScene className="-z-10 hidden dark:block" />
-        <ViewTransition name="darija-genie-logo" share="logo-morph">
-          <LogoMark
-            className="h-[clamp(8rem,26dvh,16rem)] w-auto max-w-full dark:h-[clamp(4.5rem,20dvh-2.5rem,10rem)]"
-            priority
-          />
-        </ViewTransition>
+    <OnboardingShell className="theme-chefchaouen flex-col items-stretch gap-0 self-stretch p-0 sm:p-0 lg:flex-col lg:gap-0 lg:p-0 landscape:flex-row lg:landscape:flex-row">
+      {/* Scene. It is a size container, so the logo can use the drawing's own
+          units and stay under the arch at any size. */}
+      <div className="[container-type:size] relative isolate min-h-52 flex-1 overflow-clip">
+        {/* Covers the box and keeps the arch: spare height is cut at the stairs. */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 660 800"
+          preserveAspectRatio="xMidYMin slice"
+          className="chefchaouen-sky absolute inset-0 -z-10 size-full"
+        >
+          {/* Safari looks for gradients in the page, not in the drawing file,
+              so the glows of the moon, sun and lantern are defined here too. */}
+          <defs>
+            <radialGradient id="glow">
+              <stop offset="0" stopColor="#ffd479" stopOpacity=".75" />
+              <stop offset="1" stopColor="#ffb347" stopOpacity="0" />
+            </radialGradient>
+            <radialGradient id="halo">
+              <stop offset="0" stopColor="#fff6d8" stopOpacity=".55" />
+              <stop offset="1" stopColor="#fff6d8" stopOpacity="0" />
+            </radialGradient>
+          </defs>
+          <use href={`${scene}#sky-alley`} />
+          {/* Wide screens show the moon or sun above the text wall instead. */}
+          <g transform="translate(486 158) scale(0.7)">
+            <use
+              href={`${scene}#sky-light`}
+              className="tall-landscape:hidden"
+            />
+          </g>
+          <use href={`${scene}#alley`} />
+          <use href={`${scene}#arch`} />
+        </svg>
+        <div className="absolute inset-x-0 top-[calc(var(--scene-unit)*82)] flex justify-center">
+          <ViewTransition name="darija-genie-logo" share="logo-morph">
+            <LogoMark
+              className="h-[calc(var(--scene-unit)*136)] w-auto"
+              priority
+            />
+          </ViewTransition>
+        </div>
       </div>
-      {/* Copy block. It is a container so the lettering can scale to its width. */}
-      <div className="relative flex w-full max-w-96 flex-col gap-6 lg:items-start dark:@container dark:max-w-none dark:items-stretch dark:gap-4 dark:bg-(--wall-paint) dark:px-6 dark:pt-4 dark:pb-8 dark:landscape:flex-1 dark:landscape:justify-center dark:lg:landscape:px-16">
-        {/* Only portrait needs the wavy edge, where paint meets the stairs. */}
-        <PaintEdge className="hidden text-(--wall-paint) dark:portrait:block" />
-        <PaintedLettering className="hidden dark:block" />
-        <h1 className="w-full text-center font-sans text-3xl leading-10 font-bold tracking-tight text-balance text-foreground lg:text-left dark:text-left dark:text-[clamp(1.5rem,0.75rem+4vw,2rem)] dark:leading-tight">
+
+      {/* Copy. It is a container so the lettering can scale to its width. On
+          tall landscape screens the padding keeps it below the wall's top. */}
+      <div className="@container relative isolate flex flex-col gap-4 bg-(--wall-paint) px-6 pt-4 pb-8 landscape:flex-1 landscape:justify-center lg:landscape:px-16 tall-landscape:pt-[max(14.4vw,23.75dvh)]">
+        {/* Uneven brushed edge where the paint meets the stairs. It overlaps
+            the wall by 1px so no seam shows. */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 390 28"
+          preserveAspectRatio="none"
+          className="absolute bottom-[calc(100%-1px)] left-0 h-7 w-full fill-(--wall-paint) landscape:hidden"
+        >
+          <path d="M0 20C30 4 52 26 88 14S140 0 176 16S236 26 268 8S340 22 390 2V28H0Z" />
+        </svg>
+        {/* Sky and vine above the text wall, so both halves form one street. */}
+        <div className="[container-type:size] absolute inset-0 -z-10 hidden overflow-clip tall-landscape:block">
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 660 800"
+            preserveAspectRatio="xMinYMin slice"
+            className="chefchaouen-sky absolute inset-0 size-full"
+          >
+            <use href={`${scene}#sky-wall`} />
+            <g transform="translate(320 92)">
+              <use href={`${scene}#sky-light`} />
+            </g>
+            <rect y="190" width="660" height="610" fill="var(--wall-paint)" />
+            {/* Shade where the alley turns the corner, then the wall's top. */}
+            <rect
+              y="199"
+              width="26"
+              height="601"
+              fill="#0a1030"
+              opacity=".08"
+            />
+            <rect y="177" width="660" height="22" fill="var(--scene-cope)" />
+            <use href={`${scene}#wall-vine`} />
+          </svg>
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 160 150"
+            className="absolute right-0 bottom-0 h-[calc(var(--scene-unit)*150)]"
+          >
+            <use href={`${scene}#corner-pots`} />
+          </svg>
+        </div>
+
+        <p
+          lang="ary-Latn"
+          className={cn(
+            brush.className,
+            "text-[clamp(2.5rem,0.5rem+16cqi,4.5rem)] leading-none text-foreground"
+          )}
+        >
+          T3allim Darija
+        </p>
+        <h1 className="max-w-[22ch] text-[clamp(1.5rem,0.75rem+4vw,2rem)] leading-tight font-bold tracking-tight text-balance text-foreground">
           Learn Moroccan Darija with DarijaGenie
         </h1>
-        <p className="text-center font-sans text-lg leading-7 font-normal text-pretty text-muted-foreground lg:text-left dark:text-left">
+        <p className="max-w-110 text-lg leading-7 text-pretty text-muted-foreground">
           A friendly way to build your Darija listening and reading skills.
         </p>
-        <div className="flex flex-col items-center lg:items-start dark:items-stretch dark:sm:items-start">
+        <div className="flex flex-col sm:items-start">
           <Link
             href="/onboarding/step-3"
             className={buttonVariants({

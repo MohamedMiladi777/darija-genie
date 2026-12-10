@@ -1,15 +1,114 @@
 /*
- * Dark palette inspired by Chefchaouen's blue walls. It only overrides the
- * shared semantic tokens, so any component inside `.theme-chefchaouen` adopts
- * it in dark mode. Light mode keeps the default palette.
+ * Chefchaouen theme for the welcome screen.
+ *
+ * Every colour has a light and a dark value here, so both modes share the same
+ * markup and the same drawing (apps/web/artwork/welcome-scene.svg). The
+ * drawing reads the `--scene-*` colours by name.
  */
+.theme-chefchaouen {
+  /* Wall that carries the copy. Light mode keeps the app's cream. */
+  --wall-paint: var(--background);
+
+  /* One drawing unit in CSS pixels. The drawing is 660 x 800 units and covers
+     its box, so the larger ratio wins. Use it only inside a size container. */
+  --scene-unit: max(100cqw / 660, 100cqh / 800);
+
+  /* Which of the day and night details show: 1 is visible, 0 is hidden. */
+  --scene-day: 1;
+  --scene-night: 0;
+
+  --scene-sky-top: #dbe4fb;
+  --scene-sky-middle: #eceaea;
+  --scene-sky-low: #eeece7;
+  --scene-sky-horizon: #f2efe4;
+  --scene-cloud: #fff;
+  --scene-cloud-opacity: 0.95;
+  --scene-mountain-far: #cdd5ea;
+  --scene-mountain-near: #d8d3bf;
+
+  --scene-house-1: #fff;
+  --scene-house-2: #f8f6ef;
+  --scene-house-3: #e6e0cf;
+  --scene-house-4: #e0e7ff;
+  --scene-house-far: #f8f6ef;
+  --scene-window: #1e3a8a;
+  --scene-window-lit: #1e3a8a;
+  --scene-door: #1e3a8a;
+  --scene-frame: #fff;
+  --scene-cope: #fff;
+  --scene-wall-left: #e8e2d1;
+  --scene-wall-right: #e1dac7;
+  --scene-wall-low: #d0c7b0;
+  --scene-tread: #fdfcf8;
+  --scene-riser: #ddd5c1;
+
+  --scene-lantern: #f3d9a0;
+  --scene-clay: #1e3a8a;
+  --scene-glaze: #c6b89b;
+  --scene-stem: #6b4a3a;
+  --scene-leaf-1: #5d7839;
+  --scene-leaf-2: #748f4e;
+  --scene-leaf-3: #4f682e;
+  --scene-leaf-4: #8aa35f;
+}
+
 .dark .theme-chefchaouen {
+  /* Shared tokens, so the button and text inside adopt the blue palette. */
   --background: #121b47;
   --foreground: #f7f9ff;
   --muted-foreground: #e6ecff;
   --primary: #f0f4ff;
   --primary-foreground: #16307f;
   --ring: #f0f4ff;
-  /* Brighter lower coat of paint, for panels on top of the background. */
   --wall-paint: #2448b8;
+
+  --scene-day: 0;
+  --scene-night: 1;
+
+  --scene-sky-top: #27307f;
+  --scene-sky-middle: #6a4da6;
+  --scene-sky-low: #d9759f;
+  --scene-sky-horizon: #ffb58a;
+  --scene-cloud: #ffd0c2;
+  --scene-cloud-opacity: 0.35;
+  --scene-mountain-far: #7a5aa8;
+  --scene-mountain-near: #5a4a9e;
+
+  --scene-house-1: #4a6fd6;
+  --scene-house-2: #3d5fc6;
+  --scene-house-3: #6f8fe6;
+  --scene-house-4: #c9d6ff;
+  --scene-house-far: #3560d4;
+  --scene-window: #1c2f7a;
+  --scene-window-lit: #ffd479;
+  --scene-door: #1f938f;
+  --scene-frame: #b9c9ff;
+  --scene-cope: #f4f7ff;
+  --scene-wall-left: #2c50c0;
+  --scene-wall-right: #2546ae;
+  --scene-wall-low: #1d3a98;
+  --scene-tread: #86a5f5;
+  --scene-riser: #3f66d6;
+
+  --scene-lantern: #ffcf6b;
+  --scene-clay: #c8643c;
+  --scene-glaze: #e9a13b;
+  --scene-leaf-1: #2f7d57;
+  --scene-leaf-2: #3f9a68;
+  --scene-leaf-3: #256548;
+  --scene-leaf-4: #57a86f;
+}
+
+/*
+ * Sky behind the drawing. It is CSS because colours set by the page do not
+ * reach gradients inside a separate SVG file.
+ */
+.chefchaouen-sky {
+  background: linear-gradient(
+      var(--scene-sky-top),
+      var(--scene-sky-middle) 35%,
+      var(--scene-sky-low) 70%,
+      var(--scene-sky-horizon)
+    )
+    top / 100% calc(var(--scene-unit) * 420) no-repeat;
 }
