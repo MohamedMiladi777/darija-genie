@@ -1,6 +1,5 @@
 import { drizzle, type PostgresJsDatabase } from "drizzle-orm/postgres-js";
 import postgres from "postgres";
-import * as schema from "./schema";
 
 /**
  * Postgres (Neon) access for the web app.
@@ -30,17 +29,3 @@ export function getDb() {
   }
   return db;
 }
-
-export type AppDb = ReturnType<typeof getDb>;
-
-/** Test the connection and close. Intended for scripts/verification, not request paths. */
-export async function withDb<T>(fn: (db: AppDb) => Promise<T>): Promise<T> {
-  const database = getDb();
-  try {
-    return await fn(database);
-  } finally {
-    await client?.end({ timeout: 5 });
-  }
-}
-
-export { schema };

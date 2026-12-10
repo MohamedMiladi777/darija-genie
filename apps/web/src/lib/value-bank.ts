@@ -132,8 +132,3 @@ export async function loadValueBankPrompt(
   cache.set(scenarioSlug, { value, expiresAt: Date.now() + CACHE_TTL_MS });
   return value;
 }
-
-/** Exposed for scripts/tests: drop the in-process cache. */
-export function clearValueBankCache(): void {
-  cache.clear();
-}

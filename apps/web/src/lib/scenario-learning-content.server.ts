@@ -8,7 +8,6 @@ import { valueItems, valuePools } from "@/db/schema"
 
 import {
   getScenarioFamily,
-  type PreviewCardWord,
   type ScenarioFamily,
   type ScenarioProfile,
   type WordType,
@@ -367,27 +366,4 @@ export async function loadScenarioProfile(scenarioId: ScenarioId): Promise<Scena
   if (fromSnapshot) return fromSnapshot
 
   return fallbackProfiles[family]
-}
-
-function splitWords(words: PreviewCardWord[]): [PreviewCardWord[], PreviewCardWord[]] {
-  if (words.length <= 2) return [words, words]
-  const midpoint = Math.ceil(words.length / 2)
-  return [words.slice(0, midpoint), words.slice(midpoint)]
-}
-
-export async function loadUnitWordBank(): Promise<Record<ScenarioId, PreviewCardWord[]>> {
-  const [restaurant, shopping] = await Promise.all([
-    loadScenarioProfile("restaurant-1"),
-    loadScenarioProfile("shopping-1"),
-  ])
-
-  const [restaurant1, restaurant2] = splitWords(restaurant.words)
-  const [shopping1, shopping2] = splitWords(shopping.words)
-
-  return {
-    "restaurant-1": restaurant1,
-    "restaurant-2": restaurant2,
-    "shopping-1": shopping1,
-    "shopping-2": shopping2,
-  }
 }
