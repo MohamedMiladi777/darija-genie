@@ -25,10 +25,7 @@ export default function WelcomeScreen(): React.JSX.Element {
         {/* Shares its name with the splash screen's logo, so the logo glides
             from there into this place instead of popping in. */}
         <ViewTransition name="darija-genie-logo" share="logo-morph">
-          <LogoMark
-            className="h-[clamp(8rem,26dvh,16rem)] w-auto max-w-full"
-            priority
-          />
+          <LogoMark className="h-[clamp(8rem,26dvh,16rem)] w-auto max-w-full" />
         </ViewTransition>
       </div>
 

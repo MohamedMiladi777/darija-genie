@@ -51,6 +51,9 @@ export const palette: Record<Theme, Record<string, string>> = {
     "sidebar-accent-foreground": "#f7f1e8",
     "sidebar-border": "#55372b",
     "sidebar-ring": "#e0a458",
+    // The flag in the logo, the same in both themes.
+    "flag-red": "#c1272d",
+    "flag-green": "#006233",
   },
   // Chefchaouen at night: deep indigo, whitewash text, pale door blue.
   dark: {
@@ -92,5 +95,8 @@ export const palette: Record<Theme, Record<string, string>> = {
     "sidebar-accent-foreground": "#eaf1fb",
     "sidebar-border": "#1f3152",
     "sidebar-ring": "#8db8f2",
+    // The flag in the logo, the same in both themes.
+    "flag-red": "#c1272d",
+    "flag-green": "#006233",
   },
 }

@@ -4,7 +4,7 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 
 import type { LearningNavigationItem } from "./learning-navigation"
-import { LogoMarkCompact, LogoMarkDark } from "@/components/assets/logo"
+import { LogoMarkCompact, LogoMarkOnSidebar } from "@/components/assets/logo"
 import {
   LearningIcon,
   SettingsIcon,
@@ -78,7 +78,7 @@ export function AppSidebar(): React.JSX.Element | null {
           {isCollapsed ? (
             <LogoMarkCompact className="h-8 w-auto" />
           ) : (
-            <LogoMarkDark className="h-[106px] w-[120px]" />
+            <LogoMarkOnSidebar className="h-[106px] w-[120px]" />
           )}
         </Link>
       </SidebarHeader>
@@ -89,8 +89,7 @@ export function AppSidebar(): React.JSX.Element | null {
             <SidebarMenu>
               {navigationItems.map((item) => {
                 const isActive =
-                  pathname === item.href ||
-                  pathname.startsWith(`${item.href}/`)
+                  pathname === item.href || pathname.startsWith(`${item.href}/`)
                 const Icon = item.icon
 
                 return (

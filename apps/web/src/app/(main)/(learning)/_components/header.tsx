@@ -1,6 +1,6 @@
 import { Button } from "@workspace/ui/components/button"
 
-import { LogoMarkDark } from "@/components/assets/logo"
+import { LogoMarkOnSidebar } from "@/components/assets/logo"
 import { ThemeIcon } from "@/components/icons"
 import { SidebarTrigger } from "@workspace/ui/components/sidebar"
 
@@ -12,7 +12,7 @@ export const Header = (): React.JSX.Element => {
         aria-labelledby="mobile-learning-welcome-title"
       >
         <div className="flex min-h-[84px] items-start justify-between">
-          <LogoMarkDark />
+          <LogoMarkOnSidebar />
           <Button
             type="button"
             variant="secondary"

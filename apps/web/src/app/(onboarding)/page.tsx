@@ -24,7 +24,7 @@ export default function SplashScreen(): React.JSX.Element {
   return (
     <main className="flex min-h-svh items-center justify-center overflow-hidden bg-background text-foreground">
       <ViewTransition name="darija-genie-logo" share="logo-morph">
-        <LogoMark className="w-[min(82vw,500px)]" priority />
+        <LogoMark className="w-[min(82vw,500px)]" />
       </ViewTransition>
     </main>
   )
