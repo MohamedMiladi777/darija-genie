@@ -241,7 +241,9 @@ function MessageBubble({ message }: { message: Message }): React.JSX.Element {
       <div
         className={`max-w-[85%] min-w-0 font-[family-name:var(--font-inter)] sm:max-w-[75%] ${assistant ? "" : "text-right"}`}
       >
-        <p className="px-1 text-[10px] leading-[15px] text-muted-foreground/70">
+        {/* Full-strength muted colour: at 70% this 10px label fell to 3.2:1
+            on the light background, below the 4.5:1 minimum. */}
+        <p className="px-1 text-[10px] leading-[15px] text-muted-foreground">
           {assistant ? "Server" : "You"}
         </p>
         <div
@@ -285,7 +287,8 @@ function MessageBubble({ message }: { message: Message }): React.JSX.Element {
             ) : null}
           </div>
         ) : null}
-        <p className="px-1 pt-1.5 text-[10px] leading-[15px] text-muted-foreground/70">
+        {/* Full strength for the same reason as the sender label above. */}
+        <p className="px-1 pt-1.5 text-[10px] leading-[15px] text-muted-foreground">
           {time}
         </p>
       </div>
