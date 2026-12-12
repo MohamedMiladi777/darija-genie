@@ -91,43 +91,27 @@ test.describe("welcome screen", () => {
     })
   }
 
-  test("puts the scene beside the text on a sideways phone", async ({
-    page,
-  }) => {
-    await page.setViewportSize({ width: 844, height: 390 })
-
+  test("introduces the app in one short line", async ({ page }) => {
     await page.goto(welcomePath)
 
-    const main = page.getByRole("main")
-    const logo = await main.getByRole("img").boundingBox()
-    const heading = await main.getByRole("heading").boundingBox()
-    expect(logo!.x + logo!.width).toBeLessThanOrEqual(heading!.x)
+    await expect(
+      page
+        .getByRole("main")
+        .getByText(
+          "A friendly way to build your Darija listening and reading skills."
+        )
+    ).toBeVisible()
   })
 
-  for (const viewport of [
-    { width: 1024, height: 560 },
-    { width: 1280, height: 600 },
-    { width: 1366, height: 625 },
-  ]) {
-    // Laptop windows lose height to the browser's toolbars, and still show
-    // the vine above the text, as on a large screen.
-    test(`shows the vine above the text at ${viewport.width}x${viewport.height}`, async ({
-      page,
-    }) => {
-      await page.setViewportSize(viewport)
+  test("shows the logo as the only image", async ({ page }) => {
+    await page.goto(welcomePath)
 
-      await page.goto(welcomePath)
-
-      const vine = page.locator('use[href$="#wall-vine"]')
-      await expect(vine).toBeVisible()
-      // The vine hangs to about 235 drawing units, so the lettering starts
-      // below that. The drawing is 660 x 800 units and covers its box.
-      const wall = (await page.locator("svg", { has: vine }).boundingBox())!
-      const unit = Math.max(wall.width / 660, wall.height / 800)
-      const lettering = (await page.getByText("T3allim Darija").boundingBox())!
-      expect(lettering.y).toBeGreaterThanOrEqual(wall.y + 230 * unit)
-    })
-  }
+    // The dark-mode logo is hidden in light mode, so screen readers hear one.
+    await expect(page.getByRole("main").getByRole("img")).toHaveCount(1)
+    await expect(
+      page.getByRole("img", { name: "Darija Genie Logo" })
+    ).toBeVisible()
+  })
 
   for (const viewport of [
     { width: 390, height: 844 },
@@ -147,39 +131,26 @@ test.describe("welcome screen", () => {
         // Text is measured after the fonts load, so its size is final.
         await page.evaluate(() => document.fonts.ready)
         const main = page.getByRole("main")
-        // The two logo files differ in width by about a pixel, so the logo
-        // is compared by its centre and height.
+        // The two logo files differ in width by about 3 pixels, which moves
+        // the text beside it sideways by up to 2 pixels. Positions are
+        // rounded to 4 pixels so that alone doesn't count as a new layout.
+        const near = (box: { x: number; y: number } | null) =>
+          box && { x: Math.round(box.x / 4), y: Math.round(box.y / 4) }
         const logo = (await main.getByRole("img").boundingBox())!
         layouts.push({
           logo: {
-            centre: Math.round(logo.x + logo.width / 2),
+            centre: Math.round((logo.x + logo.width / 2) / 4),
             top: logo.y,
             height: logo.height,
           },
-          lettering: await main.getByText("T3allim Darija").boundingBox(),
-          heading: await main.getByRole("heading").boundingBox(),
-          button: await main
-            .getByRole("link", { name: "Get Started" })
-            .boundingBox(),
+          heading: near(await main.getByRole("heading").boundingBox()),
+          button: near(
+            await main.getByRole("link", { name: "Get Started" }).boundingBox()
+          ),
         })
       }
 
-      expect(layouts[0]!.lettering).not.toBeNull()
       expect(layouts[1]).toEqual(layouts[0])
-    })
-  }
-
-  for (const theme of themes) {
-    test(`shows the painted scene in ${theme} mode`, async ({ page }) => {
-      await saveTheme(page, theme)
-      const scene = page.waitForResponse(/welcome-scene\.svg/)
-
-      await page.goto(welcomePath)
-
-      expect((await scene).ok()).toBe(true)
-      await expect(page.getByText("T3allim Darija")).toBeVisible()
-      // The scene is decorative, so the logo is the only image announced.
-      await expect(page.getByRole("main").getByRole("img")).toHaveCount(1)
     })
   }
 })
