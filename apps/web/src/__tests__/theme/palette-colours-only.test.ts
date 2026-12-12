@@ -12,7 +12,8 @@ import { describe, expect, it } from "vitest"
  * milliseconds and points at the exact line to change.
  */
 
-const sourceFolder = path.resolve(__dirname, "..")
+// This file lives in src/__tests__/theme/, so `src` is two folders up.
+const sourceFolder = path.resolve(__dirname, "../..")
 
 // Every component file, leaving out tests themselves.
 const componentFiles = readdirSync(sourceFolder, { recursive: true })

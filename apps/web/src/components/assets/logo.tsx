@@ -38,7 +38,7 @@ const colours: Record<LogoSurface, { letters: string; accent: string }> = {
 /**
  * The full Darija Genie logo, drawn in the page rather than loaded as a picture.
  * Each part carries `data-logo-part`, which the browser tests use to check its
- * colour (e2e/logo.spec.ts).
+ * colour (e2e/theme/logo.spec.ts).
  */
 function BrandLogo({
   surface,

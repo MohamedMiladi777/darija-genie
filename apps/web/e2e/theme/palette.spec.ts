@@ -1,12 +1,12 @@
 import { expect, test } from "@playwright/test"
 
-import { palette } from "./helpers/palette"
+import { palette } from "../helpers/palette"
 import {
   cssColourAsHex,
   findUnreadableText,
   waitForAnimations,
-} from "./helpers/readable-text"
-import { saveTheme, themes } from "./helpers/theme"
+} from "../helpers/readable-text"
+import { saveTheme, themes } from "../helpers/theme"
 
 // Checks the Marrakech (light) and Chefchaouen (dark) palettes across the app:
 // the colour settings themselves, then every screen at every screen size.

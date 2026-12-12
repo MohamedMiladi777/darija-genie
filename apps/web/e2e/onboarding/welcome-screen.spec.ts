@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test"
 
-import { fillContrastWithSurface } from "./helpers/contrast"
-import { saveTheme, themes } from "./helpers/theme"
+import { fillContrastWithSurface } from "../helpers/contrast"
+import { saveTheme, themes } from "../helpers/theme"
 
 const welcomePath = "/onboarding/step-2"
 

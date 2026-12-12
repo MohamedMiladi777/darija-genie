@@ -1,8 +1,8 @@
 import { expect, test, type Locator, type Page } from "@playwright/test"
 
-import { palette } from "./helpers/palette"
-import { cssColourAsHex } from "./helpers/readable-text"
-import { saveTheme, themes } from "./helpers/theme"
+import { palette } from "../helpers/palette"
+import { cssColourAsHex } from "../helpers/readable-text"
+import { saveTheme, themes } from "../helpers/theme"
 
 // The logo follows one colour rule in both themes (Figma: Logo page):
 // - the big D and "enie" ("letters") match the heading colour,
