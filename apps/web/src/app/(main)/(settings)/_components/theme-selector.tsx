@@ -4,6 +4,8 @@ import Image from "next/image"
 import * as React from "react"
 import { useTheme } from "next-themes"
 
+import { CheckIcon } from "@/components/icons"
+
 type ThemeChoice = "light" | "dark" | "system"
 
 const themeChoices = [
@@ -28,6 +30,12 @@ function subscribeToHydration(): () => void {
   return () => undefined
 }
 
+/**
+ * A tiny drawing of the app in one theme. The `light` or `dark` class on the
+ * outer box switches every palette colour inside it to that theme, so the
+ * "Dark" preview stays dark even while the rest of the page is light, and the
+ * other way round.
+ */
 function MiniatureContent({
   dark = false,
 }: {
@@ -35,41 +43,29 @@ function MiniatureContent({
 }): React.JSX.Element {
   return (
     <div
-      className={`flex h-full w-full overflow-hidden rounded-[9px] ${dark ? "bg-[#191916]" : "bg-[#f8f6ef]"}`}
+      className={`${dark ? "dark" : "light"} flex h-full w-full overflow-hidden rounded-[9px] bg-background`}
     >
-      <div
-        className={`w-[31%] shrink-0 px-2 py-3 ${dark ? "bg-[#141411]" : "bg-[#162456]"}`}
-      >
-        <div className="mb-3 h-2 w-5 rounded-full bg-background/85" />
+      {/* Side menu with the logo and three menu items, the first one active. */}
+      <div className="w-[31%] shrink-0 bg-sidebar px-2 py-3">
+        <div className="mb-3 h-2 w-5 rounded-full bg-sidebar-foreground/85" />
         <div className="space-y-1.5">
-          <div className={`h-1.5 rounded-full ${dark ? "bg-[#d3b16d]" : "bg-[#1447e6]"}`} />
-          <div className="h-1.5 rounded-full bg-white/20" />
-          <div className="h-1.5 rounded-full bg-white/20" />
+          <div className="h-1.5 rounded-full bg-sidebar-primary" />
+          <div className="h-1.5 rounded-full bg-sidebar-foreground/20" />
+          <div className="h-1.5 rounded-full bg-sidebar-foreground/20" />
         </div>
       </div>
+      {/* Page: a header bar, a title line, two cards and a notice. */}
       <div className="min-w-0 flex-1">
-        <div
-          className={`flex h-7 items-center border-b px-2 ${dark ? "border-white/10 bg-[#24231e]" : "border-border bg-card"}`}
-        >
-          <div
-            className={`h-1.5 w-9 rounded-full ${dark ? "bg-[#d3b16d]/70" : "bg-[#162456]/45"}`}
-          />
+        <div className="flex h-7 items-center border-b border-border bg-card px-2">
+          <div className="h-1.5 w-9 rounded-full bg-primary/60" />
         </div>
         <div className="space-y-2 p-2">
-          <div
-            className={`h-2 w-1/2 rounded-full ${dark ? "bg-[#f4efe3]/45" : "bg-[#162456]/40"}`}
-          />
+          <div className="h-2 w-1/2 rounded-full bg-foreground/40" />
           <div className="grid grid-cols-2 gap-1.5">
-            <div
-              className={`h-8 rounded ${dark ? "bg-white/10" : "bg-card shadow-sm"}`}
-            />
-            <div
-              className={`h-8 rounded ${dark ? "bg-white/10" : "bg-card shadow-sm"}`}
-            />
+            <div className="h-8 rounded bg-card shadow-sm" />
+            <div className="h-8 rounded bg-card shadow-sm" />
           </div>
-          <div
-            className={`h-4 rounded ${dark ? "bg-white/10" : "bg-[#e0e7ff]"}`}
-          />
+          <div className="h-4 rounded bg-info" />
         </div>
       </div>
     </div>
@@ -86,7 +82,7 @@ function ThemePreview({ theme }: { theme: ThemeChoice }): React.JSX.Element {
             <MiniatureContent dark />
           </div>
         </div>
-        <div className="absolute inset-y-0 left-1/2 w-px bg-white/45" />
+        <div className="absolute inset-y-0 left-1/2 w-px bg-border" />
       </div>
     )
   }
@@ -127,15 +123,13 @@ export default function ThemeSelector(): React.JSX.Element {
               type="button"
               aria-pressed={isSelected}
               onClick={() => setTheme(choice.value)}
-              className="min-w-0 text-left outline-none focus-visible:rounded-2xl focus-visible:ring-2 focus-visible:ring-[#1447e6] focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+              className="min-w-0 text-left outline-none focus-visible:rounded-2xl focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             >
               <span
                 className={`block h-[148px] rounded-2xl p-[11px] transition-colors ${
                   isSelected
-                    ? "border-[3px] border-[#162456] bg-[#dedbd0] dark:border-primary dark:bg-muted"
-                    : choice.value === "dark"
-                      ? "border border-border bg-card"
-                      : "border border-[#d6d3ca] bg-[#dedbd0] dark:border-border dark:bg-card"
+                    ? "border-[3px] border-primary bg-muted"
+                    : "border border-border bg-muted"
                 }`}
               >
                 <ThemePreview theme={choice.value} />
@@ -159,17 +153,13 @@ export default function ThemeSelector(): React.JSX.Element {
                   {choice.label}
                 </span>
                 {isSelected ? (
-                    <span className="flex size-[18px] shrink-0 items-center justify-center rounded-full bg-primary">
-                    <Image
-                      src="/assets/settings/check.svg"
-                      alt=""
-                      width={11}
-                      height={11}
-                      className="size-[11px]"
-                    />
+                  <span className="flex size-[18px] shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground">
+                    {/* Drawn in the text colour, so the tick stays clear on
+                        both the terracotta and the pale-blue main colour. */}
+                    <CheckIcon className="size-[11px]" strokeWidth={2.4} />
                   </span>
                 ) : (
-                  <span className="size-4 shrink-0 rounded-full border border-[#a3a3a3] dark:border-[#d3b16d]" />
+                  <span className="size-4 shrink-0 rounded-full border border-input" />
                 )}
               </span>
             </button>
@@ -177,7 +167,7 @@ export default function ThemeSelector(): React.JSX.Element {
         })}
       </div>
 
-      <div className="mt-6 flex min-h-11 items-center gap-3 rounded-xl bg-[#dbeafe] px-4 py-2 dark:bg-[#302e27]">
+      <div className="mt-6 flex min-h-11 items-center gap-3 rounded-xl bg-info px-4 py-2">
         <Image
           src="/assets/settings/system-info.svg"
           alt=""
@@ -185,7 +175,7 @@ export default function ThemeSelector(): React.JSX.Element {
           height={16}
           className="size-4 shrink-0"
         />
-        <p className="font-[family-name:var(--font-inter)] text-xs leading-4 text-[#1e40af] dark:text-[#f4efe3]">
+        <p className="font-[family-name:var(--font-inter)] text-xs leading-4 text-info-foreground">
           <strong className="font-semibold">System</strong> automatically
           switches between light and dark based on your device settings.
         </p>

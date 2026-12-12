@@ -226,8 +226,8 @@ export function TestingScenarioChooser(): React.JSX.Element {
                   <div
                     className={`relative flex h-36 items-center justify-center sm:h-40 ${
                       scenario.id.startsWith("restaurant")
-                        ? "bg-[#ece1ca] dark:bg-[#302b20]"
-                        : "bg-[#e7e8dc] dark:bg-[#292b24]"
+                        ? "bg-secondary"
+                        : "bg-muted"
                     }`}
                   >
                     <span className="absolute left-5 top-5 text-xs tracking-[0.18em] text-primary">

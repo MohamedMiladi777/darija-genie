@@ -100,7 +100,7 @@ export default function SettingsChrome({
             height={16}
             className="size-4 dark:brightness-0 dark:invert"
           />
-          <span className="absolute top-[7px] right-[7px] size-1.5 rounded-full border border-white bg-destructive" />
+          <span className="absolute top-[7px] right-[7px] size-1.5 rounded-full border border-card bg-destructive" />
         </button>
       </header>
 

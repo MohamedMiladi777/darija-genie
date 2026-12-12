@@ -186,22 +186,33 @@ function ActivityChart(): React.JSX.Element {
               style={{ top }}
             />
           ))}
-          <div className="absolute right-0 bottom-0 left-0 h-[105px]">
-            <Image
-              src="/assets/scenario-home/activity-fill.svg"
-              alt=""
-              fill
-              sizes="(min-width: 768px) 448px, 240px"
+          {/* The activity chart is drawn here rather than loaded as an image,
+              so it takes the palette's first chart colour in both themes. */}
+          <svg
+            aria-hidden="true"
+            className="absolute right-0 bottom-0 left-0 h-[105px] w-full text-chart-1"
+            viewBox="0 0 240 105.471"
+            preserveAspectRatio="none"
+          >
+            <path
+              d="M18.4348 56.0525H0V105.471H240V18.9419H194.435V27.0598H140.174V84.6587H91.1304V13.5299H55.3043V0H18.4348V56.0525Z"
+              fill="currentColor"
+              opacity="0.4"
             />
-          </div>
-          <div className="absolute top-[21px] right-0 left-0 h-[86px]">
-            <Image
-              src="/assets/scenario-home/activity-line.svg"
-              alt=""
-              fill
-              sizes="(min-width: 768px) 448px, 240px"
+          </svg>
+          <svg
+            aria-hidden="true"
+            className="absolute top-[21px] right-0 left-0 h-[86px] w-full overflow-visible text-chart-1"
+            viewBox="0 0 240 86.0588"
+            preserveAspectRatio="none"
+          >
+            <path
+              d="M0 56.7507H18.4348V0.705882H55.3043V14.234H91.1304V85.3529H140.174V27.762H194.435V19.6452H240"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.41176"
             />
-          </div>
+          </svg>
         </div>
 
         <div className="absolute top-[134px] right-0 left-0 grid grid-cols-6 font-[family-name:var(--font-inter)] text-[8px] leading-3 text-muted-foreground md:text-xs md:leading-4">
@@ -213,7 +224,7 @@ function ActivityChart(): React.JSX.Element {
         </div>
 
         <div className="absolute top-[153px] right-0 left-0 flex items-center justify-center gap-1 font-[family-name:var(--font-inter)] text-[8px] leading-none text-muted-foreground md:text-xs">
-          <span className="size-1.5 rounded-[1px] bg-blue-300" />
+          <span className="size-1.5 rounded-[1px] bg-chart-1" />
           <span>Activity</span>
         </div>
       </div>

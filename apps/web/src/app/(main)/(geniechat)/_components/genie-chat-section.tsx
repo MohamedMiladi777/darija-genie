@@ -62,7 +62,7 @@ export default function GenieChatSidebar(): React.JSX.Element {
       </nav>
 
       <div className="flex h-[108px] items-start justify-center pt-6">
-        <div className="flex h-[60px] w-16 items-center justify-center rounded-xl bg-white/8">
+        <div className="flex h-[60px] w-16 items-center justify-center rounded-xl bg-sidebar-accent">
           <div className="flex size-9 items-center justify-center rounded-full bg-sidebar-primary font-[family-name:var(--font-inter)] text-sm font-bold text-sidebar-primary-foreground">
             DJ
           </div>

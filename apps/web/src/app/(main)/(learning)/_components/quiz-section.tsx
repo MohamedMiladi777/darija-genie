@@ -19,7 +19,7 @@ const QuizSection = (): React.JSX.Element => (
         </p>
       </div>
       <Button
-        className="min-h-11 w-full bg-sidebar-primary text-sidebar-primary-foreground hover:bg-sidebar-primary/90 sm:w-auto"
+        className="min-h-11 w-full bg-primary text-primary-foreground hover:bg-primary/90 sm:w-auto"
         render={<Link href="/testing" />}
         nativeButton={false}
       >

@@ -219,7 +219,7 @@ function FeaturedSessionCard({
       <CardFooter className="flex-wrap justify-between gap-2 px-3 pt-0 pb-3 sm:px-5 sm:pb-4">
         <Button
           size="sm"
-          className="min-h-11 bg-sidebar-primary text-sidebar-primary-foreground hover:bg-sidebar-primary/90"
+          className="min-h-11 bg-primary text-primary-foreground hover:bg-primary/90"
           render={<Link href={session.href} />}
           nativeButton={false}
           aria-label={`${session.action} ${session.title}`}
@@ -286,7 +286,7 @@ function CompactSessionRow({
       <div className="flex shrink-0 items-center gap-1">
         <Button
           size="sm"
-          className="min-h-11 bg-sidebar-primary px-2.5 text-sidebar-primary-foreground hover:bg-sidebar-primary/90"
+          className="min-h-11 bg-primary px-2.5 text-primary-foreground hover:bg-primary/90"
           render={<Link href={session.href} />}
           nativeButton={false}
           aria-label={`${action} ${session.title}`}

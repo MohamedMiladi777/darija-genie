@@ -2,6 +2,8 @@
 
 import Image from "next/image"
 import * as React from "react"
+
+import { CheckIcon } from "@/components/icons"
 import {
   loadProfileSnapshot,
   saveProfileSnapshotFromLocalPreferences,
@@ -143,18 +145,14 @@ function SelectionBox({
       aria-hidden="true"
       className={`flex shrink-0 items-center justify-center rounded-[4px] border shadow-xs ${sizeClassName} ${
         selected
-          ? "border-primary bg-primary"
+          ? "border-primary bg-primary text-primary-foreground"
           : "border-input bg-card"
       }`}
     >
+      {/* Drawn in the text colour, so the tick stays clear on both the
+          terracotta and the pale-blue main colour. */}
       {selected ? (
-        <Image
-          src="/assets/settings/interaction-check.svg"
-          alt=""
-          width={11}
-          height={11}
-          className="size-[11px]"
-        />
+        <CheckIcon className="size-[11px]" strokeWidth={2.4} />
       ) : null}
     </span>
   )
@@ -268,9 +266,7 @@ export default function PreferenceSelector({
                 aria-pressed={selected}
                 onClick={() => togglePreference(option.value)}
                 className={`flex h-[90px] w-full items-center gap-4 rounded-2xl border bg-card p-4 text-left transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
-                  selected
-                    ? "border-primary"
-                    : "border-border shadow-xs"
+                  selected ? "border-primary" : "border-border shadow-xs"
                 }`}
               >
                 <span

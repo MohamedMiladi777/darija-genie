@@ -58,96 +58,103 @@
     --font-simplified-arabic: "Simplified Arabic", var(--font-arabic), Arial, sans-serif;
 }
 
-:root {
+/* `.light` lets one box show the light palette inside dark mode, as the
+   theme previews in Settings do. `.dark` below works the same way. */
+:root,
+.light {
     /* next-themes also sets this inline; declaring it here covers first paint. */
     color-scheme: light;
     /* Backward-compatible font aliases: all Latin UI copy uses Nunito. */
     --font-inter: var(--font-sans);
     --font-lato: var(--font-sans);
     --font-montserrat: var(--font-sans);
-    /* Brand cream: the only surface colour without a Tailwind equivalent. */
-    --background: #f2efe4;
-    --foreground: var(--color-blue-950);
-    --card: var(--color-white);
-    --card-foreground: var(--color-blue-950);
-    --popover: var(--color-white);
-    --popover-foreground: var(--color-blue-950);
-    --primary: var(--color-blue-950);
-    --primary-foreground: var(--color-neutral-50);
-    --secondary: var(--color-neutral-100);
-    --secondary-foreground: var(--color-neutral-900);
-    --muted: #f8f6ef;
-    --muted-foreground: var(--color-stone-600);
-    --accent: var(--color-neutral-100);
-    --accent-foreground: var(--color-neutral-900);
-    --destructive: var(--color-red-600);
-    --link: var(--color-blue-800);
-    --info: var(--color-indigo-100);
-    --info-foreground: var(--color-blue-800);
-    --success: var(--color-emerald-50);
-    --success-foreground: var(--color-emerald-900);
-    --danger: var(--color-red-50);
-    --danger-foreground: var(--color-red-800);
-    --border: var(--color-neutral-200);
-    --input: var(--color-neutral-300);
-    --ring: var(--color-blue-700);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.269 0 0);
+    /* Light mode, Marrakech by day: lime-plaster cream, date-brown text and
+       red-ochre terracotta. Values match the Figma file "Darija Genie colours";
+       e2e/helpers/palette.ts holds the same table for the tests. */
+    --background: #f7f1e8;
+    --foreground: #2b1a14;
+    --card: #fffbf5;
+    --card-foreground: #2b1a14;
+    --popover: #fffbf5;
+    --popover-foreground: #2b1a14;
+    --primary: #a13f26;
+    --primary-foreground: #fff8f1;
+    --secondary: #f0e3d1;
+    --secondary-foreground: #3e261c;
+    --muted: #efe6d8;
+    --muted-foreground: #6b5446;
+    --accent: #eadcc6;
+    --accent-foreground: #2b1a14;
+    --destructive: #b3261e;
+    --link: #8e3320;
+    --info: #f5e6c8;
+    --info-foreground: #74470c;
+    --success: #e5efe1;
+    --success-foreground: #2e5428;
+    --danger: #fbe5de;
+    --danger-foreground: #8c2a1a;
+    --border: #e2d2be;
+    --input: #9a8269;
+    --ring: #a13f26;
+    --chart-1: #a13f26;
+    --chart-2: #b06f1e;
+    --chart-3: #4f7a45;
+    --chart-4: #2f4fa2;
+    --chart-5: #b5677a;
     --radius: 0.625rem;
-    --sidebar: var(--color-blue-950);
-    --sidebar-foreground: #f2efe4;
-    --sidebar-primary: var(--color-blue-800);
-    --sidebar-primary-foreground: #f2efe4;
-    --sidebar-accent: rgb(255 255 255 / 8%);
-    --sidebar-accent-foreground: #f2efe4;
-    --sidebar-border: rgb(255 255 255 / 10%);
-    --sidebar-ring: #c6b89b;
+    --sidebar: #3a2219;
+    --sidebar-foreground: #f7f1e8;
+    --sidebar-primary: #d9734d;
+    --sidebar-primary-foreground: #2a140d;
+    --sidebar-accent: #4a2e23;
+    --sidebar-accent-foreground: #f7f1e8;
+    --sidebar-border: #55372b;
+    --sidebar-ring: #e0a458;
     --shadow-xs: 0px 1px 2px 0px rgba(0, 0, 0, 0.05);
 }
 
 .dark {
     color-scheme: dark;
-    --background: #191916;
-    --foreground: #f4efe3;
-    --card: #24231e;
-    --card-foreground: #f4efe3;
-    --popover: #24231e;
-    --popover-foreground: #f4efe3;
-    --primary: #d3b16d;
-    --primary-foreground: #211d14;
-    --secondary: #302e27;
-    --secondary-foreground: #f4efe3;
-    --muted: #2a2923;
-    --muted-foreground: #c0b69f;
-    --accent: #373329;
-    --accent-foreground: #f4efe3;
-    --destructive: #c97569;
-    --link: var(--color-blue-300);
-    --info: #302e27;
-    --info-foreground: #f4efe3;
-    --success: var(--color-emerald-950);
-    --success-foreground: var(--color-emerald-200);
-    --danger: var(--color-red-950);
-    --danger-foreground: var(--color-red-200);
-    --border: #433e32;
-    --input: #514936;
-    --ring: #d3b16d;
-    --chart-1: #d3b16d;
-    --chart-2: #a98d5b;
-    --chart-3: #718c82;
-    --chart-4: #8d7c9b;
-    --chart-5: #b98568;
-    --sidebar: #141411;
-    --sidebar-foreground: #f4efe3;
-    --sidebar-primary: #d3b16d;
-    --sidebar-primary-foreground: #211d14;
-    --sidebar-accent: #29271f;
-    --sidebar-accent-foreground: #f4efe3;
-    --sidebar-border: #353126;
-    --sidebar-ring: #d3b16d;
+    /* Dark mode, Chefchaouen at night: deep indigo, whitewash text and the
+       pale blue of the town's doors. */
+    --background: #0e1a2e;
+    --foreground: #eaf1fb;
+    --card: #15243d;
+    --card-foreground: #eaf1fb;
+    --popover: #15243d;
+    --popover-foreground: #eaf1fb;
+    --primary: #8db8f2;
+    --primary-foreground: #0b1a33;
+    --secondary: #1f3354;
+    --secondary-foreground: #eaf1fb;
+    --muted: #1a2b47;
+    --muted-foreground: #a9bcd8;
+    --accent: #22395e;
+    --accent-foreground: #eaf1fb;
+    --destructive: #e57c86;
+    --link: #a9cbff;
+    --info: #1b2f52;
+    --info-foreground: #cfe0fa;
+    --success: #12352a;
+    --success-foreground: #a7e3c4;
+    --danger: #3b1a22;
+    --danger-foreground: #f6b4be;
+    --border: #2a4066;
+    --input: #5876a6;
+    --ring: #8db8f2;
+    --chart-1: #8db8f2;
+    --chart-2: #e0b864;
+    --chart-3: #7fc8b5;
+    --chart-4: #c9a6e8;
+    --chart-5: #f09a7a;
+    --sidebar: #0a1424;
+    --sidebar-foreground: #eaf1fb;
+    --sidebar-primary: #8db8f2;
+    --sidebar-primary-foreground: #0b1a33;
+    --sidebar-accent: #16253f;
+    --sidebar-accent-foreground: #eaf1fb;
+    --sidebar-border: #1f3152;
+    --sidebar-ring: #8db8f2;
 }
 
 @layer base {
@@ -156,6 +163,10 @@
     }
   body {
     @apply bg-background text-foreground;
+    }
+  /* Built-in form controls (checkboxes, radios, sliders) use the main colour. */
+  html {
+    accent-color: var(--primary);
     }
 }
 

@@ -55,7 +55,7 @@ export const Header = (): React.JSX.Element => {
           type="button"
           variant="ghost"
           size="icon"
-          className="size-9 rounded-lg p-0 hover:bg-white/50"
+          className="size-9 rounded-lg p-0 hover:bg-accent"
           aria-label="Open settings"
         >
           <ThemeIcon aria-hidden="true" className="size-4" />

@@ -4,7 +4,12 @@ import { usePathname } from "next/navigation"
 import Link from "next/link"
 
 import type { LearningNavigationItem } from "./learning-navigation"
-import { LearningIcon, SettingsIcon, TestingIcon, type AppIcon } from "@/components/icons"
+import {
+  LearningIcon,
+  SettingsIcon,
+  TestingIcon,
+  type AppIcon,
+} from "@/components/icons"
 import { cn } from "@workspace/ui/lib/utils"
 
 interface NavigationItem {
@@ -66,7 +71,7 @@ export default function LearningMobileNavigation(): React.JSX.Element | null {
                 className={cn(
                   "relative mx-auto flex h-full min-h-11 min-w-11 flex-col items-center justify-center gap-1 rounded-md px-2 py-1 text-xs leading-4 font-medium text-foreground/75 transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:z-10 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none motion-reduce:transition-none",
                   isActive &&
-                    "bg-sidebar-primary/10 font-semibold text-sidebar-primary after:absolute after:top-1 after:h-0.5 after:w-8 after:rounded-full after:bg-sidebar-primary"
+                    "bg-primary/10 font-semibold text-primary after:absolute after:top-1 after:h-0.5 after:w-8 after:rounded-full after:bg-primary"
                 )}
               >
                 <Icon aria-hidden="true" className="size-5 shrink-0" />
