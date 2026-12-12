@@ -1,5 +1,10 @@
 import { expect, test } from "@playwright/test"
 
+import { stopPageClock } from "../helpers/clock"
+import {
+  autoGreeting,
+  fakeAutoGreeting,
+} from "../helpers/darija-genie-auto-greeting"
 import { palette } from "../helpers/palette"
 import {
   cssColourAsHex,
@@ -94,52 +99,65 @@ for (const theme of themes) {
     test("paints the splash screen with the palette background", async ({
       page,
     }) => {
+      // With the clock stopped, the splash's 1.4-second timer can't move the
+      // page on while we measure, however slow the machine is.
+      await stopPageClock(page)
       await page.goto("/")
 
-      // Measured straight away, before the splash moves on to the welcome screen.
       const background = await page.evaluate(
         () => getComputedStyle(document.body).backgroundColor
       )
       expect(await cssColourAsHex(page, background)).toBe(
         palette[theme].background
       )
+      // Proof the clock held: we measured the splash, not the welcome screen.
+      await expect(page).toHaveURL(/\/$/)
     })
 
+    // One test per screen and size. Each gets a fresh browser, its own time
+    // limit and its own line in the report, and Playwright runs them in
+    // parallel. Nothing carries over from one size to the next.
     for (const screen of screens) {
-      test(`${screen} uses the palette and keeps all text readable`, async ({
-        page,
-      }) => {
-        await page.goto(screen)
+      for (const size of sizes) {
+        test(`${screen} at ${size.width}×${size.height} uses the palette and keeps all text readable`, async ({
+          page,
+        }) => {
+          // Answer GenieChat with a fixed greeting, so no screen reaches the
+          // real AI. Only the chat screen asks, but setting it up for every
+          // screen means a screen that starts asking later is covered too.
+          const chat = await fakeAutoGreeting(page)
 
-        const background = await page.evaluate(
-          () => getComputedStyle(document.body).backgroundColor
-        )
-        expect(await cssColourAsHex(page, background)).toBe(
-          palette[theme].background
-        )
+          // Size the window first, then load the screen, like opening the app
+          // on that device.
+          await page.setViewportSize(size)
+          await page.goto(screen)
 
-        // Resizing the window instead of reloading keeps the test quick:
-        // layouts switch at each size just as they would on a real device.
-        for (const size of sizes) {
-          await test.step(`at ${size.width}×${size.height}`, async () => {
-            await page.setViewportSize(size)
-            await waitForAnimations(page)
+          const background = await page.evaluate(
+            () => getComputedStyle(document.body).backgroundColor
+          )
+          expect(await cssColourAsHex(page, background)).toBe(
+            palette[theme].background
+          )
 
-            const { failures, checked } = await findUnreadableText(page)
+          if (screen.endsWith("/geniechat")) {
+            // Measure the greeting bubble, not the "Genie is thinking" state.
+            await expect(page.getByText(autoGreeting.assistant)).toBeVisible()
             expect(
-              checked,
-              "the screen shows some text to check"
+              chat.calls,
+              "the fake answered the chat screen"
             ).toBeGreaterThan(0)
-            // Soft, so one run lists every size with a problem, not just the first.
-            expect
-              .soft(
-                failures,
-                `text below the contrast minimum at ${size.width}×${size.height}`
-              )
-              .toEqual([])
-          })
-        }
-      })
+          }
+
+          await waitForAnimations(page)
+
+          const { failures, checked } = await findUnreadableText(page)
+          expect(
+            checked,
+            "the screen shows some text to check"
+          ).toBeGreaterThan(0)
+          expect(failures, "text below the contrast minimum").toEqual([])
+        })
+      }
     }
   })
 }

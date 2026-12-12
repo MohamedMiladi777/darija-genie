@@ -40,9 +40,7 @@ export async function waitForAnimations(page: Page): Promise<void> {
  *   colour, so those spots are counted in `skippedOverImages` for a person to
  *   check by eye instead.
  */
-export async function findUnreadableText(
-  page: Page
-): Promise<{
+export async function findUnreadableText(page: Page): Promise<{
   failures: UnreadableText[]
   checked: number
   skippedOverImages: number

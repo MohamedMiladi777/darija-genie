@@ -1,5 +1,6 @@
 import { expect, test, type Locator, type Page } from "@playwright/test"
 
+import { stopPageClock } from "../helpers/clock"
 import { palette } from "../helpers/palette"
 import { cssColourAsHex } from "../helpers/readable-text"
 import { saveTheme, themes } from "../helpers/theme"
@@ -68,6 +69,9 @@ for (const theme of themes) {
     test("on the splash screen, uses the palette's text and main colours", async ({
       page,
     }) => {
+      // Stop the clock so the splash can't move on to the welcome screen,
+      // whose logo would also pass, while we measure.
+      await stopPageClock(page)
       await page.goto("/")
       const logo = page.getByRole("img", { name: "Darija Genie Logo" })
 
@@ -75,6 +79,8 @@ for (const theme of themes) {
         palette[theme].foreground
       )
       expect(await fillOf(page, logo, "accent")).toBe(palette[theme].primary)
+      // Proof the clock held: this was the splash screen's logo.
+      await expect(page).toHaveURL(/\/$/)
     })
 
     test("in the side menu, uses the side menu's text and highlight colours", async ({
