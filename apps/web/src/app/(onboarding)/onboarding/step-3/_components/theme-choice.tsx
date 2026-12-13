@@ -35,11 +35,11 @@ const revealDuration = 700
 const revealEasing = "ease-in-out"
 
 /**
- * Where the circle starts. `event.detail` counts the clicks; it is 0 when
+ * Where the visitor pressed. `event.detail` counts the clicks; it is 0 when
  * the "click" came from the keyboard (Space or Enter), which has no pointer
- * position, so the circle then starts at the middle of the pressed card.
+ * position, so the middle of the pressed card stands in for it.
  */
-function revealOrigin(event: React.MouseEvent<HTMLButtonElement>): {
+function pressPoint(event: React.MouseEvent<HTMLButtonElement>): {
   x: number
   y: number
 } {
@@ -50,18 +50,35 @@ function revealOrigin(event: React.MouseEvent<HTMLButtonElement>): {
   return { x: box.left + box.width / 2, y: box.top + box.height / 2 }
 }
 
+/**
+ * Where the circle starts: the screen corner nearest the press. Starting in
+ * a corner, the new theme sweeps across the whole screen in one direction,
+ * instead of bursting out of the middle of a card.
+ */
+function revealOrigin(event: React.MouseEvent<HTMLButtonElement>): {
+  x: number
+  y: number
+} {
+  const press = pressPoint(event)
+  return {
+    x: press.x < window.innerWidth / 2 ? 0 : window.innerWidth,
+    y: press.y < window.innerHeight / 2 ? 0 : window.innerHeight,
+  }
+}
+
 // The reveal that is running now. If a second one starts before the first
 // ends (a quick key press), only the newest may remove the page marker.
 let currentReveal: ViewTransition | null = null
 
 /**
- * Applies a theme, revealing it in a circle from where the visitor pressed:
+ * Applies a theme, revealing it in a circle from the screen corner nearest
+ * to where the visitor pressed:
  * 1. The browser snapshots the page in the old theme.
  * 2. Our callback switches the theme.
  * 3. It snapshots the new page, and shows the new snapshot on top of the
  *    old one as ::view-transition-new(root).
- * 4. We animate that top snapshot's clip-path from a dot to a circle that
- *    covers the farthest corner, so the new theme spreads outwards.
+ * 4. We animate that top snapshot's clip-path from a dot in that corner to
+ *    a circle reaching the opposite corner, so the new theme sweeps across.
  * The live page sits underneath, already in the new theme, and shows once
  * the snapshots are removed at the end.
  *
