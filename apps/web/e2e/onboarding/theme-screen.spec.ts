@@ -5,7 +5,7 @@ import { saveTheme, themes } from "../helpers/theme"
 const themePath = "/onboarding/step-3"
 
 // The three choices, by the names visitors and screen readers see.
-const choiceNames = ["Light Mode", "Dark Mode", "Match my device"] as const
+const choiceNames = ["Light", "Dark", "Match my device"] as const
 
 /** One theme choice on step 3, found the way a screen reader finds it. */
 function choice(page: Page, name: (typeof choiceNames)[number]) {
@@ -44,12 +44,10 @@ test.describe("theme screen", () => {
   })
 
   for (const theme of themes) {
-    const name = theme === "dark" ? "Dark Mode" : "Light Mode"
-    // Settings → Theme labels the same choices "Light" and "Dark".
-    const settingsName = theme === "dark" ? "Dark" : "Light"
+    const name = theme === "dark" ? "Dark" : "Light"
     // The other theme, so every test starts from the one not being chosen.
     const startingTheme = theme === "dark" ? "light" : "dark"
-    const startingName = startingTheme === "dark" ? "Dark Mode" : "Light Mode"
+    const startingName = startingTheme === "dark" ? "Dark" : "Light"
 
     test(`choosing ${name} applies it at once and keeps it`, async ({
       page,
@@ -93,7 +91,7 @@ test.describe("theme screen", () => {
       await page.goto("/settings/theme")
 
       await expect(
-        page.getByRole("button", { name: settingsName, exact: true })
+        page.getByRole("button", { name, exact: true })
       ).toHaveAttribute("aria-pressed", "true")
     })
   }
@@ -101,7 +99,7 @@ test.describe("theme screen", () => {
   test("Continue opens step 4 and keeps the choice", async ({ page }) => {
     await page.goto(themePath)
 
-    await choice(page, "Dark Mode").click()
+    await choice(page, "Dark").click()
     await continueButton(page).click()
 
     await expect(page).toHaveURL(/\/onboarding\/step-4$/)
@@ -111,11 +109,11 @@ test.describe("theme screen", () => {
   test("works with only the keyboard", async ({ page }) => {
     await page.goto(themePath)
 
-    // Tab moves through Light Mode, Dark Mode, Match my device, then Continue.
+    // Tab moves through Light, Dark, then Match my device, then Continue.
     await page.keyboard.press("Tab")
-    await expect(choice(page, "Light Mode")).toBeFocused()
+    await expect(choice(page, "Light")).toBeFocused()
     await page.keyboard.press("Tab")
-    await expect(choice(page, "Dark Mode")).toBeFocused()
+    await expect(choice(page, "Dark")).toBeFocused()
     // Space presses a button, as it does everywhere else.
     await page.keyboard.press("Space")
     await expect(page.locator("html")).toContainClass("dark")
