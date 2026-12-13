@@ -10,7 +10,10 @@ function ThemeProvider({
   return (
     <NextThemesProvider
       attribute="class"
-      defaultTheme="light"
+      // Until a visitor chooses (onboarding step 3 or Settings), follow the
+      // device's light or dark setting. next-themes' inline script applies
+      // it before the first paint, so there is no flash of the wrong theme.
+      defaultTheme="system"
       enableSystem
       disableTransitionOnChange
       {...props}

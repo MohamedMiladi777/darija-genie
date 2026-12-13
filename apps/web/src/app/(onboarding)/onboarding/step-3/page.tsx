@@ -1,58 +1,46 @@
-import LampMark from "@/app/(onboarding)/_components/lamp"
-import { buttonVariants } from "@workspace/ui/components/button"
-import Link from "next/link"
+import type { Metadata } from "next"
 
-import { MoonIcon, SunIcon } from "@/components/icons"
+import LampMark from "@/app/(onboarding)/_components/lamp"
 import { OnboardingShell } from "@/app/(onboarding)/_components/onboarding-shell"
 
-function MainContent() {
+import ThemeChoice from "./_components/theme-choice"
+
+// The root layout's template turns this into "Choose your theme | Darija
+// Genie". Next.js's route announcer reads the title aloud after a client-side
+// navigation, so screen readers hear that a new screen opened.
+export const metadata: Metadata = { title: "Choose your theme" }
+
+/**
+ * Step 3: choose light mode, dark mode, or the device's setting.
+ *
+ * This page stays a server component, so it can export `metadata` and ship
+ * no JavaScript of its own. Only the choices (`ThemeChoice`) run in the
+ * browser, because they read and change the saved theme.
+ *
+ * Layout: the lamp sits above the text on upright screens, and beside it on
+ * wide screens and sideways phones (`landscape:`), where stacking would push
+ * Continue off the screen.
+ */
+export default function ThemeScreen(): React.JSX.Element {
   return (
-    <OnboardingShell className="lg:items-start lg:gap-16">
+    <OnboardingShell className="lg:gap-16 landscape:flex-row landscape:gap-12">
       <LampMark />
 
-      <div className="flex max-w-96 flex-col gap-8">
-        <div className="space-y-3">
-          <h1 className="text-2xl font-medium tracking-wide text-foreground">
+      <div className="flex w-full max-w-96 flex-col gap-5">
+        <div className="space-y-2">
+          {/* Centred on phones like steps 4 to 7, left-aligned beside the
+              lamp on wide screens. */}
+          <h1 className="text-center text-2xl font-medium tracking-wide text-foreground lg:text-left landscape:text-left">
             Choose your theme
           </h1>
-          <p className="max-w-sm text-sm leading-6 text-muted-foreground">
+          <p className="text-center text-sm leading-6 text-muted-foreground lg:text-left landscape:text-left">
             Select your preferred theme. You can always change this later in
             settings.
           </p>
         </div>
 
-        <div className="flex flex-col gap-3">
-          <Link
-            href="/onboarding/step-4"
-            className={buttonVariants({
-              variant: null,
-              className:
-                "flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-medium text-primary-foreground shadow-md hover:bg-primary/90",
-            })}
-          >
-            <SunIcon aria-hidden="true" />
-            Light Mode{" "}
-          </Link>
-
-          <Link
-            href="/onboarding/step-4"
-            className={buttonVariants({
-              variant: null,
-              size: "lg",
-              className:
-                "flex items-center justify-center gap-2 rounded-full border border-border bg-card px-6 py-3 text-sm font-medium text-card-foreground shadow-sm hover:bg-muted",
-            })}
-          >
-            {" "}
-            <MoonIcon aria-hidden="true" />
-            Dark Mode
-          </Link>
-        </div>
+        <ThemeChoice />
       </div>
     </OnboardingShell>
   )
-}
-
-export default function WelcomeScreen() {
-  return <MainContent />
 }

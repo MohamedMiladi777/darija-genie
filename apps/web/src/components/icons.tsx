@@ -7,6 +7,7 @@ import {
   BookOpen01Icon,
   ChevronRightIcon as ChevronRightIconData,
   Clock01Icon,
+  ComputerIcon,
   Download04Icon,
   EyeIcon as EyeIconData,
   EyeOffIcon as EyeOffIconData,
@@ -84,6 +85,8 @@ export const LoaderIcon = createIcon(Loading03Icon, "LoaderIcon")
 export const ThemeIcon = createIcon(Sun03Icon, "ThemeIcon")
 export const SunIcon = createIcon(Sun01Icon, "SunIcon")
 export const MoonIcon = createIcon(Moon01Icon, "MoonIcon")
+// "Match my device": the theme follows the phone's or computer's setting.
+export const DeviceIcon = createIcon(ComputerIcon, "DeviceIcon")
 export const LanguagesIcon = createIcon(LanguageCircleIcon, "LanguagesIcon")
 export const MessageIcon = createIcon(MessageMultiple01Icon, "MessageIcon")
 export const TextSizeIcon = createIcon(TextFontIcon, "TextSizeIcon")
