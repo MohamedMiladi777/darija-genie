@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test"
 
-// These tests run against `next dev`, the only place the button exists.
+// These tests run against `next dev`, the only place the button exists. The
+// "development" group in playwright.config.ts sends them there.
 test.describe("development theme button", () => {
   // One onboarding screen and one main screen, which use different layouts.
   for (const path of ["/onboarding/step-2", "/learning"]) {

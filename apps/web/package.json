@@ -19,7 +19,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "test:e2e:dev": "E2E_SERVER=dev playwright test"
   },
   "dependencies": {
     "@azure/storage-blob": "^12.34.0",

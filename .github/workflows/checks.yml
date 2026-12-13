@@ -50,7 +50,8 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm --filter web exec playwright install --with-deps chromium
-      # Playwright starts the development server itself.
+      # Playwright builds the app and serves the build itself, plus a
+      # development server for the one test that needs it.
       - run: pnpm --filter web test:e2e
       # Recordings of failed tests, to see what went wrong.
       - uses: actions/upload-artifact@v7
