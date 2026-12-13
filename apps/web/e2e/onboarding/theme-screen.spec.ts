@@ -1,6 +1,12 @@
 import { expect, test, type Page } from "@playwright/test"
 
 import { saveTheme, themes } from "../helpers/theme"
+import {
+  onlyReveal,
+  readThemeReveal,
+  recordThemeReveal,
+  removeViewTransitions,
+} from "../helpers/theme-reveal"
 
 const themePath = "/onboarding/step-3"
 
@@ -211,4 +217,117 @@ test.describe("theme screen", () => {
       expect(layouts[1]).toEqual(layouts[0])
     })
   }
+})
+
+// The new theme spreads out in a circle from where the visitor pressed, using
+// the browser's View Transitions API. These tests read what the page asked
+// the browser to animate (helpers/theme-reveal.ts), not screenshots, so
+// timing can't make them flaky.
+test.describe("theme reveal", () => {
+  /**
+   * The radius that reaches the screen corner farthest from (x, y), so the
+   * circle ends up covering the whole screen.
+   */
+  function radiusToFarthestCorner(
+    x: number,
+    y: number,
+    viewport: { width: number; height: number }
+  ): number {
+    return Math.hypot(
+      Math.max(x, viewport.width - x),
+      Math.max(y, viewport.height - y)
+    )
+  }
+
+  test("spreads the new theme in a circle from the click", async ({ page }) => {
+    await recordThemeReveal(page)
+    await page.goto(themePath)
+    await expect(page.locator("html")).toContainClass("light")
+
+    // Click near the card's top-left corner rather than its centre, so the
+    // test can tell a click position from the keyboard's centre point.
+    const dark = choice(page, "Dark")
+    const box = (await dark.boundingBox())!
+    const click = { x: box.x + 12, y: box.y + 10 }
+    await page.mouse.click(click.x, click.y)
+
+    await expect(page.locator("html")).toContainClass("dark")
+    const record = await readThemeReveal(page)
+    expect(record.transitions).toBe(1)
+    expect(record.animations).toHaveLength(1)
+
+    const reveal = onlyReveal(record)
+    // The new page's snapshot sits on top; clipping it to a growing circle
+    // reveals the new theme over the old one.
+    expect(reveal.pseudoElement).toBe("::view-transition-new(root)")
+    const { from, to } = reveal
+    // Starts as a dot under the pointer...
+    expect(from.radius).toBe(0)
+    // Pointer positions can be rounded to whole pixels: allow 1px.
+    expect(Math.abs(from.x - click.x)).toBeLessThanOrEqual(1)
+    expect(Math.abs(from.y - click.y)).toBeLessThanOrEqual(1)
+    // ...and grows until it covers the farthest corner.
+    expect(to.x).toBe(from.x)
+    expect(to.y).toBe(from.y)
+    expect(to.radius).toBeGreaterThanOrEqual(
+      radiusToFarthestCorner(click.x, click.y, page.viewportSize()!) - 1
+    )
+    // Unhurried but not slow.
+    expect(reveal.duration).toBeGreaterThanOrEqual(500)
+    expect(reveal.duration).toBeLessThanOrEqual(900)
+
+    // The marker that switches off the browser's default cross-fade is
+    // removed once the reveal finishes.
+    await expect(page.locator("html")).not.toHaveAttribute("data-theme-reveal")
+  })
+
+  test("starts from the card's centre when chosen with the keyboard", async ({
+    page,
+  }) => {
+    await recordThemeReveal(page)
+    await page.goto(themePath)
+
+    await page.keyboard.press("Tab")
+    await page.keyboard.press("Tab")
+    await expect(choice(page, "Dark")).toBeFocused()
+    const box = (await choice(page, "Dark").boundingBox())!
+    await page.keyboard.press("Space")
+
+    await expect(page.locator("html")).toContainClass("dark")
+    const { from } = onlyReveal(await readThemeReveal(page))
+    // A key press has no pointer position, so the circle starts at the
+    // middle of the card that was pressed.
+    expect(Math.abs(from.x - (box.x + box.width / 2))).toBeLessThanOrEqual(1)
+    expect(Math.abs(from.y - (box.y + box.height / 2))).toBeLessThanOrEqual(1)
+  })
+
+  test("switches at once for visitors who ask for less motion", async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" })
+    await recordThemeReveal(page)
+    await page.goto(themePath)
+
+    await choice(page, "Dark").click()
+
+    await expect(page.locator("html")).toContainClass("dark")
+    const record = await readThemeReveal(page)
+    expect(record.transitions).toBe(0)
+    expect(record.animations).toHaveLength(0)
+  })
+
+  test("still switches in browsers without view transitions", async ({
+    page,
+  }) => {
+    const errors: Error[] = []
+    page.on("pageerror", (error) => errors.push(error))
+    await removeViewTransitions(page)
+    await page.goto(themePath)
+
+    await choice(page, "Dark").click()
+
+    await expect(page.locator("html")).toContainClass("dark")
+    await expect(choice(page, "Dark")).toHaveAttribute("aria-pressed", "true")
+    expect(errors).toEqual([])
+  })
 })

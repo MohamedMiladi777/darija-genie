@@ -176,6 +176,22 @@
     }
 }
 
+/*
+ * Theme reveal (onboarding step 3). During a view transition the browser
+ * shows two snapshots of the page, ::view-transition-old(root) (old theme)
+ * under ::view-transition-new(root) (new theme), and by default cross-fades
+ * them. The reveal replaces that fade with a growing circle, animated from
+ * JavaScript on the new snapshot's clip-path, so the default fade and its
+ * blending are switched off here. Only while <html data-theme-reveal> is set,
+ * so React's own view transitions (such as the logo glide between the splash
+ * and welcome screens) keep their default.
+ */
+html[data-theme-reveal]::view-transition-old(root),
+html[data-theme-reveal]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
 @media (width < 48rem) {
   html:has(.mobile-primary-navigation) {
     scroll-padding-block-end: calc(4rem + env(safe-area-inset-bottom, 0px));
