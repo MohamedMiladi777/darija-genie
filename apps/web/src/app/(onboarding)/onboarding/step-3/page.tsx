@@ -26,8 +26,8 @@ export default function ThemeScreen(): React.JSX.Element {
     <OnboardingShell className="lg:gap-16 landscape:flex-row landscape:gap-12">
       <LampMark />
 
-      <div className="flex w-full max-w-96 flex-col gap-5">
-        <div className="space-y-2">
+      <div className="flex max-w-96 flex-col gap-8">
+        <div className="space-y-3">
           {/* Centred on phones like steps 4 to 7, left-aligned beside the
               lamp on wide screens. */}
           <h1 className="text-center text-2xl font-medium tracking-wide text-foreground lg:text-left landscape:text-left">
