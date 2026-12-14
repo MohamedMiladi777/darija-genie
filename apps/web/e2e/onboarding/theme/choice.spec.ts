@@ -1,0 +1,113 @@
+import { expect, test } from "@playwright/test"
+
+import { themes } from "../../helpers/theme"
+import { choice, choiceNames, continueButton, themePath } from "./screen"
+
+// Choosing a theme: it applies at once, is remembered, reaches Settings, and
+// Continue moves on.
+test.describe("theme screen", () => {
+  test("has its own page title", async ({ page }) => {
+    await page.goto(themePath)
+
+    // The tab names the step, so screen readers announce the new screen.
+    await expect(page).toHaveTitle(/^Choose your theme .*Darija Genie/)
+  })
+
+  test("follows the device until the visitor chooses", async ({ page }) => {
+    // Nothing saved yet, on a device set to dark mode.
+    await page.emulateMedia({ colorScheme: "dark" })
+    await page.goto(themePath)
+
+    await expect(choice(page, "Match my device")).toHaveAttribute(
+      "aria-pressed",
+      "true"
+    )
+    await expect(page.locator("html")).toContainClass("dark")
+
+    // The device switches to light mode, and the app follows it.
+    await page.emulateMedia({ colorScheme: "light" })
+    await expect(page.locator("html")).toContainClass("light")
+  })
+
+  for (const theme of themes) {
+    const name = theme === "dark" ? "Dark" : "Light"
+    // The other theme, so every test starts from the one not being chosen.
+    const startingTheme = theme === "dark" ? "light" : "dark"
+    const startingName = startingTheme === "dark" ? "Dark" : "Light"
+
+    test(`choosing ${name} applies it at once and keeps it`, async ({
+      page,
+    }) => {
+      await page.goto(themePath)
+      // Start from the other theme by choosing it here, as a visitor would.
+      // Not saveTheme(): its init script runs again on every load in this
+      // tab, so after the reload below it would overwrite the visitor's
+      // choice.
+      await choice(page, startingName).click()
+      await expect(page.locator("html")).toContainClass(startingTheme)
+
+      await choice(page, name).click()
+
+      // Applied straight away, while the visitor is still on step 3.
+      await expect(page.locator("html")).toContainClass(theme)
+      await expect(page).toHaveURL(new RegExp(`${themePath}$`))
+      // Only the chosen button is marked, and screen readers hear it.
+      for (const other of choiceNames) {
+        await expect(choice(page, other)).toHaveAttribute(
+          "aria-pressed",
+          String(other === name)
+        )
+      }
+
+      // Still chosen after a reload.
+      await page.reload()
+      await expect(page.locator("html")).toContainClass(theme)
+      await expect(choice(page, name)).toHaveAttribute("aria-pressed", "true")
+    })
+
+    test(`choosing ${name} shows up in Settings`, async ({ page }) => {
+      // Settings → Theme is blank on phones (issue #14), so use a laptop size.
+      await page.setViewportSize({ width: 1280, height: 800 })
+      await page.goto(themePath)
+      // Chosen by clicking, for the same reason as above: the visit to
+      // Settings is a new page load.
+      await choice(page, startingName).click()
+
+      await choice(page, name).click()
+      await page.goto("/settings/theme")
+
+      await expect(
+        page.getByRole("button", { name, exact: true })
+      ).toHaveAttribute("aria-pressed", "true")
+    })
+  }
+
+  test("Continue opens step 4 and keeps the choice", async ({ page }) => {
+    await page.goto(themePath)
+
+    await choice(page, "Dark").click()
+    await continueButton(page).click()
+
+    await expect(page).toHaveURL(/\/onboarding\/font-size$/)
+    await expect(page.locator("html")).toContainClass("dark")
+  })
+
+  test("works with only the keyboard", async ({ page }) => {
+    await page.goto(themePath)
+
+    // Tab moves through Light, Dark, then Match my device, then Continue.
+    await page.keyboard.press("Tab")
+    await expect(choice(page, "Light")).toBeFocused()
+    await page.keyboard.press("Tab")
+    await expect(choice(page, "Dark")).toBeFocused()
+    // Space presses a button, as it does everywhere else.
+    await page.keyboard.press("Space")
+    await expect(page.locator("html")).toContainClass("dark")
+
+    await page.keyboard.press("Tab")
+    await page.keyboard.press("Tab")
+    await expect(continueButton(page)).toBeFocused()
+    await page.keyboard.press("Enter")
+    await expect(page).toHaveURL(/\/onboarding\/font-size$/)
+  })
+})

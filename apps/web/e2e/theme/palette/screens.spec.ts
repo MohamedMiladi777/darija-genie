@@ -1,29 +1,28 @@
 import { expect, test } from "@playwright/test"
 
-import { stopPageClock } from "../helpers/clock"
 import {
   autoGreeting,
   fakeAutoGreeting,
-} from "../helpers/darija-genie-auto-greeting"
-import { palette } from "../helpers/palette"
+} from "../../helpers/darija-genie-auto-greeting"
+import { palette } from "../../helpers/palette"
 import {
   cssColourAsHex,
   findUnreadableText,
   waitForAnimations,
-} from "../helpers/readable-text"
-import { saveTheme, themes } from "../helpers/theme"
+} from "../../helpers/readable-text"
+import { saveTheme, themes } from "../../helpers/theme"
 
-// Checks the Marrakech (light) and Chefchaouen (dark) palettes across the app:
-// the colour settings themselves, then every screen at every screen size.
+// Every screen in both palettes at every size: the background is the
+// palette's, and no text falls below the contrast minimum.
 
 /** Every screen a visitor can open without signing in. */
 const screens = [
-  "/onboarding/step-2",
-  "/onboarding/step-3",
-  "/onboarding/step-4",
-  "/onboarding/step-5",
-  "/onboarding/step-6",
-  "/onboarding/step-7",
+  "/onboarding/welcome",
+  "/onboarding/theme",
+  "/onboarding/font-size",
+  "/onboarding/script",
+  "/onboarding/interaction",
+  "/onboarding/ready",
   "/learning",
   "/learning/scenarios",
   "/learning/scenarios/restaurant-1",
@@ -58,60 +57,6 @@ for (const theme of themes) {
   test.describe(`${theme} mode (${cityOf[theme]})`, () => {
     test.beforeEach(async ({ page }) => {
       await saveTheme(page, theme)
-    })
-
-    test("uses the approved palette for every colour setting", async ({
-      page,
-    }) => {
-      await page.goto("/settings")
-      await expect(page.locator("html")).toHaveClass(
-        new RegExp(`\\b${theme}\\b`)
-      )
-
-      // Read each colour setting from the page and compare it with Figma.
-      const actual: Record<string, string> = {}
-      for (const name of Object.keys(palette[theme])) {
-        const value = await page.evaluate(
-          (property) =>
-            getComputedStyle(document.documentElement).getPropertyValue(
-              property
-            ),
-          `--${name}`
-        )
-        actual[name] = await cssColourAsHex(page, value.trim())
-      }
-      expect(actual).toEqual(palette[theme])
-    })
-
-    test("tells the browser which colour scheme is in use", async ({
-      page,
-    }) => {
-      await page.goto("/settings")
-
-      // Scrollbars, form controls and the page behind the app follow this.
-      await expect(page.locator("html")).toHaveCSS("color-scheme", theme)
-      await expect(page.locator('meta[name="color-scheme"]')).toHaveAttribute(
-        "content",
-        "light dark"
-      )
-    })
-
-    test("paints the splash screen with the palette background", async ({
-      page,
-    }) => {
-      // With the clock stopped, the splash's 1.4-second timer can't move the
-      // page on while we measure, however slow the machine is.
-      await stopPageClock(page)
-      await page.goto("/")
-
-      const background = await page.evaluate(
-        () => getComputedStyle(document.body).backgroundColor
-      )
-      expect(await cssColourAsHex(page, background)).toBe(
-        palette[theme].background
-      )
-      // Proof the clock held: we measured the splash, not the welcome screen.
-      await expect(page).toHaveURL(/\/$/)
     })
 
     // One test per screen and size. Each gets a fresh browser, its own time

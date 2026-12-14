@@ -4,7 +4,7 @@ import { expect, test } from "@playwright/test"
 // "development" group in playwright.config.ts sends them there.
 test.describe("development theme button", () => {
   // One onboarding screen and one main screen, which use different layouts.
-  for (const path of ["/onboarding/step-2", "/learning"]) {
+  for (const path of ["/onboarding/welcome", "/learning"]) {
     test(`switches ${path} to dark and back`, async ({ page }) => {
       await page.goto(path)
       const html = page.locator("html")

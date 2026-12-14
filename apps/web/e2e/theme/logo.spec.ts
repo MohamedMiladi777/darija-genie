@@ -49,7 +49,7 @@ for (const theme of themes) {
     test("on the welcome screen, matches the heading and the button", async ({
       page,
     }) => {
-      await page.goto("/onboarding/step-2")
+      await page.goto("/onboarding/welcome")
       const logo = page.getByRole("img", { name: "Darija Genie Logo" })
       const heading = page.getByRole("heading", { level: 1 })
       const button = page.getByRole("link", { name: "Get Started" })

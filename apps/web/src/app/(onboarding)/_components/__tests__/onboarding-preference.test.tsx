@@ -7,7 +7,7 @@ const mockPush = vi.fn()
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ push: mockPush, replace: vi.fn(), back: vi.fn() }),
   useSearchParams: () => new URLSearchParams(),
-  usePathname: () => "/onboarding/step-4",
+  usePathname: () => "/onboarding/font-size",
 }))
 
 vi.mock("@/lib/local-retention", () => ({

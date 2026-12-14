@@ -3,14 +3,31 @@
 Playwright tests that open the app in a real browser. Each area of the app has
 its own folder; code shared by several areas lives in `helpers/`.
 
-| Folder        | What it covers                                                                                                                                                         |
-| ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `onboarding/` | The onboarding screens, one file per screen (`welcome-screen.spec.ts`).                                                                                                |
-| `theme/`      | Light and dark mode: the palette on every screen (`palette.spec.ts`), the logo colours (`logo.spec.ts`) and the development theme button (`dev-theme-toggle.spec.ts`). |
-| `helpers/`    | Shared tools: saving a theme, the palette table, contrast checks, Genie's fixed auto greeting (no real AI in tests) and stopping the page clock.                       |
+Files follow one pattern:
 
-New tests go in the folder of the area they cover. If the area has no folder
-yet, create one (for example `learning/` or `settings/`).
+```
+e2e/<area>/<screen>/<behaviour>.spec.ts
+```
+
+- **Area:** a part of the app, such as `onboarding/` or `theme/`.
+- **Screen:** named like its address, so `/onboarding/theme` is tested in
+  `onboarding/theme/`.
+- **Behaviour:** one file per thing being checked, such as `choice`,
+  `layout` or `reveal`, so no file grows too long.
+- **`screen.ts`:** what a screen's tests share, such as its address and how to
+  find its buttons. It has no tests of its own.
+
+| Folder                | What it covers                                                                                                                                   |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `onboarding/welcome/` | The welcome screen: content and moving on (`navigation`), sizes and themes (`layout`).                                                           |
+| `onboarding/theme/`   | The theme screen: choosing (`choice`), sizes and themes (`layout`), the corner sweep (`reveal`).                                                 |
+| `onboarding/`         | `old-addresses.spec.ts`: the old numbered addresses (`/onboarding/step-3`) still lead to the screens.                                            |
+| `theme/palette/`      | The palettes: the colour values (`tokens`), and every screen at every size (`screens`).                                                          |
+| `theme/`              | The logo colours (`logo.spec.ts`) and the development theme button (`dev-theme-toggle.spec.ts`).                                                 |
+| `helpers/`            | Shared tools: saving a theme, the palette table, contrast checks, Genie's fixed auto greeting (no real AI in tests) and stopping the page clock. |
+
+New tests go in the folder of the screen they cover. If the area or screen has
+no folder yet, create one (for example `settings/theme/`).
 
 Tests never call outside services: the chat screen gets Genie's fixed greeting
 from `helpers/darija-genie-auto-greeting.ts` instead of the real AI.

@@ -2,6 +2,6 @@ import OnboardingPreference from "@/app/(onboarding)/_components/onboarding-pref
 
 export default function InteractionOnboardingPage(): React.JSX.Element {
   return (
-    <OnboardingPreference kind="interaction" nextHref="/onboarding/step-7" />
+    <OnboardingPreference kind="interaction" nextHref="/onboarding/ready" />
   )
 }

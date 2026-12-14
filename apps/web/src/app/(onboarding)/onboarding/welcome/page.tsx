@@ -39,7 +39,7 @@ export default function WelcomeScreen(): React.JSX.Element {
         <div className="flex flex-col items-center lg:items-start landscape:items-start">
           {/* At least 48px tall, so it is easy to tap. */}
           <Link
-            href="/onboarding/step-3"
+            href="/onboarding/theme"
             className={buttonVariants({
               size: "lg",
               className: "h-auto min-h-12 px-7 py-3",

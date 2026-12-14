@@ -161,9 +161,9 @@ function subscribeToNothing(): () => void {
 }
 
 /**
- * Step 3's choices: picking one applies it to the whole app at once, so
- * visitors see it before moving on. Continue then opens step 4, as on steps
- * 4 to 6.
+ * The theme screen's choices: picking one applies it to the whole app at once,
+ * so visitors see it before moving on. Continue then opens the font size
+ * screen, as the font size, script and interaction screens do.
  *
  * Layout: the choices stack on upright screens, and sit in a row of three on
  * landscape screens, where stacking them would push Continue off a sideways
@@ -244,7 +244,7 @@ export default function ThemeChoice(): React.JSX.Element {
       {/* Waits for Continue, so visitors can try each theme first. */}
       <Button
         type="button"
-        onClick={() => router.push("/onboarding/step-4")}
+        onClick={() => router.push("/onboarding/font-size")}
         className="h-auto min-h-12 w-full rounded-full"
       >
         Continue <ArrowRightIcon aria-hidden="true" className="size-4" />

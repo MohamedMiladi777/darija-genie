@@ -11,7 +11,7 @@ import ThemeChoice from "./_components/theme-choice"
 export const metadata: Metadata = { title: "Choose your theme" }
 
 /**
- * Step 3: choose light mode, dark mode, or the device's setting.
+ * The theme screen: choose light mode, dark mode, or the device's setting.
  *
  * This page stays a server component, so it can export `metadata` and ship
  * no JavaScript of its own. Only the choices (`ThemeChoice`) run in the

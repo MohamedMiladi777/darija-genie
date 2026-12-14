@@ -12,7 +12,7 @@ export default function SplashScreen(): React.JSX.Element {
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
-      router.replace("/onboarding/step-2", {
+      router.replace("/onboarding/welcome", {
         scroll: false,
         transitionTypes: ["onboarding-forward"],
       })
