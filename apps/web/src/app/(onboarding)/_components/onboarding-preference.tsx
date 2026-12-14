@@ -8,7 +8,7 @@ import {
 } from "@/components/preference-selector"
 import { Button } from "@workspace/ui/components/button"
 
-import { calligraphy } from "@/components/assets/artworks"
+import { calligraphy, script } from "@/components/assets/artworks"
 import { ThemedArtwork } from "@/components/assets/themed-artwork"
 
 import {
@@ -59,6 +59,8 @@ const configs = {
     storageKey: "darija-genie:text-script",
     fallback: "latin",
     multiple: false,
+    // A picture instead of the round icon (Figma: Script screen, B).
+    artwork: script,
     options: [
       {
         value: "latin",

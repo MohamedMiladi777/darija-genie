@@ -2,21 +2,19 @@ import { readFileSync, statSync } from "node:fs"
 import path from "node:path"
 import { describe, expect, it } from "vitest"
 
-import { calligraphy } from "@/components/assets/artworks"
+import { artworks } from "@/components/assets/artworks"
 
 /**
- * The calligraphy artwork file itself (public/assets/images/calligraphy.svg).
- * Its paths take their colours from CSS custom properties, so one file serves
- * light and dark mode. These checks read the file and the stylesheet as text,
- * so a broken colour name or a forgotten background fails here, in
- * milliseconds, rather than as a wrong-looking screen.
+ * The artwork files themselves (public/assets/images/*.svg). Their paths take
+ * their colours from CSS custom properties, so one file serves light and dark
+ * mode. These checks read each file and the stylesheet as text, so a broken
+ * colour name or a forgotten background fails here, in milliseconds, rather
+ * than as a wrong-looking screen.
  */
 
 // This file lives in src/components/assets/__tests__/, so the app is four
 // folders up.
 const appFolder = path.resolve(__dirname, "../../../..")
-const svgPath = path.join(appFolder, "public", calligraphy.src)
-const svg = readFileSync(svgPath, "utf8")
 const css = readFileSync(
   path.join(appFolder, "../../packages/ui/src/styles/globals.css"),
   "utf8"
@@ -36,20 +34,24 @@ function declaredIn(selector: string): Map<string, string> {
 const lightValues = declaredIn(":root,\n.light")
 const darkValues = declaredIn(".dark")
 
-// Every path's colour, as written: style="fill:var(--name,#fallback)".
-const paths = [...svg.matchAll(/<path\b[^>]*>/g)].map(([tag]) => tag)
-const fills = paths.map((tag) => {
-  const match = /style="fill:var\(--([\w-]+),(#[0-9a-f]{6})\)"/i.exec(tag)
-  return match ? { name: match[1]!, fallback: match[2]!.toLowerCase() } : null
-})
+// describe.each runs the same checks once per artwork, named after it.
+describe.each(artworks)("$name artwork file", (artwork) => {
+  const svgPath = path.join(appFolder, "public", artwork.src)
+  const svg = readFileSync(svgPath, "utf8")
 
-describe("calligraphy.svg", () => {
+  // Every path's colour, as written: style="fill:var(--name,#fallback)".
+  const paths = [...svg.matchAll(/<path\b[^>]*>/g)].map(([tag]) => tag)
+  const fills = paths.map((tag) => {
+    const match = /style="fill:var\(--([\w-]+),(#[0-9a-f]{6})\)"/i.exec(tag)
+    return match ? { name: match[1]!, fallback: match[2]!.toLowerCase() } : null
+  })
+
   it("has a group with id=artwork for <use> to draw", () => {
     expect(svg).toMatch(/<g id="artwork">/)
   })
 
   it("matches the viewBox the component is given", () => {
-    expect(svg).toContain(`viewBox="${calligraphy.viewBox}"`)
+    expect(svg).toContain(`viewBox="${artwork.viewBox}"`)
   })
 
   it("leaves its size to the page (no width or height)", () => {
@@ -58,14 +60,14 @@ describe("calligraphy.svg", () => {
   })
 
   it("draws no background, so the page shows through", () => {
-    // The traced canvas colour, and any full-size rectangle.
-    expect(svg.toLowerCase()).not.toContain("d6cdc4")
+    // A rectangle, or the tracer's full-canvas path ("M0 0h…v…H0z").
     expect(svg).not.toMatch(/<rect\b/)
+    expect(svg).not.toMatch(/d="M0 0h\d+v\d+H0z"/)
   })
 
-  it("colours every path with an art custom property", () => {
+  it("colours every path with a custom property", () => {
     expect(paths.length).toBeGreaterThan(0)
-    expect(fills.every((fill) => fill?.name.startsWith("art-"))).toBe(true)
+    expect(fills.every(Boolean)).toBe(true)
     // No colour written as a plain attribute, which can't follow the theme.
     expect(paths.some((tag) => /\sfill="/.test(tag))).toBe(false)
   })

@@ -18,10 +18,11 @@ export type Artwork = {
  * one file.
  *
  * How the colours reach the picture:
- * - Each path in the file is filled with `var(--art-…, #fallback)`.
+ * - Each path in the file is filled with `var(--colour, #fallback)`, such as
+ *   `var(--art-letter, #6e0605)` or `var(--foreground, #2b1a14)`.
  * - `<use>` copies the file's drawing into a hidden "shadow tree" under this
  *   `<svg>`. CSS custom properties are inherited into shadow trees, so the
- *   paths read the `--art-…` values set for `:root` or `.dark` in
+ *   paths read the values set for `:root` or `.dark` in
  *   `globals.css`, and repaint when the theme changes.
  * - An `<img>` couldn't do this: an image is a separate document that can't
  *   see the page's CSS.
