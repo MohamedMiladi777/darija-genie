@@ -117,6 +117,16 @@
        repeat them. */
     --flag-red: #c1272d;
     --flag-green: #006233;
+    /* The calligraphy artwork on the font size screen (Figma: art/…). Its SVG
+       paths read these through <use>, so one file serves both themes. The
+       panel and mandala sit a shade darker than the page; the letters keep
+       the original picture's date-brown and reds. */
+    --art-calligraphy-panel: #e9dcc9;
+    --art-mandala: #e6d9c7;
+    --art-calligraphy: #5f4835;
+    --art-letter-highlight: #a8140c;
+    --art-letter: #6e0605;
+    --art-letter-shadow: #3a0102;
 }
 
 .dark {
@@ -161,6 +171,15 @@
     --sidebar-accent-foreground: #eaf1fb;
     --sidebar-border: #1f3152;
     --sidebar-ring: #8db8f2;
+    /* The artwork at night: panel and mandala a shade lighter than the page,
+       letters in sand and coral. The original deep reds fell below 3:1 on
+       indigo, so the big letter's edges disappeared. */
+    --art-calligraphy-panel: #16253f;
+    --art-mandala: #1c2c48;
+    --art-calligraphy: #d9c7ae;
+    --art-letter-highlight: #f47a69;
+    --art-letter: #e65a48;
+    --art-letter-shadow: #d2483a;
 }
 
 @layer base {

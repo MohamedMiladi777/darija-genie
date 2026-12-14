@@ -1,5 +1,27 @@
 import type { Locator } from "@playwright/test"
 
+/**
+ * WCAG contrast ratio between two `#rrggbb` colours, from 1 (same colour) to
+ * 21 (black on white). Runs in Node, so tests can judge colour values they
+ * have already read from the page.
+ */
+export function contrastRatio(first: string, second: string): number {
+  // Relative luminance: each sRGB channel is turned back into linear light,
+  // then weighted by how sensitive the eye is to red, green and blue.
+  const luminance = (hex: string): number => {
+    const [r, g, b] = [1, 3, 5].map((start) => {
+      const value = parseInt(hex.slice(start, start + 2), 16) / 255
+      return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4
+    })
+    return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!
+  }
+  const [lighter, darker] = [luminance(first), luminance(second)].sort(
+    (a, b) => b - a
+  )
+  // The 0.05 stands for the glare a real screen always adds.
+  return (lighter! + 0.05) / (darker! + 0.05)
+}
+
 /** WCAG contrast ratio between an element's fill and the surface behind it. */
 export async function fillContrastWithSurface(
   locator: Locator

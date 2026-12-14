@@ -8,6 +8,9 @@ import {
 } from "@/components/preference-selector"
 import { Button } from "@workspace/ui/components/button"
 
+import { calligraphy } from "@/components/assets/artworks"
+import { ThemedArtwork } from "@/components/assets/themed-artwork"
+
 import {
   ArrowRightIcon,
   CheckIcon,
@@ -26,6 +29,8 @@ const configs = {
     storageKey: "darija-genie:font-size",
     fallback: "medium",
     multiple: false,
+    // A picture instead of the round icon (Figma: Font size screen, B).
+    artwork: calligraphy,
     options: [
       {
         value: "small",
@@ -131,13 +136,26 @@ export default function OnboardingPreference({
   return (
     <main className="flex min-h-svh items-center justify-center bg-background px-6 py-10 text-foreground">
       <div className="flex w-full max-w-4xl flex-col items-center gap-10 lg:flex-row lg:justify-center lg:gap-16">
-        <div className="flex size-44 shrink-0 items-center justify-center rounded-full bg-info text-primary shadow-sm md:size-52">
-          <Illustration
-            aria-hidden="true"
-            className="size-20 md:size-24"
-            strokeWidth={1.4}
+        {"artwork" in config ? (
+          // The height follows the screen, like the theme screen's lamp:
+          // clamp(min, preferred, max), where dvh is the visible height.
+          // - Stacked (phones, tablets): 30% of the height, 128–300px, so
+          //   the choices below still fit.
+          // - Beside the choices (lg, 1024px and up): 70%, up to 560px.
+          // The width follows from the picture's shape.
+          <ThemedArtwork
+            artwork={config.artwork}
+            className="h-[clamp(8rem,30dvh,18.75rem)] w-auto lg:h-[clamp(16rem,70dvh,35rem)]"
           />
-        </div>
+        ) : (
+          <div className="flex size-44 shrink-0 items-center justify-center rounded-full bg-info text-primary shadow-sm md:size-52">
+            <Illustration
+              aria-hidden="true"
+              className="size-20 md:size-24"
+              strokeWidth={1.4}
+            />
+          </div>
+        )}
 
         <section className="w-full max-w-md">
           <h1 className="text-center text-2xl font-medium tracking-wide text-foreground md:text-left">
@@ -163,8 +181,8 @@ export default function OnboardingPreference({
                   onClick={() => select(option.value)}
                   className={`flex min-h-16 items-center gap-4 rounded-2xl border bg-card px-4 py-3 text-left shadow-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${
                     selected
-                       ? "border-primary ring-1 ring-primary"
-                       : "border-border"
+                      ? "border-primary ring-1 ring-primary"
+                      : "border-border"
                   }`}
                 >
                   <span
@@ -201,7 +219,9 @@ export default function OnboardingPreference({
                     }`}
                     aria-hidden="true"
                   >
-                    {selected ? <CheckIcon aria-hidden="true" className="size-3.5" /> : null}
+                    {selected ? (
+                      <CheckIcon aria-hidden="true" className="size-3.5" />
+                    ) : null}
                   </span>
                 </button>
               )

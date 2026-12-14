@@ -54,6 +54,15 @@ export const palette: Record<Theme, Record<string, string>> = {
     // The flag in the logo, the same in both themes.
     "flag-red": "#c1272d",
     "flag-green": "#006233",
+    // The calligraphy artwork (Figma: art/…). The panel and mandala are a
+    // shade darker than the page; the letters keep the original picture's
+    // date-brown and reds.
+    "art-calligraphy-panel": "#e9dcc9",
+    "art-mandala": "#e6d9c7",
+    "art-calligraphy": "#5f4835",
+    "art-letter-highlight": "#a8140c",
+    "art-letter": "#6e0605",
+    "art-letter-shadow": "#3a0102",
   },
   // Chefchaouen at night: deep indigo, whitewash text, pale door blue.
   dark: {
@@ -98,5 +107,14 @@ export const palette: Record<Theme, Record<string, string>> = {
     // The flag in the logo, the same in both themes.
     "flag-red": "#c1272d",
     "flag-green": "#006233",
+    // The calligraphy artwork. The panel and mandala are a shade lighter than
+    // the page; the letters become sand and coral, which stay readable on
+    // indigo where the original deep reds would vanish.
+    "art-calligraphy-panel": "#16253f",
+    "art-mandala": "#1c2c48",
+    "art-calligraphy": "#d9c7ae",
+    "art-letter-highlight": "#f47a69",
+    "art-letter": "#e65a48",
+    "art-letter-shadow": "#d2483a",
   },
 }
