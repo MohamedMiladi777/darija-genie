@@ -17,14 +17,15 @@ e2e/<area>/<screen>/<behaviour>.spec.ts
 - **`screen.ts`:** what a screen's tests share, such as its address and how to
   find its buttons. It has no tests of its own.
 
-| Folder                | What it covers                                                                                                                                   |
-| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `onboarding/welcome/` | The welcome screen: content and moving on (`navigation`), sizes and themes (`layout`).                                                           |
-| `onboarding/theme/`   | The theme screen: choosing (`choice`), sizes and themes (`layout`), the corner sweep (`reveal`).                                                 |
-| `onboarding/`         | `old-addresses.spec.ts`: the old numbered addresses (`/onboarding/step-3`) still lead to the screens.                                            |
-| `theme/palette/`      | The palettes: the colour values (`tokens`), and every screen at every size (`screens`).                                                          |
-| `theme/`              | The logo colours (`logo.spec.ts`) and the development theme button (`dev-theme-toggle.spec.ts`).                                                 |
-| `helpers/`            | Shared tools: saving a theme, the palette table, contrast checks, Genie's fixed auto greeting (no real AI in tests) and stopping the page clock. |
+| Folder                  | What it covers                                                                                                                                   |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `onboarding/welcome/`   | The welcome screen: content and moving on (`navigation`), sizes and themes (`layout`).                                                           |
+| `onboarding/theme/`     | The theme screen: choosing (`choice`), sizes and themes (`layout`), the corner sweep (`reveal`).                                                 |
+| `onboarding/font-size/` | The font size screen: the calligraphy picture (`artwork`), sizes and themes (`layout`).                                                          |
+| `onboarding/`           | `old-addresses.spec.ts`: the old numbered addresses (`/onboarding/step-3`) still lead to the screens.                                            |
+| `theme/palette/`        | The palettes: the colour values (`tokens`), and every screen at every size (`screens`).                                                          |
+| `theme/`                | The logo colours (`logo.spec.ts`) and the development theme button (`dev-theme-toggle.spec.ts`).                                                 |
+| `helpers/`              | Shared tools: saving a theme, the palette table, contrast checks, Genie's fixed auto greeting (no real AI in tests) and stopping the page clock. |
 
 New tests go in the folder of the screen they cover. If the area or screen has
 no folder yet, create one (for example `settings/theme/`).
