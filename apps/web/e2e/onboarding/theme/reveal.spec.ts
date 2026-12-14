@@ -1,6 +1,4 @@
-import { expect, test } from "@playwright/test"
-
-import { saveTheme } from "../../helpers/theme"
+import { expect, test } from "../../fixtures"
 import {
   onlyReveal,
   readThemeReveal,
@@ -26,64 +24,67 @@ test.describe("theme reveal", () => {
     }
   }
 
-  // Two presses on opposite sides of the screen, so the test shows the
-  // corner follows the press instead of always being the same one. The page
-  // starts dark, and each card switches it to a different theme.
-  for (const press of [
-    { card: "Light", side: "left", offset: 12 },
-    { card: "Match my device", side: "right", offset: -12 },
-  ] as const) {
-    test(`a press on the ${press.side} spreads the new theme from the nearest corner`, async ({
-      page,
-    }) => {
-      await saveTheme(page, "dark")
-      await recordThemeReveal(page)
-      await page.goto(themePath)
-      await expect(page.locator("html")).toContainClass("dark")
+  test.describe("starting from dark mode", () => {
+    test.use({ savedTheme: "dark" })
 
-      // Press near the card's left or right edge.
-      const box = (await choice(page, press.card).boundingBox())!
-      const click = {
-        x:
-          press.offset > 0
-            ? box.x + press.offset
-            : box.x + box.width + press.offset,
-        y: box.y + box.height / 2,
-      }
-      await page.mouse.click(click.x, click.y)
+    // Two presses on opposite sides of the screen, so the test shows the
+    // corner follows the press instead of always being the same one. The page
+    // starts dark, and each card switches it to a different theme.
+    for (const press of [
+      { card: "Light", side: "left", offset: 12 },
+      { card: "Match my device", side: "right", offset: -12 },
+    ] as const) {
+      test(`a press on the ${press.side} spreads the new theme from the nearest corner`, async ({
+        page,
+      }) => {
+        await recordThemeReveal(page)
+        await page.goto(themePath)
+        await expect(page.locator("html")).toContainClass("dark")
 
-      await expect(page.locator("html")).toContainClass("light")
-      const record = await readThemeReveal(page)
-      expect(record.transitions).toBe(1)
-      expect(record.animations).toHaveLength(1)
+        // Press near the card's left or right edge.
+        const box = (await choice(page, press.card).boundingBox())!
+        const click = {
+          x:
+            press.offset > 0
+              ? box.x + press.offset
+              : box.x + box.width + press.offset,
+          y: box.y + box.height / 2,
+        }
+        await page.mouse.click(click.x, click.y)
 
-      const reveal = onlyReveal(record)
-      // The new page's snapshot sits on top; clipping it to a growing circle
-      // reveals the new theme over the old one.
-      expect(reveal.pseudoElement).toBe("::view-transition-new(root)")
-      const viewport = page.viewportSize()!
-      const corner = nearestCorner(click, viewport)
-      expect(corner.x).toBe(press.side === "left" ? 0 : viewport.width)
-      // Starts as a dot in the corner nearest the press...
-      expect(reveal.from).toEqual({ radius: 0, ...corner })
-      // ...and grows from there until it covers the opposite corner, the
-      // full screen diagonal away.
-      expect(reveal.to.x).toBe(corner.x)
-      expect(reveal.to.y).toBe(corner.y)
-      expect(reveal.to.radius).toBeGreaterThanOrEqual(
-        Math.hypot(viewport.width, viewport.height) - 1
-      )
-      // Unhurried but not slow.
-      expect(reveal.duration).toBeGreaterThanOrEqual(500)
-      expect(reveal.duration).toBeLessThanOrEqual(900)
+        await expect(page.locator("html")).toContainClass("light")
+        const record = await readThemeReveal(page)
+        expect(record.transitions).toBe(1)
+        expect(record.animations).toHaveLength(1)
 
-      // The marker that switches off the browser's default cross-fade is
-      // removed once the reveal finishes.
-      await expect(page.locator("html")).not.toHaveAttribute(
-        "data-theme-reveal"
-      )
-    })
-  }
+        const reveal = onlyReveal(record)
+        // The new page's snapshot sits on top; clipping it to a growing circle
+        // reveals the new theme over the old one.
+        expect(reveal.pseudoElement).toBe("::view-transition-new(root)")
+        const viewport = page.viewportSize()!
+        const corner = nearestCorner(click, viewport)
+        expect(corner.x).toBe(press.side === "left" ? 0 : viewport.width)
+        // Starts as a dot in the corner nearest the press...
+        expect(reveal.from).toEqual({ radius: 0, ...corner })
+        // ...and grows from there until it covers the opposite corner, the
+        // full screen diagonal away.
+        expect(reveal.to.x).toBe(corner.x)
+        expect(reveal.to.y).toBe(corner.y)
+        expect(reveal.to.radius).toBeGreaterThanOrEqual(
+          Math.hypot(viewport.width, viewport.height) - 1
+        )
+        // Unhurried but not slow.
+        expect(reveal.duration).toBeGreaterThanOrEqual(500)
+        expect(reveal.duration).toBeLessThanOrEqual(900)
+
+        // The marker that switches off the browser's default cross-fade is
+        // removed once the reveal finishes.
+        await expect(page.locator("html")).not.toHaveAttribute(
+          "data-theme-reveal"
+        )
+      })
+    }
+  })
 
   test("uses the corner nearest the card when chosen with the keyboard", async ({
     page,

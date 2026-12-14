@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test"
+import { expect, test } from "../fixtures"
 
 // These tests run against `next dev`, the only place the button exists. The
 // "development" group in playwright.config.ts sends them there.

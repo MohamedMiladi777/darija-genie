@@ -1,5 +1,4 @@
-import { expect, test } from "@playwright/test"
-
+import { expect, test } from "../fixtures"
 // The onboarding screens used to be numbered. Their old addresses must keep
 // working, so bookmarks and shared links still land on the right screen
 // (the redirects live in next.config.ts).

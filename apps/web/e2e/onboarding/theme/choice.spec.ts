@@ -1,5 +1,4 @@
-import { expect, test } from "@playwright/test"
-
+import { expect, test } from "../../fixtures"
 import { themes } from "../../helpers/theme"
 import { choice, choiceNames, continueButton, themePath } from "./screen"
 
@@ -48,7 +47,7 @@ test.describe("theme screen", () => {
 
       await choice(page, name).click()
 
-      // Applied straight away, while the visitor is still on step 3.
+      // Applied straight away, while the visitor is still on the theme screen.
       await expect(page.locator("html")).toContainClass(theme)
       await expect(page).toHaveURL(new RegExp(`${themePath}$`))
       // Only the chosen button is marked, and screen readers hear it.
@@ -65,24 +64,29 @@ test.describe("theme screen", () => {
       await expect(choice(page, name)).toHaveAttribute("aria-pressed", "true")
     })
 
-    test(`choosing ${name} shows up in Settings`, async ({ page }) => {
+    test.describe("in Settings", () => {
       // Settings → Theme is blank on phones (issue #14), so use a laptop size.
-      await page.setViewportSize({ width: 1280, height: 800 })
-      await page.goto(themePath)
-      // Chosen by clicking, for the same reason as above: the visit to
-      // Settings is a new page load.
-      await choice(page, startingName).click()
+      test.use({ viewport: { width: 1280, height: 800 } })
 
-      await choice(page, name).click()
-      await page.goto("/settings/theme")
+      test(`choosing ${name} shows up there`, async ({ page }) => {
+        await page.goto(themePath)
+        // Chosen by clicking, for the same reason as above: the visit to
+        // Settings is a new page load.
+        await choice(page, startingName).click()
 
-      await expect(
-        page.getByRole("button", { name, exact: true })
-      ).toHaveAttribute("aria-pressed", "true")
+        await choice(page, name).click()
+        await page.goto("/settings/theme")
+
+        await expect(
+          page.getByRole("button", { name, exact: true })
+        ).toHaveAttribute("aria-pressed", "true")
+      })
     })
   }
 
-  test("Continue opens step 4 and keeps the choice", async ({ page }) => {
+  test("Continue opens the font size screen and keeps the choice", async ({
+    page,
+  }) => {
     await page.goto(themePath)
 
     await choice(page, "Dark").click()

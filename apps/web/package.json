@@ -9,6 +9,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "lint:e2e": "eslint e2e playwright.config.ts --max-warnings=0",
     "format": "prettier --write \"**/*.{ts,tsx}\"",
     "typecheck": "tsc --noEmit",
     "db:generate": "drizzle-kit generate",
@@ -20,7 +21,8 @@
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
     "test:e2e": "playwright test",
-    "test:e2e:dev": "E2E_SERVER=dev playwright test"
+    "test:e2e:dev": "E2E_SERVER=dev playwright test",
+    "test:e2e:no-hardcoded": "playwright test --grep-invert @hardcoded"
   },
   "dependencies": {
     "@azure/storage-blob": "^12.34.0",

@@ -35,6 +35,60 @@ from `helpers/darija-genie-auto-greeting.ts` instead of the real AI.
 Unit tests are not here: they sit in a `__tests__` folder next to the code they
 test, and run with Vitest (`pnpm test`).
 
+## Writing a test
+
+- **Import from `fixtures.ts`**, not from `@playwright/test`:
+  `import { expect, test } from "../../fixtures"`.
+- **Declare the setup with `test.use`** on a `describe` block, instead of
+  setting it up inside each test:
+
+  ```ts
+  test.describe("in dark mode on a phone", () => {
+    test.use({ savedTheme: "dark", viewport: { width: 390, height: 844 } })
+    test("...", async ({ page }) => { ... })
+  })
+  ```
+
+  `viewport` is Playwright's own option: the browser context is created at
+  that size. `savedTheme` is ours: the theme is saved before the first load.
+
+- **Find things by role and name**, as a screen reader does:
+  `page.getByRole("button", { name: "Dark" })`.
+- **Use assertions that wait**: `await expect(locator).toBeVisible()`. For a
+  value the page computes, use `await expect.poll(() => readIt()).toBe(...)`,
+  never `expect(await readIt())`, which judges a single reading.
+- **Always `await`** Playwright calls. `pnpm --filter web lint:e2e` fails on a
+  missing `await`, and GitHub's checks run it.
+
+## Tags
+
+| Tag          | Meaning                                                                                                     |
+| ------------ | ----------------------------------------------------------------------------------------------------------- |
+| `@hardcoded` | Depends on a record that must exist, such as a scenario. Leave these out against an environment without it. |
+
+```sh
+pnpm --filter web test:e2e:no-hardcoded   # everything except @hardcoded
+pnpm --filter web test:e2e --grep @hardcoded   # only @hardcoded
+```
+
+## Browsers
+
+- **Chromium** (Chrome's engine) runs every test.
+- **WebKit** (Safari's engine, used by every iPhone browser) also runs the
+  onboarding tests.
+  - **On GitHub** (Ubuntu), WebKit is installed directly.
+  - **On this machine** (Fedora), Playwright's WebKit can't start: it needs
+    Ubuntu's library versions. Playwright starts its official Ubuntu container
+    with `podman` and drives the WebKit inside it. The first run downloads the
+    image (about 3 GB).
+  - `E2E_WEBKIT=native` uses a locally installed WebKit instead, and
+    `E2E_WEBKIT=off` skips WebKit.
+
+```sh
+pnpm --filter web test:e2e --project=webkit    # only WebKit
+E2E_WEBKIT=off pnpm --filter web test:e2e      # skip WebKit
+```
+
 ## Which server they run against
 
 Tests run against a production build, the same one Vercel serves. Playwright

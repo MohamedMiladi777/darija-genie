@@ -1,9 +1,8 @@
-import { expect, test } from "@playwright/test"
-
+import { expect, test } from "../../fixtures"
 import { stopPageClock } from "../../helpers/clock"
 import { palette } from "../../helpers/palette"
 import { cssColourAsHex } from "../../helpers/readable-text"
-import { saveTheme, themes } from "../../helpers/theme"
+import { themes } from "../../helpers/theme"
 
 // The Marrakech (light) and Chefchaouen (dark) colour settings themselves:
 // every value matches Figma, and the browser knows which scheme is in use.
@@ -12,9 +11,8 @@ const cityOf = { light: "Marrakech", dark: "Chefchaouen" } as const
 
 for (const theme of themes) {
   test.describe(`${theme} mode (${cityOf[theme]})`, () => {
-    test.beforeEach(async ({ page }) => {
-      await saveTheme(page, theme)
-    })
+    // Every test in this group starts with this theme saved.
+    test.use({ savedTheme: theme })
 
     test("uses the approved palette for every colour setting", async ({
       page,
@@ -60,12 +58,18 @@ for (const theme of themes) {
       await stopPageClock(page)
       await page.goto("/")
 
-      const background = await page.evaluate(
-        () => getComputedStyle(document.body).backgroundColor
-      )
-      expect(await cssColourAsHex(page, background)).toBe(
-        palette[theme].background
-      )
+      // Re-read until it matches or times out, rather than judging one
+      // reading taken while the theme may still be applying.
+      await expect
+        .poll(async () =>
+          cssColourAsHex(
+            page,
+            await page.evaluate(
+              () => getComputedStyle(document.body).backgroundColor
+            )
+          )
+        )
+        .toBe(palette[theme].background)
       // Proof the clock held: we measured the splash, not the welcome screen.
       await expect(page).toHaveURL(/\/$/)
     })

@@ -33,6 +33,9 @@ jobs:
       # Fails if pnpm-lock.yaml does not match the package.json files.
       - run: pnpm install --frozen-lockfile
       - run: pnpm lint
+      # The browser tests' own lint fails on any warning, so a missing
+      # `await` (no-floating-promises) blocks the merge.
+      - run: pnpm --filter web lint:e2e
       - run: pnpm typecheck
       - run: pnpm --filter web test
       - run: pnpm build
@@ -49,7 +52,7 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm --filter web exec playwright install --with-deps chromium
+      - run: pnpm --filter web exec playwright install --with-deps chromium webkit
       # Playwright builds the app and serves the build itself, plus a
       # development server for the one test that needs it.
       - run: pnpm --filter web test:e2e

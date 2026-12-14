@@ -1,9 +1,10 @@
-import { expect, test, type Locator, type Page } from "@playwright/test"
+import type { Locator, Page } from "@playwright/test"
 
+import { expect, test } from "../fixtures"
 import { stopPageClock } from "../helpers/clock"
 import { palette } from "../helpers/palette"
 import { cssColourAsHex } from "../helpers/readable-text"
-import { saveTheme, themes } from "../helpers/theme"
+import { themes } from "../helpers/theme"
 
 // The logo follows one colour rule in both themes (Figma: Logo page):
 // - the big D and "enie" ("letters") match the heading colour,
@@ -42,9 +43,8 @@ const flag = { red: "#c1272d", green: "#006233" }
 
 for (const theme of themes) {
   test.describe(`logo in ${theme} mode`, () => {
-    test.beforeEach(async ({ page }) => {
-      await saveTheme(page, theme)
-    })
+    // Every test in this group starts with this theme saved.
+    test.use({ savedTheme: theme })
 
     test("on the welcome screen, matches the heading and the button", async ({
       page,
@@ -56,14 +56,17 @@ for (const theme of themes) {
 
       // One drawn logo for both themes, not two picture files.
       await expect(logo).toHaveCount(1)
-      expect(await fillOf(page, logo, "letters")).toBe(
-        await colourOf(page, heading, "color")
-      )
-      expect(await fillOf(page, logo, "accent")).toBe(
-        await colourOf(page, button, "backgroundColor")
-      )
-      expect(await fillOf(page, logo, "flag")).toBe(flag.red)
-      expect(await fillOf(page, logo, "star")).toBe(flag.green)
+      // expect.poll re-reads each colour until it matches or times out, so a
+      // theme still being applied can't fail the test at random. A plain
+      // expect(await …) would judge a single reading.
+      await expect
+        .poll(() => fillOf(page, logo, "letters"))
+        .toBe(await colourOf(page, heading, "color"))
+      await expect
+        .poll(() => fillOf(page, logo, "accent"))
+        .toBe(await colourOf(page, button, "backgroundColor"))
+      await expect.poll(() => fillOf(page, logo, "flag")).toBe(flag.red)
+      await expect.poll(() => fillOf(page, logo, "star")).toBe(flag.green)
     })
 
     test("on the splash screen, uses the palette's text and main colours", async ({
@@ -75,31 +78,40 @@ for (const theme of themes) {
       await page.goto("/")
       const logo = page.getByRole("img", { name: "Darija Genie Logo" })
 
-      expect(await fillOf(page, logo, "letters")).toBe(
-        palette[theme].foreground
-      )
-      expect(await fillOf(page, logo, "accent")).toBe(palette[theme].primary)
+      await expect
+        .poll(() => fillOf(page, logo, "letters"))
+        .toBe(palette[theme].foreground)
+      await expect
+        .poll(() => fillOf(page, logo, "accent"))
+        .toBe(palette[theme].primary)
       // Proof the clock held: this was the splash screen's logo.
       await expect(page).toHaveURL(/\/$/)
     })
 
-    test("in the side menu, uses the side menu's text and highlight colours", async ({
-      page,
-    }) => {
-      await page.setViewportSize({ width: 1280, height: 800 })
-      await page.goto("/learning")
-      const logo = page
-        .getByRole("complementary")
-        .or(page.locator("[data-sidebar='sidebar']"))
-        .getByRole("img", { name: "Darija Genie Logo" })
-        .first()
+    test.describe("on a laptop", () => {
+      // The side menu is only open on wide screens.
+      test.use({ viewport: { width: 1280, height: 800 } })
 
-      expect(await fillOf(page, logo, "letters")).toBe(
-        palette[theme]["sidebar-foreground"]
-      )
-      expect(await fillOf(page, logo, "accent")).toBe(
-        palette[theme]["sidebar-primary"]
-      )
+      test("in the side menu, uses the side menu's text and highlight colours", async ({
+        page,
+      }) => {
+        await page.goto("/learning")
+        // The side menu's logo sits in its home link, which screen readers
+        // announce as "Darija Genie — go to Learning". Found through that link,
+        // as a visitor would, not through the menu library's own markup
+        // (`[data-sidebar]`), which can change with any library update.
+        const logo = page
+          .getByRole("link", { name: "Darija Genie — go to Learning" })
+          .getByRole("img", { name: "Darija Genie Logo" })
+          .first()
+
+        await expect
+          .poll(() => fillOf(page, logo, "letters"))
+          .toBe(palette[theme]["sidebar-foreground"])
+        await expect
+          .poll(() => fillOf(page, logo, "accent"))
+          .toBe(palette[theme]["sidebar-primary"])
+      })
     })
   })
 }

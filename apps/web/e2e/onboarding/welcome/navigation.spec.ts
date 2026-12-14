@@ -1,5 +1,4 @@
-import { expect, test } from "@playwright/test"
-
+import { expect, test } from "../../fixtures"
 import { welcomePath } from "./screen"
 
 // The welcome screen's content and how visitors move on from it.
