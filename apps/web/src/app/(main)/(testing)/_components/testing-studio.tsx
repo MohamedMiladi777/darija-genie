@@ -1,7 +1,13 @@
 "use client"
 
 import Link from "next/link"
-import { startTransition, useEffect, useMemo, useState, useSyncExternalStore } from "react"
+import {
+  startTransition,
+  useEffect,
+  useMemo,
+  useState,
+  useSyncExternalStore,
+} from "react"
 
 import {
   ArrowLeftIcon,
@@ -21,7 +27,8 @@ import {
   saveQuizProgressSnapshot,
 } from "@/lib/local-retention"
 
-type ExerciseKind = "build" | "complete" | "match" | "listen" | "speak" | "image"
+type ExerciseKind =
+  "build" | "complete" | "match" | "listen" | "speak" | "image"
 type FeedbackState = "success" | "error" | null
 
 type Exercise = {
@@ -144,14 +151,20 @@ const restaurantVariants = [
   "split_options",
   "guest_names",
   "desserts",
-].flatMap((pool) => restaurantPool(pool).filter((item) => item.forms.length > 1).slice(0, 1))
+].flatMap((pool) =>
+  restaurantPool(pool)
+    .filter((item) => item.forms.length > 1)
+    .slice(0, 1)
+)
 
 function normalizeArabic(value: string): string {
   return value.trim().replace(/\s+/g, " ")
 }
 
 function scenarioLabel(scenario: ScenarioId): string {
-  return scenario.startsWith("shopping") ? "Shopping · Lesson 1" : "Restaurant · Lesson 1"
+  return scenario.startsWith("shopping")
+    ? "Shopping · Lesson 1"
+    : "Restaurant · Lesson 1"
 }
 
 function normalizeText(value: string): string {
@@ -186,7 +199,9 @@ function readAttempts(): QuizAttempt[] {
 
 function storeAttempt(attempt: QuizAttempt): void {
   try {
-    const previous = readAttempts().filter((item) => item.scenario !== attempt.scenario)
+    const previous = readAttempts().filter(
+      (item) => item.scenario !== attempt.scenario
+    )
     window.localStorage.setItem(
       QUIZ_ATTEMPTS_KEY,
       JSON.stringify([attempt, ...previous].slice(0, 20))
@@ -201,17 +216,29 @@ export function TestingScenarioChooser(): React.JSX.Element {
   return (
     <main className="min-h-dvh w-full bg-background text-foreground">
       <div className="mx-auto w-full max-w-[1100px] px-5 py-7 sm:px-8 md:py-10">
-        <p className="text-[11px] tracking-[0.2em] text-muted-foreground uppercase">Learn / Testing</p>
-        <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">Test your Darija.</h1>
-        <p className="mt-1.5 text-sm text-muted-foreground sm:text-base">A little practice goes a long way.</p>
+        <p className="text-[11px] tracking-[0.2em] text-muted-foreground uppercase">
+          Learn / Testing
+        </p>
+        <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
+          Test your Darija.
+        </h1>
+        <p className="mt-1.5 text-sm text-muted-foreground sm:text-base">
+          A little practice goes a long way.
+        </p>
 
         <section className="mt-9" aria-labelledby="choose-scenario">
-          <p className="text-[11px] tracking-[0.2em] text-primary uppercase">Scenario practice</p>
-          <h2 id="choose-scenario" className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">
+          <p className="text-[11px] tracking-[0.2em] text-primary uppercase">
+            Scenario practice
+          </p>
+          <h2
+            id="choose-scenario"
+            className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl"
+          >
             Where would you like to practise?
           </h2>
           <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground sm:text-base">
-            Choose a familiar situation. You&apos;ll work through a short set of exercises, one at a time.
+            Choose a familiar situation. You&apos;ll work through a short set of
+            exercises, one at a time.
           </p>
 
           <div className="mt-6 grid gap-4 md:grid-cols-2 md:gap-6">
@@ -230,7 +257,7 @@ export function TestingScenarioChooser(): React.JSX.Element {
                         : "bg-muted"
                     }`}
                   >
-                    <span className="absolute left-5 top-5 text-xs tracking-[0.18em] text-primary">
+                    <span className="absolute top-5 left-5 text-xs tracking-[0.18em] text-primary">
                       {String(index + 1).padStart(2, "0")}
                     </span>
                     <span className="flex size-20 items-center justify-center rounded-t-[40px] rounded-b-md border border-border bg-background text-primary shadow-sm">
@@ -240,19 +267,29 @@ export function TestingScenarioChooser(): React.JSX.Element {
                         <ShoppingIcon aria-hidden="true" className="size-9" />
                       )}
                     </span>
-                    <span className="absolute bottom-5 right-5 text-[10px] tracking-[0.16em] text-muted-foreground">
+                    <span className="absolute right-5 bottom-5 text-[10px] tracking-[0.16em] text-muted-foreground">
                       LESSON 1
                     </span>
                   </div>
                   <CardContent className="flex min-h-[210px] flex-col px-5 py-5 sm:px-6">
                     <div className="flex items-center justify-between gap-3">
-                      <h3 className="text-xl font-semibold sm:text-2xl">{scenario.title}</h3>
-                      <span lang="ary" dir="rtl" className="font-[family-name:var(--font-simplified-arabic)] text-xl text-primary sm:text-2xl">
+                      <h3 className="text-xl font-semibold sm:text-2xl">
+                        {scenario.title}
+                      </h3>
+                      <span
+                        lang="ary"
+                        dir="rtl"
+                        className="font-[family-name:var(--font-simplified-arabic)] text-xl text-primary sm:text-2xl"
+                      >
                         {scenario.titleArabic}
                       </span>
                     </div>
-                    <p className="mt-2 text-sm leading-5 text-muted-foreground">{scenario.description}</p>
-                    <p className="mt-3 text-xs text-primary">{scenario.topics}</p>
+                    <p className="mt-2 text-sm leading-5 text-muted-foreground">
+                      {scenario.description}
+                    </p>
+                    <p className="mt-3 text-xs text-primary">
+                      {scenario.topics}
+                    </p>
                     <div className="mt-auto flex items-center justify-between gap-3 border-t border-border pt-4 text-xs text-muted-foreground sm:text-sm">
                       <span>6 exercises · Beginner</span>
                       <span className="inline-flex shrink-0 items-center font-semibold text-foreground">
@@ -274,14 +311,20 @@ export function TestingScenarioChooser(): React.JSX.Element {
   )
 }
 
-export function TestingStudio({ scenario }: { scenario: ScenarioId }): React.JSX.Element {
+export function TestingStudio({
+  scenario,
+}: {
+  scenario: ScenarioId
+}): React.JSX.Element {
   const [exerciseIndex, setExerciseIndex] = useState(0)
   const [feedback, setFeedback] = useState<FeedbackState>(null)
   const [completed, setCompleted] = useState(false)
   const [results, setResults] = useState<ExerciseResult[]>([])
 
   const [selectedBuildWords, setSelectedBuildWords] = useState<string[]>([])
-  const [selectedCompleteWord, setSelectedCompleteWord] = useState<string | null>(null)
+  const [selectedCompleteWord, setSelectedCompleteWord] = useState<
+    string | null
+  >(null)
   const [leftChoice, setLeftChoice] = useState<string | null>(null)
   const [rightChoice, setRightChoice] = useState<string | null>(null)
   const [matches, setMatches] = useState<Record<string, string>>({})
@@ -301,22 +344,29 @@ export function TestingStudio({ scenario }: { scenario: ScenarioId }): React.JSX
         if (saved.feedback === "success" || saved.feedback === "error") {
           setFeedback(saved.feedback)
         }
-        if (Array.isArray(saved.results)) setResults(saved.results as ExerciseResult[])
+        if (Array.isArray(saved.results))
+          setResults(saved.results as ExerciseResult[])
         if (Array.isArray(saved.selectedBuildWords)) {
           setSelectedBuildWords(
-            saved.selectedBuildWords.filter((word): word is string => typeof word === "string")
+            saved.selectedBuildWords.filter(
+              (word): word is string => typeof word === "string"
+            )
           )
         }
         if (typeof saved.selectedCompleteWord === "string") {
           setSelectedCompleteWord(saved.selectedCompleteWord)
         }
-        if (typeof saved.leftChoice === "string") setLeftChoice(saved.leftChoice)
-        if (typeof saved.rightChoice === "string") setRightChoice(saved.rightChoice)
+        if (typeof saved.leftChoice === "string")
+          setLeftChoice(saved.leftChoice)
+        if (typeof saved.rightChoice === "string")
+          setRightChoice(saved.rightChoice)
         if (saved.matches && typeof saved.matches === "object") {
           setMatches(saved.matches as Record<string, string>)
         }
-        if (typeof saved.listenText === "string") setListenText(saved.listenText)
-        if (typeof saved.selectedImage === "number") setSelectedImage(saved.selectedImage)
+        if (typeof saved.listenText === "string")
+          setListenText(saved.listenText)
+        if (typeof saved.selectedImage === "number")
+          setSelectedImage(saved.selectedImage)
       }
       setRestored(true)
     })
@@ -457,7 +507,8 @@ export function TestingStudio({ scenario }: { scenario: ScenarioId }): React.JSX
       case "build":
         response = selectedBuildWords.join(" ")
         correct = restaurantMode
-          ? normalizeArabic(response) === normalizeArabic(restaurantOrderWords.join(" "))
+          ? normalizeArabic(response) ===
+            normalizeArabic(restaurantOrderWords.join(" "))
           : normalizeText(response) === normalizeText(buildAnswer.join(" "))
         break
       case "complete":
@@ -483,15 +534,18 @@ export function TestingStudio({ scenario }: { scenario: ScenarioId }): React.JSX
           : normalizeText(response) === normalizeText("bghit atay afak")
         break
       case "speak":
-        response = restaurantMode ? restaurantOrderWords.join(" ") : "Practised aloud"
+        response = restaurantMode
+          ? restaurantOrderWords.join(" ")
+          : "Practised aloud"
         correct = true
         break
       case "image":
-        response = selectedImage === null
-          ? ""
-          : restaurantMode
-            ? ["", "Starters", "Main dishes", "Drinks"][selectedImage] ?? ""
-            : `Image ${selectedImage}`
+        response =
+          selectedImage === null
+            ? ""
+            : restaurantMode
+              ? (["", "Starters", "Main dishes", "Drinks"][selectedImage] ?? "")
+              : `Image ${selectedImage}`
         correct = selectedImage === 2
         break
     }
@@ -499,26 +553,26 @@ export function TestingStudio({ scenario }: { scenario: ScenarioId }): React.JSX
     setResults((current) => [
       ...current.filter((result) => result.exerciseId !== exercise.id),
       {
-      exerciseId: exercise.id,
-      title: visibleExerciseTitle,
-      correct,
-      response,
-      correctAnswer:
-        restaurantMode && exercise.id === "build"
-          ? restaurantOrderWords.join(" ")
-          : restaurantMode && exercise.id === "complete"
-            ? featuredStarter.canonical
-            : restaurantMode && exercise.id === "match"
-              ? activeMatchPairs
-                  .map((pair) => `${pair.left} → ${pair.right}`)
-                  .join(", ")
-              : restaurantMode && exercise.id === "listen"
-                ? featuredDrink.canonical
-                : restaurantMode && exercise.id === "speak"
-                  ? restaurantOrderWords.join(" ")
-                  : restaurantMode && exercise.id === "image"
-                    ? "Main dishes"
-                    : exercise.correctAnswer,
+        exerciseId: exercise.id,
+        title: visibleExerciseTitle,
+        correct,
+        response,
+        correctAnswer:
+          restaurantMode && exercise.id === "build"
+            ? restaurantOrderWords.join(" ")
+            : restaurantMode && exercise.id === "complete"
+              ? featuredStarter.canonical
+              : restaurantMode && exercise.id === "match"
+                ? activeMatchPairs
+                    .map((pair) => `${pair.left} → ${pair.right}`)
+                    .join(", ")
+                : restaurantMode && exercise.id === "listen"
+                  ? featuredDrink.canonical
+                  : restaurantMode && exercise.id === "speak"
+                    ? restaurantOrderWords.join(" ")
+                    : restaurantMode && exercise.id === "image"
+                      ? "Main dishes"
+                      : exercise.correctAnswer,
       },
     ])
     setFeedback(correct ? "success" : "error")
@@ -558,10 +612,16 @@ export function TestingStudio({ scenario }: { scenario: ScenarioId }): React.JSX
     return (
       <main className="flex min-h-dvh items-center justify-center bg-background px-5 py-10 text-foreground">
         <Card className="w-full max-w-lg rounded-2xl border-border bg-card p-6 shadow-sm sm:p-8">
-          <p className="text-[11px] tracking-[0.2em] text-primary uppercase">Practice complete</p>
+          <p className="text-[11px] tracking-[0.2em] text-primary uppercase">
+            Practice complete
+          </p>
           <h1 className="mt-2 text-3xl font-semibold">Nice work.</h1>
           <p className="mt-2 text-sm leading-6 text-muted-foreground">
-            You got <span className="font-semibold text-foreground">{correctCount} of {exercises.length}</span> correct.
+            You got{" "}
+            <span className="font-semibold text-foreground">
+              {correctCount} of {exercises.length}
+            </span>{" "}
+            correct.
             {missed.length > 0
               ? " Your missed answers are saved in Review for this scenario."
               : " You answered every exercise correctly."}
@@ -624,7 +684,7 @@ export function TestingStudio({ scenario }: { scenario: ScenarioId }): React.JSX
               />
             </div>
           </div>
-          <span className="min-w-12 text-right text-xs tabular-nums text-muted-foreground">
+          <span className="min-w-12 text-right text-xs text-muted-foreground tabular-nums">
             {exerciseIndex + 1} / {exercises.length}
           </span>
         </div>
@@ -646,16 +706,28 @@ export function TestingStudio({ scenario }: { scenario: ScenarioId }): React.JSX
         <p className="text-xs font-medium text-primary">
           Question {exerciseIndex + 1}
         </p>
-        <h1 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">{visibleExerciseTitle}</h1>
-        <p className="mt-2 text-sm leading-6 text-muted-foreground sm:text-base">{visibleExerciseInstruction}</p>
+        <h1 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">
+          {visibleExerciseTitle}
+        </h1>
+        <p className="mt-2 text-sm leading-6 text-muted-foreground sm:text-base">
+          {visibleExerciseInstruction}
+        </p>
 
         <div className="mt-7">
           {exercise.id === "build" ? (
             <div className="space-y-5">
               <div className="inline-flex items-center gap-2 rounded-xl border border-border bg-card px-4 py-3 text-base sm:text-lg">
-                <span>{restaurantMode ? "Polite order" : "I would like tea, please."}</span>
+                <span>
+                  {restaurantMode
+                    ? "Polite order"
+                    : "I would like tea, please."}
+                </span>
                 {restaurantMode ? (
-                  <span lang="ary" dir="rtl" className="font-[family-name:var(--font-simplified-arabic)] text-primary">
+                  <span
+                    lang="ary"
+                    dir="rtl"
+                    className="font-[family-name:var(--font-simplified-arabic)] text-primary"
+                  >
                     {featuredMain.canonical}
                   </span>
                 ) : null}
@@ -670,7 +742,9 @@ export function TestingStudio({ scenario }: { scenario: ScenarioId }): React.JSX
                         disabled={Boolean(feedback)}
                         onClick={() =>
                           setSelectedBuildWords((current) =>
-                            current.filter((_, currentIndex) => currentIndex !== index)
+                            current.filter(
+                              (_, currentIndex) => currentIndex !== index
+                            )
                           )
                         }
                         className="rounded-md border border-input bg-background px-3 py-2 text-sm font-medium disabled:opacity-70"
@@ -680,32 +754,42 @@ export function TestingStudio({ scenario }: { scenario: ScenarioId }): React.JSX
                     ))}
                   </div>
                 ) : (
-                  <p className="py-2 text-sm text-muted-foreground">Choose words to build the sentence.</p>
+                  <p className="py-2 text-sm text-muted-foreground">
+                    Choose words to build the sentence.
+                  </p>
                 )}
               </div>
               <div className="flex flex-wrap gap-2">
-                {(restaurantMode ? restaurantBuildChoices : buildWords).map((word, index) => (
-                  <button
-                    key={`${word}-${index}`}
-                    type="button"
-                    disabled={Boolean(feedback) || selectedBuildWords.includes(word)}
-                    onClick={() => setSelectedBuildWords((current) => [...current, word])}
-                    className={`rounded-lg border px-4 py-2.5 text-sm font-medium transition-colors disabled:cursor-default ${
-                      selectedBuildWords.includes(word)
-                        ? "border-border bg-muted text-muted-foreground"
-                        : "border-input bg-background hover:bg-accent"
-                    }`}
-                  >
-                    {word}
-                  </button>
-                ))}
+                {(restaurantMode ? restaurantBuildChoices : buildWords).map(
+                  (word, index) => (
+                    <button
+                      key={`${word}-${index}`}
+                      type="button"
+                      disabled={
+                        Boolean(feedback) || selectedBuildWords.includes(word)
+                      }
+                      onClick={() =>
+                        setSelectedBuildWords((current) => [...current, word])
+                      }
+                      className={`rounded-lg border px-4 py-2.5 text-sm font-medium transition-colors disabled:cursor-default ${
+                        selectedBuildWords.includes(word)
+                          ? "border-border bg-muted text-muted-foreground"
+                          : "border-input bg-background hover:bg-accent"
+                      }`}
+                    >
+                      {word}
+                    </button>
+                  )
+                )}
               </div>
             </div>
           ) : null}
 
           {exercise.id === "complete" && restaurantMode ? (
             <div className="space-y-5">
-              <p className="text-sm font-medium">Choose the item from the starter section.</p>
+              <p className="text-sm font-medium">
+                Choose the item from the starter section.
+              </p>
               <div className="grid gap-2 sm:grid-cols-3">
                 {restaurantStarterChoices.map((item) => (
                   <button
@@ -720,7 +804,11 @@ export function TestingStudio({ scenario }: { scenario: ScenarioId }): React.JSX
                         : "border-input bg-card hover:bg-accent"
                     }`}
                   >
-                    <span lang="ary" dir="rtl" className="font-[family-name:var(--font-simplified-arabic)]">
+                    <span
+                      lang="ary"
+                      dir="rtl"
+                      className="font-[family-name:var(--font-simplified-arabic)]"
+                    >
                       {item.canonical}
                     </span>
                   </button>
@@ -775,7 +863,10 @@ export function TestingStudio({ scenario }: { scenario: ScenarioId }): React.JSX
                     onClick={() => {
                       setLeftChoice(word)
                       if (rightChoice) {
-                        setMatches((current) => ({ ...current, [word]: rightChoice }))
+                        setMatches((current) => ({
+                          ...current,
+                          [word]: rightChoice,
+                        }))
                         setLeftChoice(null)
                         setRightChoice(null)
                       }
@@ -787,7 +878,9 @@ export function TestingStudio({ scenario }: { scenario: ScenarioId }): React.JSX
                     }`}
                   >
                     {word}
-                    {matches[word] ? <span className="text-xs text-primary">Matched</span> : null}
+                    {matches[word] ? (
+                      <span className="text-xs text-primary">Matched</span>
+                    ) : null}
                   </button>
                 ))}
               </div>
@@ -799,12 +892,17 @@ export function TestingStudio({ scenario }: { scenario: ScenarioId }): React.JSX
                   <button
                     key={word}
                     type="button"
-                    disabled={Boolean(feedback) || Object.values(matches).includes(word)}
+                    disabled={
+                      Boolean(feedback) || Object.values(matches).includes(word)
+                    }
                     aria-pressed={rightChoice === word}
                     onClick={() => {
                       setRightChoice(word)
                       if (leftChoice) {
-                        setMatches((current) => ({ ...current, [leftChoice]: word }))
+                        setMatches((current) => ({
+                          ...current,
+                          [leftChoice]: word,
+                        }))
                         setLeftChoice(null)
                         setRightChoice(null)
                       }
@@ -820,7 +918,8 @@ export function TestingStudio({ scenario }: { scenario: ScenarioId }): React.JSX
                 ))}
               </div>
               <p className="text-xs text-muted-foreground sm:col-span-2">
-                {Object.keys(matches).length} of {activeMatchLeft.length} pairs matched
+                {Object.keys(matches).length} of {activeMatchLeft.length} pairs
+                matched
               </p>
             </div>
           ) : null}
@@ -835,7 +934,9 @@ export function TestingStudio({ scenario }: { scenario: ScenarioId }): React.JSX
                     if ("speechSynthesis" in window) {
                       window.speechSynthesis.cancel()
                       const utterance = new SpeechSynthesisUtterance(
-                        restaurantMode ? featuredDrink.canonical : "Bghit atay afak"
+                        restaurantMode
+                          ? featuredDrink.canonical
+                          : "Bghit atay afak"
                       )
                       utterance.lang = restaurantMode ? "ar-MA" : "en"
                       window.speechSynthesis.speak(utterance)
@@ -847,19 +948,29 @@ export function TestingStudio({ scenario }: { scenario: ScenarioId }): React.JSX
                 </button>
                 <div>
                   <p className="text-sm font-semibold">
-                    {restaurantMode ? "Listen to this drink" : "Listen to the sentence"}
+                    {restaurantMode
+                      ? "Listen to this drink"
+                      : "Listen to the sentence"}
                   </p>
-                  <p className="mt-1 text-xs text-primary">Tap to play the sample</p>
+                  <p className="mt-1 text-xs text-primary">
+                    Tap to play the sample
+                  </p>
                 </div>
               </div>
               <label className="block">
-                <span className="text-[10px] tracking-[0.18em] text-muted-foreground uppercase">Write what you hear</span>
+                <span className="text-[10px] tracking-[0.18em] text-muted-foreground uppercase">
+                  Write what you hear
+                </span>
                 <textarea
                   value={listenText}
                   disabled={Boolean(feedback)}
                   onChange={(event) => setListenText(event.target.value)}
                   className="mt-2 min-h-28 w-full resize-y rounded-md border border-input bg-background px-4 py-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                  placeholder={restaurantMode ? "Type the Darija word in Arabic…" : "Type the sentence in Latin Darija…"}
+                  placeholder={
+                    restaurantMode
+                      ? "Type the Darija word in Arabic…"
+                      : "Type the sentence in Latin Darija…"
+                  }
                 />
               </label>
             </div>
@@ -868,11 +979,18 @@ export function TestingStudio({ scenario }: { scenario: ScenarioId }): React.JSX
           {exercise.id === "speak" ? (
             <div className="space-y-4">
               <div className="rounded-xl border border-border bg-card p-5">
-                <p dir="rtl" className="font-[family-name:var(--font-simplified-arabic)] text-2xl font-semibold">
-                  {restaurantMode ? restaurantOrderWords.join(" ") : "بغيت أتاي عافاك"}
+                <p
+                  dir="rtl"
+                  className="font-[family-name:var(--font-simplified-arabic)] text-2xl font-semibold"
+                >
+                  {restaurantMode
+                    ? restaurantOrderWords.join(" ")
+                    : "بغيت أتاي عافاك"}
                 </p>
                 <p className="mt-2 text-sm text-primary">
-                  {restaurantMode ? "Polite restaurant order" : "Bghit atay ‘afak"}
+                  {restaurantMode
+                    ? "Polite restaurant order"
+                    : "Bghit atay ‘afak"}
                 </p>
               </div>
               <Button
@@ -881,7 +999,9 @@ export function TestingStudio({ scenario }: { scenario: ScenarioId }): React.JSX
                   if ("speechSynthesis" in window) {
                     window.speechSynthesis.cancel()
                     const utterance = new SpeechSynthesisUtterance(
-                      restaurantMode ? restaurantOrderWords.join(" ") : "Bghit atay afak"
+                      restaurantMode
+                        ? restaurantOrderWords.join(" ")
+                        : "Bghit atay afak"
                     )
                     utterance.lang = restaurantMode ? "ar-MA" : "ar-MA"
                     window.speechSynthesis.speak(utterance)
@@ -906,13 +1026,21 @@ export function TestingStudio({ scenario }: { scenario: ScenarioId }): React.JSX
                 </p>
                 <p className="mt-1 text-2xl font-semibold">
                   {restaurantMode ? (
-                    <span lang="ary" dir="rtl" className="font-[family-name:var(--font-simplified-arabic)]">
+                    <span
+                      lang="ary"
+                      dir="rtl"
+                      className="font-[family-name:var(--font-simplified-arabic)]"
+                    >
                       {featuredMain.canonical}
                     </span>
                   ) : (
                     <>
                       atay{" "}
-                      <span lang="ary" dir="rtl" className="ml-1 font-[family-name:var(--font-simplified-arabic)] text-primary">
+                      <span
+                        lang="ary"
+                        dir="rtl"
+                        className="ml-1 font-[family-name:var(--font-simplified-arabic)] text-primary"
+                      >
                         أتاي
                       </span>
                     </>
@@ -945,8 +1073,12 @@ export function TestingStudio({ scenario }: { scenario: ScenarioId }): React.JSX
                         : "border-border hover:bg-accent"
                     }`}
                   >
-                    <span aria-hidden="true" className="text-5xl sm:text-6xl">{item.emoji}</span>
-                    <span className="mt-3 text-xs text-muted-foreground">{item.label}</span>
+                    <span aria-hidden="true" className="text-5xl sm:text-6xl">
+                      {item.emoji}
+                    </span>
+                    <span className="mt-3 text-xs text-muted-foreground">
+                      {item.label}
+                    </span>
                   </button>
                 ))}
               </div>
@@ -971,15 +1103,21 @@ export function TestingStudio({ scenario }: { scenario: ScenarioId }): React.JSX
                   {feedback === "success" ? (
                     <CheckIcon aria-hidden="true" className="size-5" />
                   ) : (
-                    <span aria-hidden="true" className="text-lg leading-none">×</span>
+                    <span aria-hidden="true" className="text-lg leading-none">
+                      ×
+                    </span>
                   )}
                 </span>
                 <div>
                   <p className="text-sm font-semibold">
-                    {feedback === "success" ? "That’s right!" : "Not quite this time"}
+                    {feedback === "success"
+                      ? "That’s right!"
+                      : "Not quite this time"}
                   </p>
                   {feedback === "error" ? (
-                    <p className="mt-1 text-xs leading-5">Answer: {exercise.correctAnswer}</p>
+                    <p className="mt-1 text-xs leading-5">
+                      Answer: {exercise.correctAnswer}
+                    </p>
                   ) : null}
                 </div>
               </div>
@@ -988,7 +1126,9 @@ export function TestingStudio({ scenario }: { scenario: ScenarioId }): React.JSX
                 onClick={continueAfterFeedback}
                 className="h-11 w-full shrink-0 rounded-md bg-primary text-primary-foreground hover:bg-primary/90 sm:w-auto sm:min-w-36"
               >
-                {exerciseIndex === exercises.length - 1 ? "See results" : "Continue"}
+                {exerciseIndex === exercises.length - 1
+                  ? "See results"
+                  : "Continue"}
                 <ArrowRightIcon aria-hidden="true" className="ml-2 size-4" />
               </Button>
             </div>
@@ -1026,8 +1166,16 @@ function getAttemptsSnapshot(): string {
   }
 }
 
-export function ScenarioReview({ scenario }: { scenario: ScenarioId }): React.JSX.Element {
-  const snapshot = useSyncExternalStore(subscribeToAttempts, getAttemptsSnapshot, () => null)
+export function ScenarioReview({
+  scenario,
+}: {
+  scenario: ScenarioId
+}): React.JSX.Element {
+  const snapshot = useSyncExternalStore(
+    subscribeToAttempts,
+    getAttemptsSnapshot,
+    () => null
+  )
   const attempts = useMemo(() => parseAttempts(snapshot ?? "[]"), [snapshot])
   const attempt = attempts.find((item) => item.scenario === scenario) ?? null
   const loaded = snapshot !== null
@@ -1041,11 +1189,18 @@ export function ScenarioReview({ scenario }: { scenario: ScenarioId }): React.JS
           href={`/learning/scenarios/${scenario}`}
           className="inline-flex items-center gap-2 text-sm text-primary hover:underline"
         >
-          <ArrowLeftIcon aria-hidden="true" className="size-4" /> Back to scenario
+          <ArrowLeftIcon aria-hidden="true" className="size-4" /> Back to
+          scenario
         </Link>
-        <p className="mt-8 text-[11px] tracking-[0.18em] text-muted-foreground uppercase">Review</p>
-        <h1 className="mt-2 text-3xl font-semibold tracking-tight">Your practice, revisited.</h1>
-        <p className="mt-2 text-sm leading-6 text-muted-foreground">{scenarioLabel(scenario)}</p>
+        <p className="mt-8 text-[11px] tracking-[0.18em] text-muted-foreground uppercase">
+          Review
+        </p>
+        <h1 className="mt-2 text-3xl font-semibold tracking-tight">
+          Your practice, revisited.
+        </h1>
+        <p className="mt-2 text-sm leading-6 text-muted-foreground">
+          {scenarioLabel(scenario)}
+        </p>
 
         {!loaded ? (
           <Card className="mt-6 animate-pulse rounded-xl border-border bg-card p-6">
@@ -1054,9 +1209,12 @@ export function ScenarioReview({ scenario }: { scenario: ScenarioId }): React.JS
           </Card>
         ) : !attempt ? (
           <Card className="mt-6 rounded-xl border-border bg-card p-6 sm:p-8">
-            <p className="text-base font-semibold">Your review will appear here after your first practice.</p>
+            <p className="text-base font-semibold">
+              Your review will appear here after your first practice.
+            </p>
             <p className="mt-2 text-sm leading-6 text-muted-foreground">
-              Finish a scenario quiz and we&apos;ll keep the answers you missed on this device, ready to revisit.
+              Finish a scenario quiz and we&apos;ll keep the answers you missed
+              on this device, ready to revisit.
             </p>
             <Link
               href={`/learning/scenarios/${scenario}/quiz`}
@@ -1069,7 +1227,8 @@ export function ScenarioReview({ scenario }: { scenario: ScenarioId }): React.JS
           <>
             <Card className="mt-6 rounded-xl border-border bg-card p-5 sm:p-6">
               <p className="text-xs text-muted-foreground">
-                Last practice · {new Date(attempt.completedAt).toLocaleDateString()}
+                Last practice ·{" "}
+                {new Date(attempt.completedAt).toLocaleDateString()}
               </p>
               <p className="mt-2 text-xl font-semibold">
                 {attempt.correctCount} of {attempt.totalCount} correct
@@ -1083,15 +1242,28 @@ export function ScenarioReview({ scenario }: { scenario: ScenarioId }): React.JS
 
             {missed.length ? (
               <section className="mt-7" aria-labelledby="missed-answers">
-                <h2 id="missed-answers" className="text-lg font-semibold">Let&apos;s revisit these</h2>
+                <h2 id="missed-answers" className="text-lg font-semibold">
+                  Let&apos;s revisit these
+                </h2>
                 <div className="mt-3 space-y-3">
                   {missed.map((result) => (
-                    <Card key={result.exerciseId} className="rounded-xl border-border bg-card p-4 sm:p-5">
+                    <Card
+                      key={result.exerciseId}
+                      className="rounded-xl border-border bg-card p-4 sm:p-5"
+                    >
                       <p className="text-sm font-semibold">{result.title}</p>
-                      <p className="mt-2 text-xs text-muted-foreground">Your answer</p>
-                      <p className="mt-0.5 text-sm">{result.response || "No answer entered"}</p>
-                      <p className="mt-3 text-xs text-muted-foreground">Correct answer</p>
-                      <p className="mt-0.5 text-sm font-medium text-success-foreground">{result.correctAnswer}</p>
+                      <p className="mt-2 text-xs text-muted-foreground">
+                        Your answer
+                      </p>
+                      <p className="mt-0.5 text-sm">
+                        {result.response || "No answer entered"}
+                      </p>
+                      <p className="mt-3 text-xs text-muted-foreground">
+                        Correct answer
+                      </p>
+                      <p className="mt-0.5 text-sm font-medium text-success-foreground">
+                        {result.correctAnswer}
+                      </p>
                     </Card>
                   ))}
                 </div>
@@ -1102,7 +1274,8 @@ export function ScenarioReview({ scenario }: { scenario: ScenarioId }): React.JS
               href={`/learning/scenarios/${scenario}/quiz`}
               className="mt-6 inline-flex h-11 items-center justify-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground hover:bg-primary/90"
             >
-              Practise again <ArrowRightIcon aria-hidden="true" className="ml-2 size-4" />
+              Practise again{" "}
+              <ArrowRightIcon aria-hidden="true" className="ml-2 size-4" />
             </Link>
           </>
         )}
