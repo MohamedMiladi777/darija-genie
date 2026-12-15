@@ -26,6 +26,8 @@ e2e/<area>/<screen>/<screen>-<behaviour>.spec.ts
 | `onboarding/script/`    | The script screen: the "S" picture (`script-artwork`), sizes and themes (`script-layout`).                                                       |
 | `onboarding/`           | `old-addresses.spec.ts`: the old numbered addresses (`/onboarding/step-3`) still lead to the screens.                                            |
 | `onboarding/shared/`    | What several onboarding screens share: how to find their buttons, and the tests every picture must pass.                                         |
+| `learning/quiz/`        | The quiz, from the first question to the review (`quiz-journey`).                                                                                |
+| `settings/preferences/` | Settings → Font size and Interaction: choosing, and keeping the choice (`preferences-choice`).                                                   |
 | `theme/palette/`        | The palettes: the colour values (`tokens`), and every screen at every size (`screens`).                                                          |
 | `theme/`                | The logo colours (`logo.spec.ts`) and the development theme button (`dev-theme-toggle.spec.ts`).                                                 |
 | `helpers/`              | Shared tools: saving a theme, the palette table, contrast checks, Genie's fixed auto greeting (no real AI in tests) and stopping the page clock. |

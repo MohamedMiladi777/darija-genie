@@ -2,6 +2,7 @@ import Image from "next/image"
 import Link from "next/link"
 
 import { Button } from "@workspace/ui/components/button"
+import { Card } from "@workspace/ui/components/card"
 
 import { ArrowRightIcon } from "@/components/icons"
 
@@ -70,7 +71,10 @@ export const ScenarioSection = (): React.JSX.Element => (
           href={scenario.href}
           className="group block h-full rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
         >
-          <article className="flex h-full min-h-24 items-center gap-3 rounded-xl border border-border bg-card p-3 shadow-sm transition-[border-color,box-shadow,transform] group-hover:-translate-y-0.5 group-hover:border-primary/30 group-hover:shadow-md motion-reduce:transition-none">
+          <Card
+            role="article"
+            className="h-full min-h-24 flex-row items-center gap-3 rounded-xl border border-border p-3 shadow-sm ring-0 transition-[border-color,box-shadow,transform] group-hover:-translate-y-0.5 group-hover:border-primary/30 group-hover:shadow-md motion-reduce:transition-none"
+          >
             <Image
               src={scenario.image}
               alt=""
@@ -93,7 +97,7 @@ export const ScenarioSection = (): React.JSX.Element => (
             >
               <ArrowRightIcon className="size-5" />
             </span>
-          </article>
+          </Card>
         </Link>
       ))}
     </div>

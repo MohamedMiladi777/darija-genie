@@ -7,6 +7,10 @@ import {
   useStoredPreference,
 } from "@/components/preference-selector"
 import { Button } from "@workspace/ui/components/button"
+import {
+  ToggleGroup,
+  ToggleGroupItem,
+} from "@workspace/ui/components/toggle-group"
 
 import { fontSizeArtwork } from "@/app/(onboarding)/_components/font-size-artwork"
 import { OnboardingArtwork } from "@/app/(onboarding)/_components/onboarding-artwork"
@@ -16,6 +20,7 @@ import {
   ArrowRightIcon,
   CheckIcon,
   MessageIcon,
+  MicIcon,
 } from "@/components/icons"
 
 type PreferenceKind = "fontSize" | "script" | "interaction"
@@ -111,17 +116,10 @@ export default function PreferenceScreen({
   const storedValue = useStoredPreference(config.storageKey, config.fallback)
   const selectedValues = storedValue.split(",").filter(Boolean)
 
-  function select(value: string): void {
-    if (!config.multiple) {
-      setStoredPreference(config.storageKey, value)
-      return
-    }
-
-    const selected = selectedValues.includes(value)
-    const nextValues = selected
-      ? selectedValues.filter((item) => item !== value)
-      : [...selectedValues, value]
-
+  // Receives every option that would be chosen after the press. An empty list
+  // means the last chosen one was pressed again: keep it, so there is always a
+  // choice.
+  function select(nextValues: string[]): void {
     if (nextValues.length > 0) {
       setStoredPreference(config.storageKey, nextValues.join(","))
     }
@@ -160,36 +158,40 @@ export default function PreferenceScreen({
             {config.description}
           </p>
 
-          <div
-            className="mt-7 flex flex-col gap-3"
-            role="group"
+          <ToggleGroup
             aria-label={config.heading}
+            orientation="vertical"
+            variant="card"
+            size="card"
+            multiple={config.multiple}
+            value={selectedValues}
+            onValueChange={select}
+            className="mt-7 w-full gap-3"
           >
             {config.options.map((option) => {
               const selected = selectedValues.includes(option.value)
 
               return (
-                <button
+                <ToggleGroupItem
                   key={option.value}
-                  type="button"
-                  aria-pressed={selected}
-                  onClick={() => select(option.value)}
-                  className={`flex min-h-16 items-center gap-4 rounded-2xl border bg-card px-4 py-3 text-left shadow-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${
-                    selected
-                      ? "border-primary ring-1 ring-primary"
-                      : "border-border"
-                  }`}
+                  value={option.value}
+                  className="min-h-16"
                 >
                   <span
                     className={`flex size-11 shrink-0 items-center justify-center rounded-xl bg-info font-[family-name:var(--font-simplified-arabic)] font-semibold text-primary ${option.preview}`}
                   >
-                    {kind === "script" && option.value === "arabic"
-                      ? "ع"
-                      : kind === "interaction"
-                        ? option.value === "audio"
-                          ? "♫"
-                          : "Aa"
-                        : "A"}
+                    {kind === "interaction" ? (
+                      // The same two icons as Settings → Interaction.
+                      option.value === "audio" ? (
+                        <MicIcon aria-hidden="true" className="size-5" />
+                      ) : (
+                        <MessageIcon aria-hidden="true" className="size-5" />
+                      )
+                    ) : kind === "script" && option.value === "arabic" ? (
+                      "ع"
+                    ) : (
+                      "A"
+                    )}
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block text-sm font-medium text-foreground">
@@ -218,10 +220,10 @@ export default function PreferenceScreen({
                       <CheckIcon aria-hidden="true" className="size-3.5" />
                     ) : null}
                   </span>
-                </button>
+                </ToggleGroupItem>
               )
             })}
-          </div>
+          </ToggleGroup>
 
           <Button
             type="button"

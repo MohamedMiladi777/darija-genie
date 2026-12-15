@@ -1,34 +1,22 @@
-import Image from "next/image"
 import Link from "next/link"
 
+import { LearningIcon, SettingsIcon, TestingIcon } from "@/components/icons"
+
 const navigationItems = [
-  { label: "Testing", icon: "/assets/genie-chat/testing.svg", href: "/testing" },
+  { label: "Testing", icon: TestingIcon, href: "/testing" },
   {
     label: "Learning",
-    icon: "/assets/genie-chat/learning.svg",
+    icon: LearningIcon,
     active: true,
     href: "/learning",
   },
-  { label: "Settings", icon: "/assets/genie-chat/settings.svg", href: "/settings" },
+  { label: "Settings", icon: SettingsIcon, href: "/settings" },
 ] as const
 
 export default function GenieChatSidebar(): React.JSX.Element {
   return (
     <aside className="sticky top-0 hidden h-dvh w-20 shrink-0 flex-col bg-sidebar text-sidebar-foreground md:flex">
-      <div className="flex h-[153px] flex-col items-center gap-3 border-b border-sidebar-border pt-8">
-        <button
-          type="button"
-          aria-label="Expand sidebar"
-          className="flex size-9 items-center justify-center rounded-lg transition-colors hover:bg-sidebar-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sidebar-ring"
-        >
-          <Image
-            src="/assets/genie-chat/menu.svg"
-            alt=""
-            width={20}
-            height={20}
-            className="size-5"
-          />
-        </button>
+      <div className="flex h-[95px] items-center justify-center border-b border-sidebar-border">
         <div className="flex size-10 items-center justify-center rounded-xl bg-sidebar-primary font-[family-name:var(--font-sans)] text-[22px] leading-7 font-semibold text-sidebar-primary-foreground">
           D
         </div>
@@ -50,13 +38,7 @@ export default function GenieChatSidebar(): React.JSX.Element {
                 : "hover:bg-sidebar-accent"
             }`}
           >
-            <Image
-              src={item.icon}
-              alt=""
-              width={20}
-              height={20}
-              className="size-5"
-            />
+            <item.icon aria-hidden="true" className="size-5" />
           </Link>
         ))}
       </nav>

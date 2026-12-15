@@ -1,10 +1,15 @@
 "use client"
 
-import Image from "next/image"
 import * as React from "react"
 import { useTheme } from "next-themes"
 
-import { CheckIcon } from "@/components/icons"
+import { Alert, AlertDescription } from "@workspace/ui/components/alert"
+import {
+  ToggleGroup,
+  ToggleGroupItem,
+} from "@workspace/ui/components/toggle-group"
+
+import { CheckIcon, DeviceIcon, MoonIcon, SunIcon } from "@/components/icons"
 
 type ThemeChoice = "light" | "dark" | "system"
 
@@ -12,17 +17,17 @@ const themeChoices = [
   {
     value: "light",
     label: "Light",
-    icon: "/assets/settings/sun.svg",
+    icon: SunIcon,
   },
   {
     value: "dark",
     label: "Dark",
-    icon: "/assets/settings/moon.svg",
+    icon: MoonIcon,
   },
   {
     value: "system",
     label: "System",
-    icon: "/assets/settings/monitor.svg",
+    icon: DeviceIcon,
   },
 ] as const
 
@@ -113,17 +118,24 @@ export default function ThemeSelector(): React.JSX.Element {
         </p>
       </div>
 
-      <div className="mt-6 grid grid-cols-3 gap-5">
+      <ToggleGroup
+        aria-label="Theme"
+        value={[selectedTheme]}
+        onValueChange={([value]) => {
+          // Pressing the chosen theme again reports nothing: keep it.
+          if (value) setTheme(value)
+        }}
+        className="mt-6 grid w-full grid-cols-3 items-start gap-5"
+      >
         {themeChoices.map((choice) => {
           const isSelected = choice.value === selectedTheme
 
           return (
-            <button
+            <ToggleGroupItem
               key={choice.value}
-              type="button"
-              aria-pressed={isSelected}
-              onClick={() => setTheme(choice.value)}
-              className="min-w-0 text-left outline-none focus-visible:rounded-2xl focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+              value={choice.value}
+              // The preview shows the choice, so the item itself has no fill.
+              className="h-auto min-w-0 flex-col items-stretch gap-0 rounded-2xl p-0 text-left font-normal hover:bg-transparent aria-pressed:bg-transparent"
             >
               <span
                 className={`block h-[148px] rounded-2xl p-[11px] transition-colors ${
@@ -136,12 +148,9 @@ export default function ThemeSelector(): React.JSX.Element {
               </span>
 
               <span className="mt-3 flex h-5 items-center gap-2 px-0.5">
-                <Image
-                  src={choice.icon}
-                  alt=""
-                  width={15}
-                  height={15}
-                  className="size-[15px] shrink-0 dark:brightness-0 dark:invert"
+                <choice.icon
+                  aria-hidden="true"
+                  className="size-[15px] shrink-0"
                 />
                 <span
                   className={`min-w-0 flex-1 font-[family-name:var(--font-inter)] text-sm leading-5 ${
@@ -162,24 +171,23 @@ export default function ThemeSelector(): React.JSX.Element {
                   <span className="size-4 shrink-0 rounded-full border border-input" />
                 )}
               </span>
-            </button>
+            </ToggleGroupItem>
           )
         })}
-      </div>
+      </ToggleGroup>
 
-      <div className="mt-6 flex min-h-11 items-center gap-3 rounded-xl bg-info px-4 py-2">
-        <Image
-          src="/assets/settings/system-info.svg"
-          alt=""
-          width={16}
-          height={16}
-          className="size-4 shrink-0"
-        />
-        <p className="font-[family-name:var(--font-inter)] text-xs leading-4 text-info-foreground">
+      {/* "note", because it is always there: nothing to interrupt with. */}
+      <Alert
+        role="note"
+        variant="info"
+        className="mt-6 min-h-11 items-center rounded-xl py-2"
+      >
+        <DeviceIcon aria-hidden="true" className="translate-y-0" />
+        <AlertDescription className="font-[family-name:var(--font-inter)] text-xs leading-4">
           <strong className="font-semibold">System</strong> automatically
           switches between light and dark based on your device settings.
-        </p>
-      </div>
+        </AlertDescription>
+      </Alert>
     </>
   )
 }

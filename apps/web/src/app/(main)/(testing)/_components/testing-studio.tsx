@@ -10,22 +10,45 @@ import {
 } from "react"
 
 import {
-  ArrowLeftIcon,
   ArrowRightIcon,
+  BackIcon,
   CheckIcon,
+  CloseIcon,
   RestaurantIcon,
   ShoppingIcon,
   VolumeIcon,
 } from "@/components/icons"
 import type { ScenarioId } from "@/lib/scenarios"
-import { Button } from "@workspace/ui/components/button"
+import {
+  Alert,
+  AlertDescription,
+  AlertTitle,
+} from "@workspace/ui/components/alert"
+import { Button, buttonVariants } from "@workspace/ui/components/button"
 import { Card, CardContent } from "@workspace/ui/components/card"
+import { Label } from "@workspace/ui/components/label"
+import { Progress } from "@workspace/ui/components/progress"
+import { Skeleton } from "@workspace/ui/components/skeleton"
+import { Textarea } from "@workspace/ui/components/textarea"
+import {
+  ToggleGroup,
+  ToggleGroupItem,
+} from "@workspace/ui/components/toggle-group"
+import { cn } from "@workspace/ui/lib/utils"
 import restaurantBank from "@content/value-bank/restaurant-v2.json"
 import {
   clearQuizProgressSnapshot,
   loadQuizProgressSnapshot,
   saveQuizProgressSnapshot,
 } from "@/lib/local-retention"
+
+// The look of an answer to pick: the chosen one gets a main-colour border and
+// tint. Answers stay fully visible once checked, so they can still be read.
+const answerClassName =
+  "h-auto min-w-0 rounded-lg bg-background px-4 py-2.5 whitespace-normal hover:bg-accent disabled:opacity-100 aria-pressed:border-primary aria-pressed:bg-primary/10"
+
+// Links that look like the main button, such as "Start practice".
+const primaryLinkClassName = cn(buttonVariants(), "h-11 rounded-md px-4")
 
 type ExerciseKind =
   "build" | "complete" | "match" | "listen" | "speak" | "image"
@@ -466,7 +489,6 @@ export function TestingStudio({
               : restaurantMode && exercise.id === "build"
                 ? "Arrange the Darija words to make a polite order."
                 : exercise.instruction
-  const progressValue = (exerciseIndex / exercises.length) * 100
   const correctCount = results.filter((result) => result.correct).length
 
   function resetExerciseState() {
@@ -601,8 +623,8 @@ export function TestingStudio({
   if (!restored) {
     return (
       <main className="min-h-dvh bg-background px-5 py-8">
-        <div className="mx-auto h-2 max-w-3xl animate-pulse rounded-full bg-muted" />
-        <div className="mx-auto mt-8 h-48 max-w-3xl animate-pulse rounded-2xl bg-muted" />
+        <Skeleton className="mx-auto h-2 max-w-3xl rounded-full" />
+        <Skeleton className="mx-auto mt-8 h-48 max-w-3xl rounded-2xl" />
       </main>
     )
   }
@@ -629,12 +651,13 @@ export function TestingStudio({
           <div className="mt-6 grid gap-3 sm:grid-cols-2">
             <Link
               href={`/learning/scenarios/${scenario}/review`}
-              className="inline-flex h-11 items-center justify-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground hover:bg-primary/90"
+              className={primaryLinkClassName}
             >
               Review answers
             </Link>
-            <button
+            <Button
               type="button"
+              variant="outline"
               onClick={() => {
                 clearQuizProgressSnapshot(scenario)
                 setExerciseIndex(0)
@@ -642,16 +665,16 @@ export function TestingStudio({
                 resetExerciseState()
                 setCompleted(false)
               }}
-              className="inline-flex h-11 items-center justify-center rounded-md border border-input bg-background px-4 text-sm font-medium text-foreground hover:bg-accent"
+              className="h-11 rounded-md border-input bg-background px-4 hover:bg-accent"
             >
               Try again
-            </button>
+            </Button>
           </div>
           <Link
             href={`/learning/scenarios/${scenario}`}
             className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline"
           >
-            <ArrowLeftIcon className="size-4" /> Back to scenario
+            <BackIcon aria-hidden="true" className="size-4" /> Back to scenario
           </Link>
         </Card>
       </main>
@@ -665,24 +688,24 @@ export function TestingStudio({
           <Link
             href={`/learning/scenarios/${scenario}`}
             aria-label="Exit practice and return to scenario"
-            className="flex size-9 shrink-0 items-center justify-center rounded-full text-muted-foreground hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+            className={cn(
+              buttonVariants({ variant: "ghost", size: "icon" }),
+              "text-muted-foreground hover:bg-accent"
+            )}
           >
-            <ArrowLeftIcon aria-hidden="true" className="size-5" />
+            <BackIcon aria-hidden="true" className="size-5" />
           </Link>
           <div className="flex-1">
-            <div
-              role="progressbar"
+            <Progress
               aria-label="Quiz progress"
-              aria-valuemin={0}
-              aria-valuemax={exercises.length}
-              aria-valuenow={exerciseIndex}
-              className="h-2 overflow-hidden rounded-full bg-muted"
-            >
-              <div
-                className="h-full rounded-full bg-primary transition-[width] duration-300"
-                style={{ width: `${progressValue}%` }}
-              />
-            </div>
+              max={exercises.length}
+              value={exerciseIndex}
+              // Without this, screen readers would hear "3%" for question 3.
+              getAriaValueText={() =>
+                `${exerciseIndex} of ${exercises.length} questions answered`
+              }
+              className="**:data-[slot=progress-track]:h-2"
+            />
           </div>
           <span className="min-w-12 text-right text-xs text-muted-foreground tabular-nums">
             {exerciseIndex + 1} / {exercises.length}
@@ -736,9 +759,10 @@ export function TestingStudio({
                 {selectedBuildWords.length ? (
                   <div className="flex flex-wrap gap-2">
                     {selectedBuildWords.map((word, index) => (
-                      <button
+                      <Button
                         key={`${word}-${index}`}
                         type="button"
+                        variant="outline"
                         disabled={Boolean(feedback)}
                         onClick={() =>
                           setSelectedBuildWords((current) =>
@@ -747,10 +771,10 @@ export function TestingStudio({
                             )
                           )
                         }
-                        className="rounded-md border border-input bg-background px-3 py-2 text-sm font-medium disabled:opacity-70"
+                        className="h-auto rounded-md border-input bg-background px-3 py-2 whitespace-normal disabled:opacity-70"
                       >
                         {word}
-                      </button>
+                      </Button>
                     ))}
                   </div>
                 ) : (
@@ -762,23 +786,20 @@ export function TestingStudio({
               <div className="flex flex-wrap gap-2">
                 {(restaurantMode ? restaurantBuildChoices : buildWords).map(
                   (word, index) => (
-                    <button
+                    <Button
                       key={`${word}-${index}`}
                       type="button"
+                      variant="outline"
                       disabled={
                         Boolean(feedback) || selectedBuildWords.includes(word)
                       }
                       onClick={() =>
                         setSelectedBuildWords((current) => [...current, word])
                       }
-                      className={`rounded-lg border px-4 py-2.5 text-sm font-medium transition-colors disabled:cursor-default ${
-                        selectedBuildWords.includes(word)
-                          ? "border-border bg-muted text-muted-foreground"
-                          : "border-input bg-background hover:bg-accent"
-                      }`}
+                      className="h-auto rounded-lg border-input bg-background px-4 py-2.5 whitespace-normal hover:bg-accent disabled:border-border disabled:bg-muted disabled:text-muted-foreground disabled:opacity-100"
                     >
                       {word}
-                    </button>
+                    </Button>
                   )
                 )}
               </div>
@@ -790,19 +811,26 @@ export function TestingStudio({
               <p className="text-sm font-medium">
                 Choose the item from the starter section.
               </p>
-              <div className="grid gap-2 sm:grid-cols-3">
+              <ToggleGroup
+                aria-label="Starter items"
+                variant="outline"
+                disabled={Boolean(feedback)}
+                value={selectedCompleteWord ? [selectedCompleteWord] : []}
+                onValueChange={([word]) => {
+                  // Pressing the chosen answer again reports an empty list; ignore it,
+                  // so the choice stays.
+                  if (word) setSelectedCompleteWord(word)
+                }}
+                className="grid w-full items-stretch sm:grid-cols-3"
+              >
                 {restaurantStarterChoices.map((item) => (
-                  <button
+                  <ToggleGroupItem
                     key={`${item.pool}-${item.itemKey}`}
-                    type="button"
-                    disabled={Boolean(feedback)}
-                    aria-pressed={selectedCompleteWord === item.canonical}
-                    onClick={() => setSelectedCompleteWord(item.canonical)}
-                    className={`min-h-14 rounded-md border px-3 py-3 text-left text-sm ${
-                      selectedCompleteWord === item.canonical
-                        ? "border-primary bg-primary/10"
-                        : "border-input bg-card hover:bg-accent"
-                    }`}
+                    value={item.canonical}
+                    className={cn(
+                      answerClassName,
+                      "min-h-14 justify-start rounded-md bg-card px-3 py-3 text-left font-normal"
+                    )}
                   >
                     <span
                       lang="ary"
@@ -811,9 +839,9 @@ export function TestingStudio({
                     >
                       {item.canonical}
                     </span>
-                  </button>
+                  </ToggleGroupItem>
                 ))}
-              </div>
+              </ToggleGroup>
             </div>
           ) : exercise.id === "complete" ? (
             <div className="space-y-7">
@@ -827,24 +855,26 @@ export function TestingStudio({
                 </span>{" "}
                 ‘afak.
               </p>
-              <div className="flex justify-center gap-2">
+              <ToggleGroup
+                aria-label="Missing word"
+                variant="outline"
+                disabled={Boolean(feedback)}
+                value={selectedCompleteWord ? [selectedCompleteWord] : []}
+                onValueChange={([word]) => {
+                  if (word) setSelectedCompleteWord(word)
+                }}
+                className="w-full justify-center"
+              >
                 {completeWords.map((word) => (
-                  <button
+                  <ToggleGroupItem
                     key={word}
-                    type="button"
-                    disabled={Boolean(feedback)}
-                    aria-pressed={selectedCompleteWord === word}
-                    onClick={() => setSelectedCompleteWord(word)}
-                    className={`rounded-lg border px-4 py-2.5 text-sm font-medium ${
-                      selectedCompleteWord === word
-                        ? "border-primary bg-primary/10"
-                        : "border-input bg-background hover:bg-accent"
-                    }`}
+                    value={word}
+                    className={answerClassName}
                   >
                     {word}
-                  </button>
+                  </ToggleGroupItem>
                 ))}
-              </div>
+              </ToggleGroup>
             </div>
           ) : null}
 
@@ -854,68 +884,88 @@ export function TestingStudio({
                 <p className="text-[10px] tracking-[0.18em] text-muted-foreground uppercase">
                   {restaurantMode ? "Darija phrase" : "Darija"}
                 </p>
-                {activeMatchLeft.map((word) => (
-                  <button
-                    key={word}
-                    type="button"
-                    disabled={Boolean(feedback) || Boolean(matches[word])}
-                    aria-pressed={leftChoice === word}
-                    onClick={() => {
+                <ToggleGroup
+                  aria-label={restaurantMode ? "Darija phrase" : "Darija"}
+                  orientation="vertical"
+                  variant="outline"
+                  disabled={Boolean(feedback)}
+                  value={leftChoice ? [leftChoice] : []}
+                  onValueChange={([word]) => {
+                    if (!word) return
+                    // The other column waits for its partner: match the two.
+                    if (rightChoice) {
+                      setMatches((current) => ({
+                        ...current,
+                        [word]: rightChoice,
+                      }))
+                      setLeftChoice(null)
+                      setRightChoice(null)
+                    } else {
                       setLeftChoice(word)
-                      if (rightChoice) {
-                        setMatches((current) => ({
-                          ...current,
-                          [word]: rightChoice,
-                        }))
-                        setLeftChoice(null)
-                        setRightChoice(null)
-                      }
-                    }}
-                    className={`flex min-h-12 w-full items-center justify-between rounded-lg border px-4 text-left text-sm ${
-                      leftChoice === word
-                        ? "border-primary bg-primary/10"
-                        : "border-input bg-card"
-                    }`}
-                  >
-                    {word}
-                    {matches[word] ? (
-                      <span className="text-xs text-primary">Matched</span>
-                    ) : null}
-                  </button>
-                ))}
+                    }
+                  }}
+                  className="w-full"
+                >
+                  {activeMatchLeft.map((word) => (
+                    <ToggleGroupItem
+                      key={word}
+                      value={word}
+                      disabled={Boolean(matches[word])}
+                      className={cn(
+                        answerClassName,
+                        "min-h-12 justify-between bg-card text-left font-normal"
+                      )}
+                    >
+                      {word}
+                      {matches[word] ? (
+                        <span className="text-xs text-primary">Matched</span>
+                      ) : null}
+                    </ToggleGroupItem>
+                  ))}
+                </ToggleGroup>
               </div>
               <div className="space-y-2">
                 <p className="text-[10px] tracking-[0.18em] text-muted-foreground uppercase">
                   {restaurantMode ? "Other accepted form" : "English"}
                 </p>
-                {activeMatchRight.map((word) => (
-                  <button
-                    key={word}
-                    type="button"
-                    disabled={
-                      Boolean(feedback) || Object.values(matches).includes(word)
-                    }
-                    aria-pressed={rightChoice === word}
-                    onClick={() => {
+                <ToggleGroup
+                  aria-label={
+                    restaurantMode ? "Other accepted form" : "English"
+                  }
+                  orientation="vertical"
+                  variant="outline"
+                  disabled={Boolean(feedback)}
+                  value={rightChoice ? [rightChoice] : []}
+                  onValueChange={([word]) => {
+                    if (!word) return
+                    // The other column waits for its partner: match the two.
+                    if (leftChoice) {
+                      setMatches((current) => ({
+                        ...current,
+                        [leftChoice]: word,
+                      }))
+                      setLeftChoice(null)
+                      setRightChoice(null)
+                    } else {
                       setRightChoice(word)
-                      if (leftChoice) {
-                        setMatches((current) => ({
-                          ...current,
-                          [leftChoice]: word,
-                        }))
-                        setLeftChoice(null)
-                        setRightChoice(null)
-                      }
-                    }}
-                    className={`flex min-h-12 w-full items-center rounded-lg border px-4 text-left text-sm ${
-                      rightChoice === word
-                        ? "border-primary bg-primary/10"
-                        : "border-input bg-card"
-                    }`}
-                  >
-                    {word}
-                  </button>
-                ))}
+                    }
+                  }}
+                  className="w-full"
+                >
+                  {activeMatchRight.map((word) => (
+                    <ToggleGroupItem
+                      key={word}
+                      value={word}
+                      disabled={Object.values(matches).includes(word)}
+                      className={cn(
+                        answerClassName,
+                        "min-h-12 justify-between bg-card text-left font-normal"
+                      )}
+                    >
+                      {word}
+                    </ToggleGroupItem>
+                  ))}
+                </ToggleGroup>
               </div>
               <p className="text-xs text-muted-foreground sm:col-span-2">
                 {Object.keys(matches).length} of {activeMatchLeft.length} pairs
@@ -927,8 +977,9 @@ export function TestingStudio({
           {exercise.id === "listen" ? (
             <div className="space-y-5">
               <div className="flex items-center gap-4 rounded-xl border border-border bg-card p-5">
-                <button
+                <Button
                   type="button"
+                  size="icon"
                   aria-label="Play sample pronunciation"
                   onClick={() => {
                     if ("speechSynthesis" in window) {
@@ -942,10 +993,10 @@ export function TestingStudio({
                       window.speechSynthesis.speak(utterance)
                     }
                   }}
-                  className="flex size-12 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground"
+                  className="size-12"
                 >
                   <VolumeIcon aria-hidden="true" className="size-5" />
-                </button>
+                </Button>
                 <div>
                   <p className="text-sm font-semibold">
                     {restaurantMode
@@ -957,22 +1008,28 @@ export function TestingStudio({
                   </p>
                 </div>
               </div>
-              <label className="block">
-                <span className="text-[10px] tracking-[0.18em] text-muted-foreground uppercase">
+              <div>
+                {/* htmlFor + id tie the label to the field. */}
+                <Label
+                  htmlFor="quiz-listen-answer"
+                  className="text-[10px] leading-4 font-normal tracking-[0.18em] text-muted-foreground uppercase"
+                >
                   Write what you hear
-                </span>
-                <textarea
+                </Label>
+                <Textarea
+                  id="quiz-listen-answer"
                   value={listenText}
                   disabled={Boolean(feedback)}
                   onChange={(event) => setListenText(event.target.value)}
-                  className="mt-2 min-h-28 w-full resize-y rounded-md border border-input bg-background px-4 py-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  // Stays fully visible once checked, to compare with the answer.
+                  className="mt-2 min-h-28 resize-y rounded-md bg-background px-4 disabled:opacity-100"
                   placeholder={
                     restaurantMode
                       ? "Type the Darija word in Arabic…"
                       : "Type the sentence in Latin Darija…"
                   }
                 />
-              </label>
+              </div>
             </div>
           ) : null}
 
@@ -1047,7 +1104,17 @@ export function TestingStudio({
                   )}
                 </p>
               </div>
-              <div className="grid grid-cols-3 gap-3">
+              <ToggleGroup
+                aria-label="Pictures"
+                variant="outline"
+                disabled={Boolean(feedback)}
+                // Toggle values are text, while the pictures are numbered.
+                value={selectedImage === null ? [] : [String(selectedImage)]}
+                onValueChange={([id]) => {
+                  if (id) setSelectedImage(Number(id))
+                }}
+                className="grid w-full grid-cols-3 items-stretch gap-3"
+              >
                 {(restaurantMode
                   ? [
                       { id: 1, emoji: "🥗", label: "Starters" },
@@ -1060,18 +1127,14 @@ export function TestingStudio({
                       { id: 3, emoji: "🥧", label: "Pie" },
                     ]
                 ).map((item) => (
-                  <button
+                  <ToggleGroupItem
                     key={item.id}
-                    type="button"
-                    disabled={Boolean(feedback)}
+                    value={String(item.id)}
                     aria-label={item.label}
-                    aria-pressed={selectedImage === item.id}
-                    onClick={() => setSelectedImage(item.id)}
-                    className={`flex min-h-32 flex-col items-center justify-center rounded-xl border bg-card p-3 transition-colors sm:min-h-40 ${
-                      selectedImage === item.id
-                        ? "border-primary bg-primary/10 ring-1 ring-primary"
-                        : "border-border hover:bg-accent"
-                    }`}
+                    className={cn(
+                      answerClassName,
+                      "min-h-32 flex-col gap-0 rounded-xl border-border bg-card p-3 font-normal aria-pressed:ring-1 aria-pressed:ring-primary sm:min-h-40"
+                    )}
                   >
                     <span aria-hidden="true" className="text-5xl sm:text-6xl">
                       {item.emoji}
@@ -1079,9 +1142,9 @@ export function TestingStudio({
                     <span className="mt-3 text-xs text-muted-foreground">
                       {item.label}
                     </span>
-                  </button>
+                  </ToggleGroupItem>
                 ))}
-              </div>
+              </ToggleGroup>
             </div>
           ) : null}
         </div>
@@ -1090,34 +1153,29 @@ export function TestingStudio({
       <footer className="sticky bottom-0 mt-auto border-t border-border bg-background/95 px-5 py-4 backdrop-blur sm:px-8">
         <div className="mx-auto flex w-full max-w-3xl flex-col gap-3">
           {feedback ? (
-            <div
+            <Alert
+              // "status" lets a screen reader finish its sentence before
+              // reading the result; Alert's own role would interrupt it.
               role="status"
-              className={`flex flex-col gap-3 rounded-xl border p-4 sm:flex-row sm:items-center sm:justify-between ${
-                feedback === "success"
-                  ? "border-success-foreground/20 bg-success text-success-foreground"
-                  : "border-danger-foreground/20 bg-danger text-danger-foreground"
-              }`}
+              variant={feedback === "success" ? "success" : "danger"}
+              className="flex flex-col gap-3 rounded-xl p-4 sm:flex-row sm:items-center sm:justify-between"
             >
               <div className="flex items-start gap-3">
-                <span className="mt-0.5">
-                  {feedback === "success" ? (
-                    <CheckIcon aria-hidden="true" className="size-5" />
-                  ) : (
-                    <span aria-hidden="true" className="text-lg leading-none">
-                      ×
-                    </span>
-                  )}
-                </span>
+                {feedback === "success" ? (
+                  <CheckIcon aria-hidden="true" className="mt-0.5 size-5" />
+                ) : (
+                  <CloseIcon aria-hidden="true" className="mt-0.5 size-5" />
+                )}
                 <div>
-                  <p className="text-sm font-semibold">
+                  <AlertTitle className="font-semibold">
                     {feedback === "success"
                       ? "That’s right!"
                       : "Not quite this time"}
-                  </p>
+                  </AlertTitle>
                   {feedback === "error" ? (
-                    <p className="mt-1 text-xs leading-5">
+                    <AlertDescription className="mt-1 text-xs leading-5 text-current">
                       Answer: {exercise.correctAnswer}
-                    </p>
+                    </AlertDescription>
                   ) : null}
                 </div>
               </div>
@@ -1131,7 +1189,7 @@ export function TestingStudio({
                   : "Continue"}
                 <ArrowRightIcon aria-hidden="true" className="ml-2 size-4" />
               </Button>
-            </div>
+            </Alert>
           ) : (
             <Button
               type="button"
@@ -1189,8 +1247,7 @@ export function ScenarioReview({
           href={`/learning/scenarios/${scenario}`}
           className="inline-flex items-center gap-2 text-sm text-primary hover:underline"
         >
-          <ArrowLeftIcon aria-hidden="true" className="size-4" /> Back to
-          scenario
+          <BackIcon aria-hidden="true" className="size-4" /> Back to scenario
         </Link>
         <p className="mt-8 text-[11px] tracking-[0.18em] text-muted-foreground uppercase">
           Review
@@ -1203,9 +1260,9 @@ export function ScenarioReview({
         </p>
 
         {!loaded ? (
-          <Card className="mt-6 animate-pulse rounded-xl border-border bg-card p-6">
-            <div className="h-4 w-1/2 rounded bg-muted" />
-            <div className="mt-3 h-4 w-3/4 rounded bg-muted" />
+          <Card className="mt-6 rounded-xl border-border bg-card p-6">
+            <Skeleton className="h-4 w-1/2 rounded" />
+            <Skeleton className="mt-3 h-4 w-3/4 rounded" />
           </Card>
         ) : !attempt ? (
           <Card className="mt-6 rounded-xl border-border bg-card p-6 sm:p-8">
@@ -1218,7 +1275,7 @@ export function ScenarioReview({
             </p>
             <Link
               href={`/learning/scenarios/${scenario}/quiz`}
-              className="mt-5 inline-flex h-11 items-center justify-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground hover:bg-primary/90"
+              className={cn(primaryLinkClassName, "mt-5")}
             >
               Start practice
             </Link>
@@ -1272,10 +1329,9 @@ export function ScenarioReview({
 
             <Link
               href={`/learning/scenarios/${scenario}/quiz`}
-              className="mt-6 inline-flex h-11 items-center justify-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground hover:bg-primary/90"
+              className={cn(primaryLinkClassName, "mt-6")}
             >
-              Practise again{" "}
-              <ArrowRightIcon aria-hidden="true" className="ml-2 size-4" />
+              Practise again <ArrowRightIcon aria-hidden="true" />
             </Link>
           </>
         )}

@@ -1,7 +1,9 @@
-import Image from "next/image"
 import Link from "next/link"
 
-import { Button, buttonVariants } from "@workspace/ui/components/button"
+import { buttonVariants } from "@workspace/ui/components/button"
+import { cn } from "@workspace/ui/lib/utils"
+
+import { BackIcon } from "@/components/icons"
 
 export function MobileStatusBar(): React.JSX.Element {
   return (
@@ -35,36 +37,27 @@ export function MobileStatusBar(): React.JSX.Element {
   )
 }
 
-function BackLink({
+/**
+ * The square arrow button that leads back one screen. A real link, so it is
+ * styled with shadcn's `buttonVariants` instead of being a `Button`.
+ */
+export function BackLink({
   href,
-  desktop = false,
+  label = "Go back",
 }: {
   href: string
-  desktop?: boolean
+  label?: string
 }): React.JSX.Element {
   return (
     <Link
       href={href}
-      aria-label="Go back"
-      className={buttonVariants({
-        variant: "outline",
-        size: "icon",
-        className: `size-9 border-border bg-card p-0 shadow-none hover:bg-muted ${
-          desktop ? "rounded-xl" : "rounded-[10px]"
-        }`,
-      })}
+      aria-label={label}
+      className={cn(
+        buttonVariants({ variant: "outline", size: "icon" }),
+        "rounded-xl bg-card hover:bg-muted"
+      )}
     >
-      <Image
-        src={
-          desktop
-            ? "/assets/scenarios/back-desktop.svg"
-            : "/assets/scenarios/back-mobile.svg"
-        }
-        alt=""
-        width={desktop ? 16 : 11}
-        height={desktop ? 16 : 11}
-        className={`${desktop ? "size-4" : "size-[10.667px]"} dark:brightness-0 dark:invert`}
-      />
+      <BackIcon aria-hidden="true" />
     </Link>
   )
 }
@@ -85,26 +78,13 @@ export default function ScenarioPageChrome({
         <h1 className="font-[family-name:var(--font-inter)] text-xl leading-6 font-medium text-foreground">
           Scenarios
         </h1>
-        <Button
-          type="button"
-          variant="outline"
-          size="icon"
-          aria-label="More options"
-          className="size-9 rounded-[10px] border-border bg-card p-0 shadow-none hover:bg-muted"
-        >
-          <Image
-            src="/assets/scenarios/more.svg"
-            alt=""
-            width={12}
-            height={3}
-            className="h-[2.333px] w-[11.667px] dark:brightness-0 dark:invert"
-          />
-        </Button>
+        {/* As wide as the back link, so the title stays centred. */}
+        <span aria-hidden="true" className="size-9" />
       </header>
 
       <header className="hidden min-h-[95px] items-center border-b border-border bg-background px-8 py-5 md:flex">
         <div className="flex h-[54px] items-center gap-3">
-          <BackLink href={backHref} desktop />
+          <BackLink href={backHref} />
           <div>
             <h1 className="font-[family-name:var(--font-sans)] text-2xl leading-8 font-bold text-foreground">
               Scenarios

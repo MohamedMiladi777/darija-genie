@@ -6,6 +6,10 @@ import { useRouter } from "next/navigation"
 import { useTheme } from "next-themes"
 
 import { Button } from "@workspace/ui/components/button"
+import {
+  ToggleGroup,
+  ToggleGroupItem,
+} from "@workspace/ui/components/toggle-group"
 
 import {
   ArrowRightIcon,
@@ -16,7 +20,7 @@ import {
 } from "@/components/icons"
 
 /**
- * The three choices, in the order Tab visits them. The values are the ones
+ * The three choices, in the order the arrow keys visit them. The values are the ones
  * next-themes saves, the same ones Settings → Theme reads, so a choice made
  * here shows up there.
  */
@@ -185,37 +189,34 @@ export default function ThemeChoice(): React.JSX.Element {
 
   return (
     <>
-      <div
-        role="group"
+      <ToggleGroup
         aria-label="Theme"
-        className="grid w-full grid-cols-1 gap-2 landscape:grid-cols-3"
+        variant="card"
+        size="card"
+        // There is no onValueChange: the click handler below sets the theme,
+        // because the reveal needs to know where the visitor pressed.
+        value={chosen ? [chosen] : []}
+        className="grid w-full grid-cols-1 items-stretch gap-2 landscape:grid-cols-3"
       >
         {themeChoices.map(({ value, label, Icon }) => {
           const selected = chosen === value
 
           return (
-            <button
+            <ToggleGroupItem
               key={value}
-              type="button"
-              // Screen readers announce this as "pressed" or "not pressed".
-              aria-pressed={selected}
+              value={value}
               onClick={(event) => {
                 // Choosing the theme already in use changes nothing.
                 if (value !== theme) {
                   revealTheme(value, event, setTheme)
                 }
               }}
-              // At least 48px tall, so it is easy to tap. The chosen one gets
-              // a main-colour border, like the choices on steps 4 to 6.
+              // At least 48px tall, so it is easy to tap.
               // In the landscape row the grid makes all three tiles equally
               // tall; justify-between then pins the icon to the top and the
               // tick to the bottom, so the ticks line up even though "Match
               // my device" wraps to two lines.
-              className={`flex min-h-12 items-center gap-3 rounded-2xl border bg-card px-4 py-2 text-left shadow-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring landscape:flex-col landscape:justify-between landscape:gap-1.5 landscape:px-2 landscape:py-3 landscape:text-center ${
-                selected
-                  ? "border-primary ring-1 ring-primary"
-                  : "border-border"
-              }`}
+              className="min-h-12 gap-3 py-2 landscape:flex-col landscape:justify-between landscape:gap-1.5 landscape:px-2 landscape:py-3 landscape:text-center"
             >
               <Icon
                 aria-hidden="true"
@@ -236,10 +237,10 @@ export default function ThemeChoice(): React.JSX.Element {
               >
                 {selected ? <CheckIcon className="size-3.5" /> : null}
               </span>
-            </button>
+            </ToggleGroupItem>
           )
         })}
-      </div>
+      </ToggleGroup>
 
       {/* Waits for Continue, so visitors can try each theme first. */}
       <Button

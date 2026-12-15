@@ -24,12 +24,6 @@ vi.mock("@workspace/ui/components/button", () => ({
   buttonVariants: ({ className }: any) => className ?? "",
 }))
 
-vi.mock("@/components/icons", () => ({
-  ArrowRightIcon: (props: any) => <span data-testid="arrow-icon" {...props} />,
-  CheckIcon: (props: any) => <span data-testid="check-icon" {...props} />,
-  MessageIcon: (props: any) => <span data-testid="message-icon" {...props} />,
-}))
-
 import PreferenceScreen from "@/app/(onboarding)/_components/preference-screen"
 
 beforeEach(() => {

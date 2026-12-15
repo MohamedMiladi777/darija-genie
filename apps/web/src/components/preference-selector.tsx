@@ -1,9 +1,19 @@
 "use client"
 
-import Image from "next/image"
 import * as React from "react"
 
-import { CheckIcon } from "@/components/icons"
+import { Alert, AlertDescription } from "@workspace/ui/components/alert"
+import {
+  ToggleGroup,
+  ToggleGroupItem,
+} from "@workspace/ui/components/toggle-group"
+
+import {
+  CheckIcon,
+  MessageIcon,
+  MicIcon,
+  type AppIcon,
+} from "@/components/icons"
 import {
   loadProfileSnapshot,
   saveProfileSnapshotFromLocalPreferences,
@@ -15,7 +25,7 @@ interface PreferenceOption {
   value: string
   title: string
   description: string
-  icon?: string
+  icon?: AppIcon
   monogram?: string
 }
 
@@ -62,13 +72,13 @@ const preferenceConfigs: Record<
         value: "audio",
         title: "Audio",
         description: "Interact with the chatbot in Audio",
-        icon: "/assets/settings/interaction-audio.svg",
+        icon: MicIcon,
       },
       {
         value: "text",
         title: "Text",
         description: "Interact with the chatbot in Text",
-        icon: "/assets/settings/interaction-text.svg",
+        icon: MessageIcon,
       },
     ],
   },
@@ -191,39 +201,33 @@ export default function PreferenceSelector({
   const storedValue = useStoredPreference(config.storageKey, fallbackValue)
   const selectedValues = storedValue.split(",").filter(Boolean)
 
-  function togglePreference(value: string): void {
-    const isSelected = selectedValues.includes(value)
-    let nextValues: string[]
-
-    if (!config.multiple) {
-      nextValues = [value]
-    } else if (isSelected) {
-      nextValues = selectedValues.filter((selected) => selected !== value)
-      if (nextValues.length === 0) return
-    } else {
-      nextValues = [...selectedValues, value]
+  // Receives every option that would be chosen after the press. An empty list
+  // means the last chosen one was pressed again: keep it, so there is always a
+  // choice.
+  function choose(nextValues: string[]): void {
+    if (nextValues.length > 0) {
+      setStoredPreference(config.storageKey, nextValues.join(","))
     }
-
-    setStoredPreference(config.storageKey, nextValues.join(","))
   }
 
   return (
     <>
-      <div
-        role="group"
+      <ToggleGroup
         aria-label={config.heading}
-        className="mx-auto mt-[27px] w-full max-w-[402px] md:hidden"
+        orientation="vertical"
+        multiple={config.multiple}
+        value={selectedValues}
+        onValueChange={choose}
+        className="mx-auto mt-[27px] w-full max-w-[402px] gap-0 md:hidden"
       >
         {config.options.map((option) => {
           const selected = selectedValues.includes(option.value)
 
           return (
-            <button
+            <ToggleGroupItem
               key={option.value}
-              type="button"
-              aria-pressed={selected}
-              onClick={() => togglePreference(option.value)}
-              className="flex h-[66px] w-full items-start gap-3 border-x border-t border-border bg-muted p-3 text-left outline-none last:border-b focus-visible:z-10 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
+              value={option.value}
+              className="h-[66px] w-full items-start justify-start gap-3 rounded-none border-x border-t border-border bg-muted p-3 text-left font-normal whitespace-normal last:border-b"
             >
               <span className="min-w-0 flex-1">
                 <span className="block font-[family-name:var(--font-inter)] text-sm leading-5 text-foreground">
@@ -236,10 +240,10 @@ export default function PreferenceSelector({
               <span className="pt-0.5">
                 <SelectionBox selected={selected} />
               </span>
-            </button>
+            </ToggleGroupItem>
           )
         })}
-      </div>
+      </ToggleGroup>
 
       <section className="mx-auto hidden w-full max-w-2xl px-5 pt-6 pb-10 md:block">
         <div>
@@ -251,23 +255,24 @@ export default function PreferenceSelector({
           </p>
         </div>
 
-        <div
-          role="group"
+        <ToggleGroup
+          variant="card"
+          size="card"
           aria-label={config.heading}
-          className="mt-6 flex flex-col gap-3"
+          orientation="vertical"
+          multiple={config.multiple}
+          value={selectedValues}
+          onValueChange={choose}
+          className="mt-6 w-full gap-3"
         >
           {config.options.map((option) => {
             const selected = selectedValues.includes(option.value)
 
             return (
-              <button
+              <ToggleGroupItem
                 key={option.value}
-                type="button"
-                aria-pressed={selected}
-                onClick={() => togglePreference(option.value)}
-                className={`flex h-[90px] w-full items-center gap-4 rounded-2xl border bg-card p-4 text-left transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
-                  selected ? "border-primary" : "border-border shadow-xs"
-                }`}
+                value={option.value}
+                className="h-[90px] w-full p-4"
               >
                 <span
                   className={`flex size-14 shrink-0 items-center justify-center rounded-xl ${
@@ -275,12 +280,9 @@ export default function PreferenceSelector({
                   }`}
                 >
                   {option.icon ? (
-                    <Image
-                      src={option.icon}
-                      alt=""
-                      width={24}
-                      height={24}
-                      className={`size-6 ${selected ? "brightness-0 invert dark:invert-0" : "opacity-70 brightness-0"}`}
+                    <option.icon
+                      aria-hidden="true"
+                      className={`size-6 ${selected ? "text-primary-foreground" : "text-muted-foreground"}`}
                     />
                   ) : (
                     <span
@@ -311,25 +313,24 @@ export default function PreferenceSelector({
                 </span>
 
                 <SelectionBox selected={selected} desktop />
-              </button>
+              </ToggleGroupItem>
             )
           })}
-        </div>
+        </ToggleGroup>
 
         {kind === "interaction" ? (
-          <div className="mt-6 flex min-h-11 items-start gap-3 rounded-xl bg-info px-4 py-3">
-            <Image
-              src="/assets/settings/interaction-info.svg"
-              alt=""
-              width={16}
-              height={16}
-              className="mt-0.5 size-4 shrink-0"
-            />
-            <p className="font-[family-name:var(--font-inter)] text-xs leading-[19.5px] text-info-foreground">
+          <Alert
+            // "note", because it is always there: nothing to interrupt with.
+            role="note"
+            variant="info"
+            className="mt-6 rounded-xl"
+          >
+            <MicIcon aria-hidden="true" />
+            <AlertDescription className="font-[family-name:var(--font-inter)] text-xs leading-[19.5px]">
               You can enable <strong className="font-bold">both</strong> modes
               at once. Audio mode requires microphone access.
-            </p>
-          </div>
+            </AlertDescription>
+          </Alert>
         ) : null}
       </section>
     </>

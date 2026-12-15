@@ -103,16 +103,16 @@ test.describe("theme screen", () => {
   test("works with only the keyboard", async ({ page }) => {
     await page.goto(themePath)
 
-    // Tab moves through Light, Dark, then Match my device, then Continue.
+    // Tab enters the group of choices, and the arrow keys move inside it.
     await page.keyboard.press("Tab")
     await expect(choice(page, "Light")).toBeFocused()
-    await page.keyboard.press("Tab")
+    await page.keyboard.press("ArrowRight")
     await expect(choice(page, "Dark")).toBeFocused()
     // Space presses a button, as it does everywhere else.
     await page.keyboard.press("Space")
     await expect(page.locator("html")).toContainClass("dark")
 
-    await page.keyboard.press("Tab")
+    // The next Tab leaves the group, whichever choice had the focus.
     await page.keyboard.press("Tab")
     await expect(continueButton(page)).toBeFocused()
     await page.keyboard.press("Enter")

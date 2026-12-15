@@ -10,7 +10,10 @@ import {
   EyeOffIcon,
 } from "@/components/icons"
 
+import { Avatar, AvatarFallback } from "@workspace/ui/components/avatar"
 import { Button, buttonVariants } from "@workspace/ui/components/button"
+import { Progress } from "@workspace/ui/components/progress"
+import { cn } from "@workspace/ui/lib/utils"
 import {
   getPreviewProgressKey,
   type PreviewCardWord,
@@ -131,9 +134,11 @@ export default function ScenarioPreviewMorphingCards({
 
         <header className="relative z-10 flex min-h-20 items-center justify-between border-b border-sidebar-border px-5 py-4 md:px-7">
           <div className="flex items-center gap-3">
-            <span className="flex size-9 items-center justify-center rounded-full border border-sidebar-primary/60 font-[family-name:var(--font-lato)] text-xs font-bold text-sidebar-primary">
-              DG
-            </span>
+            <Avatar className="size-9 after:border-sidebar-primary/60 after:mix-blend-normal dark:after:mix-blend-normal">
+              <AvatarFallback className="bg-transparent font-[family-name:var(--font-lato)] text-xs font-bold text-sidebar-primary">
+                DG
+              </AvatarFallback>
+            </Avatar>
             <div>
               <p className="font-[family-name:var(--font-inter)] text-[10px] font-semibold tracking-[0.15em] text-sidebar-foreground/75 uppercase">
                 Scenario primer
@@ -148,12 +153,12 @@ export default function ScenarioPreviewMorphingCards({
               {String(activeIndex + 1).padStart(2, "0")} /{" "}
               {String(cards.length).padStart(2, "0")}
             </p>
-            <div className="mt-2 h-1 w-20 overflow-hidden rounded-full bg-sidebar-foreground/15 md:w-28">
-              <div
-                className="h-full rounded-full bg-sidebar-primary transition-[width] duration-500"
-                style={{ width: `${progress}%` }}
-              />
-            </div>
+            <Progress
+              aria-label="Words seen"
+              value={progress}
+              // The bar sits on the dark stage, so it takes the stage's colours.
+              className="mt-2 w-20 **:data-[slot=progress-indicator]:bg-sidebar-primary **:data-[slot=progress-indicator]:duration-500 **:data-[slot=progress-track]:h-1 **:data-[slot=progress-track]:bg-sidebar-foreground/15 md:w-28"
+            />
           </div>
         </header>
 
@@ -166,15 +171,20 @@ export default function ScenarioPreviewMorphingCards({
               const selected = activeCard.type === type
               const count = cards.filter((card) => card.type === type).length
               return (
-                <button
+                <Button
                   key={type}
                   type="button"
+                  variant="ghost"
+                  // These jump to the first word of a group, so the group on
+                  // show is announced as "current" rather than "pressed".
+                  aria-current={selected ? "true" : undefined}
                   onClick={() => selectType(type)}
-                  className={`relative flex min-h-[70px] flex-1 items-center gap-2 px-4 text-left transition-colors md:min-h-0 md:flex-none md:items-start md:gap-0 md:px-5 md:py-6 ${
+                  className={cn(
+                    "relative h-auto min-h-[70px] flex-1 justify-start gap-2 rounded-none px-4 text-left md:min-h-0 md:flex-none md:flex-col md:items-start md:gap-0 md:px-5 md:py-6",
                     selected
-                      ? "bg-sidebar-primary text-sidebar-primary-foreground"
-                      : "text-sidebar-foreground/80 hover:bg-sidebar-accent hover:text-sidebar-foreground"
-                  }`}
+                      ? "bg-sidebar-primary text-sidebar-primary-foreground hover:bg-sidebar-primary hover:text-sidebar-primary-foreground dark:hover:bg-sidebar-primary"
+                      : "text-sidebar-foreground/80 hover:bg-sidebar-accent hover:text-sidebar-foreground dark:hover:bg-sidebar-accent"
+                  )}
                 >
                   <span className="font-[family-name:var(--font-inter)] text-[10px] font-semibold tracking-[0.14em] md:block">
                     {typeNumbers[type]}
@@ -185,7 +195,7 @@ export default function ScenarioPreviewMorphingCards({
                   <span className="ml-auto font-[family-name:var(--font-inter)] text-[10px] md:absolute md:right-4 md:bottom-3">
                     {count}
                   </span>
-                </button>
+                </Button>
               )
             })}
             <div className="hidden flex-1 items-end border-t border-sidebar-border p-5 md:flex">
@@ -259,19 +269,20 @@ export default function ScenarioPreviewMorphingCards({
               aria-label="Lesson position"
             >
               {cards.map((card, index) => (
-                <button
+                <Button
                   key={card.id}
                   type="button"
                   onClick={() => move(index)}
                   aria-label={`Open ${card.english}`}
                   aria-current={index === activeIndex ? "step" : undefined}
-                  className={`h-1.5 rounded-full transition-all ${
+                  className={cn(
+                    "h-1.5 rounded-full border-0 p-0",
                     index === activeIndex
-                      ? "w-7 bg-sidebar-primary"
+                      ? "w-7 bg-sidebar-primary hover:bg-sidebar-primary"
                       : index < activeIndex
-                        ? "w-3 bg-sidebar-foreground/55"
+                        ? "w-3 bg-sidebar-foreground/55 hover:bg-sidebar-foreground/55"
                         : "w-3 bg-sidebar-foreground/15 hover:bg-sidebar-foreground/30"
-                  }`}
+                  )}
                 />
               ))}
             </div>
@@ -376,10 +387,12 @@ function LearningCard({
                 {card.english}
               </p>
             </div>
-            <button
+            <Button
               type="button"
+              variant="outline"
+              size="icon-lg"
               onClick={onToggleImage}
-              className="flex size-10 shrink-0 items-center justify-center rounded-full border border-input text-primary transition-colors hover:bg-accent"
+              className="border-input bg-transparent text-primary hover:bg-accent hover:text-primary"
               aria-label={
                 showImage ? "Hide visual reference" : "Show visual reference"
               }
@@ -389,7 +402,7 @@ function LearningCard({
               ) : (
                 <EyeIcon aria-hidden="true" className="size-4" />
               )}
-            </button>
+            </Button>
           </div>
         </div>
 

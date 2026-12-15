@@ -3,12 +3,13 @@ import { HugeiconsIcon, type HugeiconsIconProps } from "@hugeicons/react"
 import type { IconSvgElement } from "@hugeicons/react"
 import {
   ArrowLeft01Icon,
+  ArrowLeft02Icon,
   ArrowRight01Icon,
   BookOpen01Icon,
+  Cancel01Icon,
   ChevronRightIcon as ChevronRightIconData,
   Clock01Icon,
   ComputerIcon,
-  Download04Icon,
   EyeIcon as EyeIconData,
   EyeOffIcon as EyeOffIconData,
   LanguageCircleIcon,
@@ -21,11 +22,13 @@ import {
   SentIcon,
   Settings01Icon,
   ShoppingBag01Icon,
+  SparklesIcon as SparklesIconData,
   Sun01Icon,
   Sun03Icon,
   TestTube01Icon,
   TextFontIcon,
   Tick02Icon,
+  TranslateIcon as TranslateIconData,
   VolumeHighIcon,
 } from "@hugeicons/core-free-icons"
 
@@ -69,6 +72,8 @@ export const RestaurantIcon = createIcon(Restaurant01Icon, "RestaurantIcon")
 export const ShoppingIcon = createIcon(ShoppingBag01Icon, "ShoppingIcon")
 
 /* Actions and status */
+// "Back to the last screen". ArrowLeftIcon is for stepping through a list.
+export const BackIcon = createIcon(ArrowLeft02Icon, "BackIcon")
 export const ArrowLeftIcon = createIcon(ArrowLeft01Icon, "ArrowLeftIcon")
 export const ArrowRightIcon = createIcon(ArrowRight01Icon, "ArrowRightIcon")
 export const ChevronRightIcon = createIcon(
@@ -76,8 +81,8 @@ export const ChevronRightIcon = createIcon(
   "ChevronRightIcon"
 )
 export const CheckIcon = createIcon(Tick02Icon, "CheckIcon")
+export const CloseIcon = createIcon(Cancel01Icon, "CloseIcon")
 export const ClockIcon = createIcon(Clock01Icon, "ClockIcon")
-export const DownloadIcon = createIcon(Download04Icon, "DownloadIcon")
 export const RefreshIcon = createIcon(Refresh01Icon, "RefreshIcon")
 export const LoaderIcon = createIcon(Loading03Icon, "LoaderIcon")
 
@@ -93,6 +98,8 @@ export const TextSizeIcon = createIcon(TextFontIcon, "TextSizeIcon")
 export const VolumeIcon = createIcon(VolumeHighIcon, "VolumeIcon")
 
 /* Chat */
+export const SparklesIcon = createIcon(SparklesIconData, "SparklesIcon")
+export const TranslateIcon = createIcon(TranslateIconData, "TranslateIcon")
 export const MicIcon = createIcon(Mic01Icon, "MicIcon")
 export const SendIcon = createIcon(SentIcon, "SendIcon")
 export const EyeIcon = createIcon(EyeIconData, "EyeIcon")

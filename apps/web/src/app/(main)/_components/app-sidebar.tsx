@@ -11,6 +11,7 @@ import {
   TestingIcon,
   type AppIcon,
 } from "@/components/icons"
+import { Avatar, AvatarFallback } from "@workspace/ui/components/avatar"
 import {
   Sidebar,
   SidebarContent,
@@ -117,23 +118,23 @@ export function AppSidebar(): React.JSX.Element | null {
       </SidebarContent>
 
       <SidebarFooter>
-        <SidebarMenu>
-          <SidebarMenuItem>
-            <SidebarMenuButton size="lg" tooltip="Darija Learner">
-              <div className="flex size-8 shrink-0 items-center justify-center rounded-full bg-sidebar-primary text-xs font-bold text-sidebar-primary-foreground">
-                DJ
-              </div>
-              <div className="grid min-w-0 flex-1 leading-tight">
-                <span className="truncate text-sm font-medium text-sidebar-foreground">
-                  Darija Learner
-                </span>
-                <span className="truncate text-xs text-sidebar-foreground/60">
-                  Beginner
-                </span>
-              </div>
-            </SidebarMenuButton>
-          </SidebarMenuItem>
-        </SidebarMenu>
+        {/* Information only, so not a button. The collapsed menu has room for
+            just the initials. */}
+        <div className="flex items-center gap-2 p-2 group-data-[collapsible=icon]:p-0">
+          <Avatar className="after:hidden">
+            <AvatarFallback className="bg-sidebar-primary text-xs font-bold text-sidebar-primary-foreground">
+              DJ
+            </AvatarFallback>
+          </Avatar>
+          <div className="grid min-w-0 flex-1 leading-tight group-data-[collapsible=icon]:hidden">
+            <span className="truncate text-sm font-medium text-sidebar-foreground">
+              Darija Learner
+            </span>
+            <span className="truncate text-xs text-sidebar-foreground/60">
+              Beginner
+            </span>
+          </div>
+        </div>
       </SidebarFooter>
 
       <SidebarRail />

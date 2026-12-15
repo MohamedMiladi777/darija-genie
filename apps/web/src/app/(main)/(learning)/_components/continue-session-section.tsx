@@ -4,6 +4,7 @@ import { useState, useSyncExternalStore } from "react"
 import Image from "next/image"
 import Link from "next/link"
 
+import { Badge } from "@workspace/ui/components/badge"
 import { Button } from "@workspace/ui/components/button"
 import {
   Card,
@@ -13,6 +14,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@workspace/ui/components/card"
+import { Progress } from "@workspace/ui/components/progress"
 
 import { ArrowRightIcon, ClockIcon } from "@/components/icons"
 import {
@@ -174,9 +176,9 @@ function FeaturedSessionCard({
 
       <CardHeader className="min-w-0 gap-1 p-3 pb-0 sm:p-5 sm:pb-0">
         <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
-          <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[11px] leading-4 font-medium text-primary">
+          <Badge className="bg-primary/10 text-[11px] leading-4 text-primary">
             {session.badge}
-          </span>
+          </Badge>
           <span className="flex items-center gap-1 text-[11px] leading-4 text-muted-foreground">
             <ClockIcon aria-hidden="true" className="size-3 shrink-0" />
             {getSavedLabel(session.savedAt)}
@@ -199,19 +201,11 @@ function FeaturedSessionCard({
               <span>Quiz progress</span>
               <span>{session.progress}%</span>
             </div>
-            <div
-              role="progressbar"
+            <Progress
               aria-label={`${session.title} progress`}
-              aria-valuemin={0}
-              aria-valuemax={100}
-              aria-valuenow={session.progress}
-              className="h-1.5 overflow-hidden rounded-full bg-muted"
-            >
-              <div
-                className="h-full rounded-full bg-primary transition-[width] motion-reduce:transition-none"
-                style={{ width: `${session.progress}%` }}
-              />
-            </div>
+              value={session.progress}
+              className="**:data-[slot=progress-track]:h-1.5"
+            />
           </div>
         )}
       </CardContent>

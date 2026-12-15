@@ -93,7 +93,7 @@ test.describe("theme reveal", () => {
     await page.goto(themePath)
 
     await page.keyboard.press("Tab")
-    await page.keyboard.press("Tab")
+    await page.keyboard.press("ArrowRight")
     await expect(choice(page, "Dark")).toBeFocused()
     const box = (await choice(page, "Dark").boundingBox())!
     await page.keyboard.press("Space")

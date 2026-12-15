@@ -4,8 +4,12 @@ import { FormEvent, useCallback, useEffect, useRef, useState } from "react"
 import { preconnect } from "react-dom"
 import Image from "next/image"
 
+import { Alert, AlertDescription } from "@workspace/ui/components/alert"
+import { Avatar, AvatarFallback } from "@workspace/ui/components/avatar"
 import { Button } from "@workspace/ui/components/button"
 import { Card } from "@workspace/ui/components/card"
+import { Label } from "@workspace/ui/components/label"
+import { Textarea } from "@workspace/ui/components/textarea"
 import {
   clearLocalProfileAndRestaurantChat,
   loadRestaurantChatSnapshot,
@@ -13,7 +17,24 @@ import {
 } from "@/lib/local-retention"
 import { useStoredPreference } from "@/components/preference-selector"
 
-import { LoaderIcon, MicIcon, RefreshIcon, SendIcon } from "@/components/icons"
+import {
+  LoaderIcon,
+  MicIcon,
+  RefreshIcon,
+  SendIcon,
+  TranslateIcon,
+} from "@/components/icons"
+
+/** The round "S" beside the server's messages. */
+function ServerAvatar(): React.JSX.Element {
+  return (
+    <Avatar className="after:hidden">
+      <AvatarFallback className="bg-sidebar font-[family-name:var(--font-inter)] text-xs font-bold text-sidebar-foreground">
+        S
+      </AvatarFallback>
+    </Avatar>
+  )
+}
 
 type SlotState = Record<string, unknown>
 type HistoryEntry =
@@ -233,11 +254,7 @@ function MessageBubble({ message }: { message: Message }): React.JSX.Element {
     <article
       className={`flex items-end gap-2.5 ${assistant ? "" : "justify-end"}`}
     >
-      {assistant ? (
-        <div className="flex size-8 shrink-0 items-center justify-center rounded-full bg-sidebar pb-px font-[family-name:var(--font-inter)] text-xs font-bold text-sidebar-foreground">
-          S
-        </div>
-      ) : null}
+      {assistant ? <ServerAvatar /> : null}
       <div
         className={`max-w-[85%] min-w-0 font-[family-name:var(--font-inter)] sm:max-w-[75%] ${assistant ? "" : "text-right"}`}
       >
@@ -262,21 +279,16 @@ function MessageBubble({ message }: { message: Message }): React.JSX.Element {
         </div>
         {assistant ? (
           <div className="px-1 pt-2">
-            <button
+            <Button
               type="button"
+              variant="link"
               aria-expanded={showTranslation}
               onClick={() => setShowTranslation((visible) => !visible)}
-              className="flex items-center gap-1.5 font-[family-name:var(--font-inter)] text-xs font-medium text-link hover:underline"
+              className="h-auto gap-1.5 p-0 font-[family-name:var(--font-inter)] text-xs text-link underline-offset-2"
             >
-              <Image
-                src="/assets/genie-chat/translate.svg"
-                alt=""
-                width={14}
-                height={14}
-                className="size-3.5 dark:brightness-0 dark:invert"
-              />
+              <TranslateIcon aria-hidden="true" className="size-3.5" />
               {showTranslation ? "Hide translation" : "Translate"}
-            </button>
+            </Button>
             {showTranslation ? (
               <p
                 className="mt-2 rounded-xl border border-border bg-muted px-3 py-2 font-[family-name:var(--font-inter)] text-sm leading-6 text-foreground"
@@ -731,20 +743,18 @@ export default function GenieChatDialogue({
           ))}
           {loading && !streamingText ? (
             <div className="flex items-center gap-2.5 text-muted-foreground">
-              <span className="flex size-8 items-center justify-center rounded-full bg-sidebar text-sidebar-foreground">
-                S
-              </span>
+              <ServerAvatar />
               <span className="flex items-center gap-2 rounded-2xl border border-border bg-card px-4 py-3 text-xs">
                 <LoaderIcon className="size-4 animate-spin" /> Genie is thinking
               </span>
             </div>
           ) : null}
           {error ? (
-            <div
-              role="alert"
-              className="flex items-center justify-between gap-3 rounded-xl border border-danger-foreground/20 bg-danger px-3 py-2 text-xs text-danger-foreground"
+            <Alert
+              variant="danger"
+              className="flex items-center justify-between gap-3 rounded-xl px-3 py-2"
             >
-              <span>{error}</span>
+              <AlertDescription className="text-xs">{error}</AlertDescription>
               {history.length === 0 ? (
                 <Button
                   type="button"
@@ -756,7 +766,7 @@ export default function GenieChatDialogue({
                   <RefreshIcon className="size-3.5" /> Retry
                 </Button>
               ) : null}
-            </div>
+            </Alert>
           ) : null}
           <div ref={endRef} />
         </div>
@@ -767,10 +777,10 @@ export default function GenieChatDialogue({
           onSubmit={sendMessage}
           className="mx-auto flex w-full max-w-2xl items-end gap-2"
         >
-          <label htmlFor="geniechat-message" className="sr-only">
+          <Label htmlFor="geniechat-message" className="sr-only">
             Message GenieChat
-          </label>
-          <textarea
+          </Label>
+          <Textarea
             id="geniechat-message"
             value={input}
             onChange={(event) => setInput(event.target.value)}
@@ -783,7 +793,7 @@ export default function GenieChatDialogue({
             placeholder="Write your response..."
             rows={1}
             disabled={loading || history.length === 0}
-            className="max-h-32 min-h-12 flex-1 resize-none rounded-xl border border-input bg-background px-3 py-2.5 font-[family-name:var(--font-simplified-arabic)] text-base leading-7 text-foreground outline-none placeholder:text-muted-foreground focus:border-ring focus:ring-2 focus:ring-ring/20 disabled:cursor-not-allowed disabled:opacity-60"
+            className="max-h-32 min-h-12 flex-1 bg-background py-2.5 font-[family-name:var(--font-simplified-arabic)] leading-7 text-foreground disabled:opacity-60 md:text-base"
           />
           <Button
             type="button"
@@ -872,26 +882,26 @@ export default function GenieChatDialogue({
             </p>
           )}
           {recordingError ? (
-            <p
-              role="alert"
-              className="mt-1 font-[family-name:var(--font-inter)] text-xs text-danger-foreground"
-            >
-              {recordingError}
-            </p>
+            <Alert variant="danger" className="mt-2 rounded-xl px-3 py-2">
+              <AlertDescription className="font-[family-name:var(--font-inter)] text-xs">
+                {recordingError}
+              </AlertDescription>
+            </Alert>
           ) : null}
           {persistRestaurantChat && history.length > 0 ? (
             <div className="mt-2 flex justify-end">
-              <button
+              <Button
                 type="button"
+                variant="link"
                 onClick={() => {
                   clearLocalProfileAndRestaurantChat()
                   chatSessionIdRef.current = null
                   void initialize()
                 }}
-                className="font-[family-name:var(--font-inter)] text-xs text-muted-foreground underline decoration-dotted underline-offset-2 hover:text-foreground"
+                className="h-auto p-0 font-[family-name:var(--font-inter)] text-xs font-normal text-muted-foreground underline decoration-dotted underline-offset-2 hover:text-foreground"
               >
                 Clear local profile + chat
-              </button>
+              </Button>
             </div>
           ) : null}
         </div>
