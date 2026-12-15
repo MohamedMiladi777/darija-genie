@@ -12,8 +12,3 @@ export const choiceNames = ["Light", "Dark", "Match my device"] as const
 export function choice(page: Page, name: (typeof choiceNames)[number]) {
   return page.getByRole("main").getByRole("button", { name, exact: true })
 }
-
-/** The button that moves on to the font size screen. */
-export function continueButton(page: Page) {
-  return page.getByRole("main").getByRole("button", { name: "Continue" })
-}

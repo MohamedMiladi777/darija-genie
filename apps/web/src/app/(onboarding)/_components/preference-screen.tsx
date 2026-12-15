@@ -8,18 +8,17 @@ import {
 } from "@/components/preference-selector"
 import { Button } from "@workspace/ui/components/button"
 
-import { calligraphy, script } from "@/components/assets/artworks"
-import { ThemedArtwork } from "@/components/assets/themed-artwork"
+import { fontSizeArtwork } from "@/app/(onboarding)/_components/font-size-artwork"
+import { OnboardingArtwork } from "@/app/(onboarding)/_components/onboarding-artwork"
+import { scriptArtwork } from "@/app/(onboarding)/_components/script-artwork"
 
 import {
   ArrowRightIcon,
   CheckIcon,
-  LanguagesIcon,
   MessageIcon,
-  TextSizeIcon,
 } from "@/components/icons"
 
-type OnboardingPreferenceKind = "fontSize" | "script" | "interaction"
+type PreferenceKind = "fontSize" | "script" | "interaction"
 
 const configs = {
   fontSize: {
@@ -30,7 +29,7 @@ const configs = {
     fallback: "medium",
     multiple: false,
     // A picture instead of the round icon (Figma: Font size screen, B).
-    artwork: calligraphy,
+    artwork: fontSizeArtwork,
     options: [
       {
         value: "small",
@@ -60,7 +59,7 @@ const configs = {
     fallback: "latin",
     multiple: false,
     // A picture instead of the round icon (Figma: Script screen, B).
-    artwork: script,
+    artwork: scriptArtwork,
     options: [
       {
         value: "latin",
@@ -100,11 +99,11 @@ const configs = {
   },
 } as const
 
-export default function OnboardingPreference({
+export default function PreferenceScreen({
   kind,
   nextHref,
 }: {
-  kind: OnboardingPreferenceKind
+  kind: PreferenceKind
   nextHref: string
 }): React.JSX.Element {
   const router = useRouter()
@@ -128,13 +127,6 @@ export default function OnboardingPreference({
     }
   }
 
-  const Illustration =
-    kind === "fontSize"
-      ? TextSizeIcon
-      : kind === "script"
-        ? LanguagesIcon
-        : MessageIcon
-
   return (
     <main className="flex min-h-svh items-center justify-center bg-background px-6 py-10 text-foreground">
       <div className="flex w-full max-w-4xl flex-col items-center gap-10 lg:flex-row lg:justify-center lg:gap-16">
@@ -145,13 +137,14 @@ export default function OnboardingPreference({
           //   the choices below still fit.
           // - Beside the choices (lg, 1024px and up): 70%, up to 560px.
           // The width follows from the picture's shape.
-          <ThemedArtwork
+          <OnboardingArtwork
             artwork={config.artwork}
             className="h-[clamp(8rem,30dvh,18.75rem)] w-auto lg:h-[clamp(16rem,70dvh,35rem)]"
           />
         ) : (
+          // The interaction screen has no picture yet, so it keeps its icon.
           <div className="flex size-44 shrink-0 items-center justify-center rounded-full bg-info text-primary shadow-sm md:size-52">
-            <Illustration
+            <MessageIcon
               aria-hidden="true"
               className="size-20 md:size-24"
               strokeWidth={1.4}

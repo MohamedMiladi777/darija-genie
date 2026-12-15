@@ -1,20 +1,19 @@
-import { readFileSync, statSync } from "node:fs"
+// Checks the SVG files in public/assets/images/ as text, without a browser, so
+// a broken colour name or a leftover background fails here in milliseconds.
+
+import { readdirSync, readFileSync, statSync } from "node:fs"
 import path from "node:path"
 import { describe, expect, it } from "vitest"
 
-import { artworks } from "@/components/assets/artworks"
+import { fontSizeArtwork } from "@/app/(onboarding)/_components/font-size-artwork"
+import { scriptArtwork } from "@/app/(onboarding)/_components/script-artwork"
 
-/**
- * The artwork files themselves (public/assets/images/*.svg). Their paths take
- * their colours from CSS custom properties, so one file serves light and dark
- * mode. These checks read each file and the stylesheet as text, so a broken
- * colour name or a forgotten background fails here, in milliseconds, rather
- * than as a wrong-looking screen.
- */
+// Add each new picture here. The first test fails if one is forgotten.
+const artworks = [fontSizeArtwork, scriptArtwork]
 
-// This file lives in src/components/assets/__tests__/, so the app is four
-// folders up.
-const appFolder = path.resolve(__dirname, "../../../..")
+// This file lives in src/app/(onboarding)/_components/__tests__/, so the app
+// is five folders up.
+const appFolder = path.resolve(__dirname, "../../../../..")
 const css = readFileSync(
   path.join(appFolder, "../../packages/ui/src/styles/globals.css"),
   "utf8"
@@ -33,6 +32,14 @@ function declaredIn(selector: string): Map<string, string> {
 }
 const lightValues = declaredIn(":root,\n.light")
 const darkValues = declaredIn(".dark")
+
+it("checks every artwork file in the images folder", () => {
+  const files = readdirSync(path.join(appFolder, "public/assets/images"))
+    .filter((file) => file.endsWith("-artwork.svg"))
+    .map((file) => `/assets/images/${file}`)
+
+  expect(artworks.map((artwork) => artwork.src).sort()).toEqual(files.sort())
+})
 
 // describe.each runs the same checks once per artwork, named after it.
 describe.each(artworks)("$name artwork file", (artwork) => {

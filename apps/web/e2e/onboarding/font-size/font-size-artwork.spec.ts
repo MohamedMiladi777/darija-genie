@@ -1,11 +1,12 @@
 import { expect, test } from "../../fixtures"
-import { artworkOn, testArtworkBehaviour } from "../../helpers/artwork"
-import { fontSizeArtwork } from "./screen"
+import { testArtworkBehaviour } from "../shared/onboarding-artwork-behaviour-tests"
+import { artworkOn } from "../shared/onboarding-artwork-helpers"
+import { fontSizeArtwork } from "./font-size-page"
 
 // The calligraphy artwork on the font size screen: one SVG file, drawn in
 // the page's colours, so light and dark mode recolour it without a second
 // picture (Figma: Font size screen, proposal B). The checks themselves are
-// shared with every artwork screen, in helpers/artwork.ts.
+// shared with every artwork screen, in shared/onboarding-artwork-behaviour-tests.ts.
 
 test.describe("font size artwork", () => {
   testArtworkBehaviour(fontSizeArtwork)

@@ -81,7 +81,7 @@ const webkitServer = {
 // visitor first meets the app, including the theme reveal. The whole suite
 // in a second browser would double the run time.
 // Only `.spec.ts` files: a `testMatch` replaces Playwright's default pattern,
-// so without the ending it would also load helpers like `screen.ts` as tests.
+// so without the ending it would also load helpers like `theme-page.ts` as tests.
 const webkitTests = /onboarding\/.*\.spec\.ts$/
 
 export default defineConfig({

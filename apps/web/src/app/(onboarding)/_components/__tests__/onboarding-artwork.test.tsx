@@ -1,7 +1,10 @@
 import { render } from "@testing-library/react"
 import { describe, expect, it } from "vitest"
 
-import { ThemedArtwork, type Artwork } from "@/components/assets/themed-artwork"
+import {
+  OnboardingArtwork,
+  type Artwork,
+} from "@/app/(onboarding)/_components/onboarding-artwork"
 
 // A made-up artwork, so these tests cover the component rather than one file.
 const example: Artwork = {
@@ -12,12 +15,12 @@ const example: Artwork = {
 
 function renderArtwork(className?: string) {
   const { container } = render(
-    <ThemedArtwork artwork={example} className={className} />
+    <OnboardingArtwork artwork={example} className={className} />
   )
   return container.querySelector("svg")!
 }
 
-describe("ThemedArtwork", () => {
+describe("OnboardingArtwork", () => {
   it("draws the artwork file's #artwork group with <use>", () => {
     const use = renderArtwork().querySelector("use")
 

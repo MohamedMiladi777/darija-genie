@@ -1,5 +1,5 @@
-import OnboardingPreference from "@/app/(onboarding)/_components/onboarding-preference"
+import PreferenceScreen from "@/app/(onboarding)/_components/preference-screen"
 
 export default function FontSizeOnboardingPage(): React.JSX.Element {
-  return <OnboardingPreference kind="fontSize" nextHref="/onboarding/script" />
+  return <PreferenceScreen kind="fontSize" nextHref="/onboarding/script" />
 }

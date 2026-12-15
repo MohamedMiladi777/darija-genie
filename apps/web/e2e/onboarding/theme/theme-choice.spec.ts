@@ -1,6 +1,7 @@
 import { expect, test } from "../../fixtures"
 import { themes } from "../../helpers/theme"
-import { choice, choiceNames, continueButton, themePath } from "./screen"
+import { continueButton } from "../shared/onboarding-controls"
+import { choice, choiceNames, themePath } from "./theme-page"
 
 // Choosing a theme: it applies at once, is remembered, reaches Settings, and
 // Continue moves on.
@@ -75,6 +76,9 @@ test.describe("theme screen", () => {
         await choice(page, startingName).click()
 
         await choice(page, name).click()
+        // The corner sweep applies and saves the theme just after the click,
+        // so wait for it. Leaving sooner would lose the choice.
+        await expect(choice(page, name)).toHaveAttribute("aria-pressed", "true")
         await page.goto("/settings/theme")
 
         await expect(

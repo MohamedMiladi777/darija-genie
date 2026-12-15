@@ -1,10 +1,11 @@
 import { expect, test } from "../../fixtures"
-import { artworkOn, testArtworkBehaviour } from "../../helpers/artwork"
-import { scriptArtwork } from "./screen"
+import { testArtworkBehaviour } from "../shared/onboarding-artwork-behaviour-tests"
+import { artworkOn } from "../shared/onboarding-artwork-helpers"
+import { scriptArtwork } from "./script-page"
 
 // The "S" artwork on the script screen: one SVG file whose ink follows the
 // heading colour, so light and dark mode recolour it. The checks are shared
-// with every artwork screen, in helpers/artwork.ts.
+// with every artwork screen, in shared/onboarding-artwork-behaviour-tests.ts.
 
 test.describe("script artwork", () => {
   testArtworkBehaviour(scriptArtwork)

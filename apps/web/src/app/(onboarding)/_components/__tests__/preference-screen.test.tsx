@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from "vitest"
-import { render, screen, act } from "@testing-library/react"
+import { render, screen } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 
 const mockPush = vi.fn()
@@ -27,46 +27,40 @@ vi.mock("@workspace/ui/components/button", () => ({
 vi.mock("@/components/icons", () => ({
   ArrowRightIcon: (props: any) => <span data-testid="arrow-icon" {...props} />,
   CheckIcon: (props: any) => <span data-testid="check-icon" {...props} />,
-  LanguagesIcon: (props: any) => (
-    <span data-testid="languages-icon" {...props} />
-  ),
   MessageIcon: (props: any) => <span data-testid="message-icon" {...props} />,
-  TextSizeIcon: (props: any) => (
-    <span data-testid="text-size-icon" {...props} />
-  ),
 }))
 
-import OnboardingPreference from "@/app/(onboarding)/_components/onboarding-preference"
+import PreferenceScreen from "@/app/(onboarding)/_components/preference-screen"
 
 beforeEach(() => {
   vi.clearAllMocks()
   localStorage.clear()
 })
 
-describe('OnboardingPreference kind="fontSize"', () => {
+describe('PreferenceScreen kind="fontSize"', () => {
   it("renders the heading", () => {
-    render(<OnboardingPreference kind="fontSize" nextHref="/onboarding/5" />)
+    render(<PreferenceScreen kind="fontSize" nextHref="/onboarding/script" />)
     expect(
       screen.getByRole("heading", { name: /choose your font size/i })
     ).toBeInTheDocument()
   })
 
   it("shows all 3 options", () => {
-    render(<OnboardingPreference kind="fontSize" nextHref="/onboarding/5" />)
+    render(<PreferenceScreen kind="fontSize" nextHref="/onboarding/script" />)
     expect(screen.getByText("Small")).toBeInTheDocument()
     expect(screen.getByText("Medium")).toBeInTheDocument()
     expect(screen.getByText("Large")).toBeInTheDocument()
   })
 
   it("selects Medium by default", () => {
-    render(<OnboardingPreference kind="fontSize" nextHref="/onboarding/5" />)
+    render(<PreferenceScreen kind="fontSize" nextHref="/onboarding/script" />)
     const mediumButton = screen.getByRole("button", { name: /medium/i })
     expect(mediumButton).toHaveAttribute("aria-pressed", "true")
   })
 
   it("selects Large on click and stores to localStorage", async () => {
     const user = userEvent.setup()
-    render(<OnboardingPreference kind="fontSize" nextHref="/onboarding/5" />)
+    render(<PreferenceScreen kind="fontSize" nextHref="/onboarding/script" />)
 
     await user.click(screen.getByRole("button", { name: /large/i }))
 
@@ -81,18 +75,48 @@ describe('OnboardingPreference kind="fontSize"', () => {
 
   it("navigates to nextHref on Continue", async () => {
     const user = userEvent.setup()
-    render(<OnboardingPreference kind="fontSize" nextHref="/onboarding/5" />)
+    render(<PreferenceScreen kind="fontSize" nextHref="/onboarding/script" />)
 
     await user.click(screen.getByRole("button", { name: /continue/i }))
 
-    expect(mockPush).toHaveBeenCalledWith("/onboarding/5")
+    expect(mockPush).toHaveBeenCalledWith("/onboarding/script")
   })
 })
 
-describe('OnboardingPreference kind="interaction"', () => {
+describe('PreferenceScreen kind="script"', () => {
+  it("selects Latin by default", () => {
+    render(<PreferenceScreen kind="script" nextHref="/onboarding/interaction" />)
+
+    expect(screen.getByRole("button", { name: /latin/i })).toHaveAttribute(
+      "aria-pressed",
+      "true"
+    )
+  })
+
+  it("selects Arabic on click and stores to localStorage", async () => {
+    const user = userEvent.setup()
+    render(<PreferenceScreen kind="script" nextHref="/onboarding/interaction" />)
+
+    await user.click(screen.getByRole("button", { name: /arabic/i }))
+
+    expect(screen.getByRole("button", { name: /arabic/i })).toHaveAttribute(
+      "aria-pressed",
+      "true"
+    )
+    // Only one script at a time, so Latin is switched off.
+    expect(screen.getByRole("button", { name: /latin/i })).toHaveAttribute(
+      "aria-pressed",
+      "false"
+    )
+    // Other screens read the choice under this key.
+    expect(localStorage.getItem("darija-genie:text-script")).toBe("arabic")
+  })
+})
+
+describe('PreferenceScreen kind="interaction"', () => {
   it("renders the heading", () => {
     render(
-      <OnboardingPreference kind="interaction" nextHref="/onboarding/6" />
+      <PreferenceScreen kind="interaction" nextHref="/onboarding/ready" />
     )
     expect(
       screen.getByRole("heading", { name: /choose your interaction mode/i })
@@ -101,7 +125,7 @@ describe('OnboardingPreference kind="interaction"', () => {
 
   it("shows Text and Audio options", () => {
     render(
-      <OnboardingPreference kind="interaction" nextHref="/onboarding/6" />
+      <PreferenceScreen kind="interaction" nextHref="/onboarding/ready" />
     )
     expect(screen.getByText("Text")).toBeInTheDocument()
     expect(screen.getByText("Audio")).toBeInTheDocument()
@@ -109,7 +133,7 @@ describe('OnboardingPreference kind="interaction"', () => {
 
   it("selects Text by default", () => {
     render(
-      <OnboardingPreference kind="interaction" nextHref="/onboarding/6" />
+      <PreferenceScreen kind="interaction" nextHref="/onboarding/ready" />
     )
     const textButton = screen.getByRole("button", { name: /text/i })
     expect(textButton).toHaveAttribute("aria-pressed", "true")
@@ -118,7 +142,7 @@ describe('OnboardingPreference kind="interaction"', () => {
   it("adds Audio when clicked so both are selected", async () => {
     const user = userEvent.setup()
     render(
-      <OnboardingPreference kind="interaction" nextHref="/onboarding/6" />
+      <PreferenceScreen kind="interaction" nextHref="/onboarding/ready" />
     )
 
     await user.click(screen.getByRole("button", { name: /audio/i }))
@@ -137,7 +161,7 @@ describe('OnboardingPreference kind="interaction"', () => {
   it("prevents deselecting the last option", async () => {
     const user = userEvent.setup()
     render(
-      <OnboardingPreference kind="interaction" nextHref="/onboarding/6" />
+      <PreferenceScreen kind="interaction" nextHref="/onboarding/ready" />
     )
 
     // Text is the only selected option — clicking it should not deselect

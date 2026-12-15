@@ -5,7 +5,7 @@ import {
   recordThemeReveal,
   removeViewTransitions,
 } from "../../helpers/theme-reveal"
-import { choice, themePath } from "./screen"
+import { choice, themePath } from "./theme-page"
 
 // The new theme spreads out in a circle from the screen corner nearest to
 // where the visitor pressed, using the browser's View Transitions API. These

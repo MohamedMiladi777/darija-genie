@@ -2,7 +2,7 @@ import { expect, test } from "../../fixtures"
 import { fillContrastWithSurface } from "../../helpers/contrast"
 import { screenSizes } from "../../helpers/screen-sizes"
 import { saveTheme, themes } from "../../helpers/theme"
-import { welcomePath } from "./screen"
+import { welcomePath } from "./welcome-page"
 
 // The welcome screen's layout in both themes and at common screen sizes.
 test.describe("welcome screen layout", () => {

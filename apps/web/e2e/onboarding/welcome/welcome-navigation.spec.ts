@@ -1,5 +1,5 @@
 import { expect, test } from "../../fixtures"
-import { welcomePath } from "./screen"
+import { welcomePath } from "./welcome-page"
 
 // The welcome screen's content and how visitors move on from it.
 test.describe("welcome screen", () => {

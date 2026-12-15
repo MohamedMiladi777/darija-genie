@@ -1,6 +1,7 @@
 import { expect, test } from "../../fixtures"
 import { saveTheme, themes } from "../../helpers/theme"
-import { choice, choiceNames, continueButton, themePath } from "./screen"
+import { continueButton } from "../shared/onboarding-controls"
+import { choice, choiceNames, themePath } from "./theme-page"
 
 // The theme screen's layout: every button fits and is easy to tap at every
 // size, and only the colours change between themes.
