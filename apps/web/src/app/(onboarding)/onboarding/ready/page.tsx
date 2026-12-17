@@ -1,14 +1,20 @@
-import AtayMark from "@/app/(onboarding)/_components/atay"
 import { buttonVariants } from "@workspace/ui/components/button"
 import Link from "next/link"
 
 import { ArrowRightIcon } from "@/components/icons"
+import { OnboardingArtwork } from "@/app/(onboarding)/_components/onboarding-artwork"
 import { OnboardingShell } from "@/app/(onboarding)/_components/onboarding-shell"
+import { readyArtwork } from "@/app/(onboarding)/_components/ready-artwork"
 
 export default function OnboardingCompletePage(): React.JSX.Element {
   return (
     <OnboardingShell>
-      <AtayMark />
+      {/* The width follows the screen's height (44dvh, 256–448px), so the
+          words below still fit. The height follows from the picture's shape. */}
+      <OnboardingArtwork
+        artwork={readyArtwork}
+        className="h-auto w-[clamp(16rem,44dvh,28rem)] max-w-full"
+      />
       <div className="flex max-w-96 flex-col gap-5 md:flex-row">
         <div className="space-y-3">
           <h1 className="text-center text-2xl font-medium tracking-wide text-foreground md:text-left">

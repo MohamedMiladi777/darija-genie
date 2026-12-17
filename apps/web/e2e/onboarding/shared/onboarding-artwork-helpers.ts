@@ -6,8 +6,7 @@ import type { Theme } from "../../helpers/theme"
 
 // How tests describe and measure a picture drawn with `OnboardingArtwork`
 // (src/app/(onboarding)/_components/onboarding-artwork.tsx). The tests
-// themselves are in onboarding-artwork-behaviour-tests.ts and
-// onboarding-artwork-layout-tests.ts.
+// themselves are in the onboarding-*-tests.ts files beside this one.
 
 /** An artwork as it appears on one screen. */
 export type ScreenArtwork = {
@@ -17,6 +16,23 @@ export type ScreenArtwork = {
   name: string
   /** The SVG file in public/, such as "/assets/images/script-artwork.svg". */
   file: string
+  /** Everything to press, the way a screen reader finds it. */
+  controls: (page: Page) => Locator[]
+  /**
+   * A choice to press when checking the screen still works. Left out on
+   * screens that ask nothing.
+   */
+  choose?: (page: Page) => Locator
+  /** The button or link that moves on, such as Continue. */
+  next: (page: Page) => Locator
+  /** Where `next` leads. */
+  nextPath: RegExp
+  /** Sizes where `next` was already off-screen before the artwork (#8). */
+  knownMisfits: readonly string[]
+}
+
+/** An artwork whose colours come from the palette, so each theme recolours it. */
+export type RecolouredArtwork = ScreenArtwork & {
   /** The custom properties its paths are filled with, without `--`. */
   colours: readonly string[]
   /**
@@ -31,14 +47,15 @@ export type ScreenArtwork = {
     shapes?: readonly string[]
     background?: readonly string[]
   }
-  /** The screen's choices and Continue, the way a screen reader finds them. */
-  controls: (page: Page) => Locator[]
-  /** A choice to press when checking the screen still works. */
-  choose: (page: Page) => Locator
-  /** Where Continue leads. */
-  nextPath: RegExp
-  /** Sizes where Continue was already off-screen before the artwork (#8). */
-  knownMisfits: readonly string[]
+}
+
+/** A painting, which keeps its own colours in both themes. */
+export type PaintingArtwork = ScreenArtwork & {
+  /**
+   * A few of the painting's solid colours, named after what they paint, as
+   * `#rrggbb`. They must look the same on the light and the dark page.
+   */
+  paints: Record<string, string>
 }
 
 /** The artwork on the page, found by its `data-artwork` name. */

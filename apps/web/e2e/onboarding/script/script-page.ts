@@ -1,4 +1,4 @@
-import type { ScreenArtwork } from "../shared/onboarding-artwork-helpers"
+import type { RecolouredArtwork } from "../shared/onboarding-artwork-helpers"
 import { continueButton, option } from "../shared/onboarding-controls"
 
 // The script screen (/onboarding/script): what its tests share. Visitors
@@ -13,7 +13,7 @@ const optionNames = ["Latin", "Arabic"] as const
  * The script artwork: a Latin "S" built from Arabic calligraphy, in a single
  * ink that matches the heading (Figma: Script screen, version B).
  */
-export const scriptArtwork: ScreenArtwork = {
+export const scriptArtwork: RecolouredArtwork = {
   path: scriptPath,
   name: "script",
   file: "/assets/images/script-artwork.svg",
@@ -28,6 +28,7 @@ export const scriptArtwork: ScreenArtwork = {
     continueButton(page),
   ],
   choose: (page) => option(page, "Arabic"),
+  next: continueButton,
   nextPath: /\/onboarding\/interaction$/,
   // Measured on the screen before the artwork existed.
   knownMisfits: ["320x568", "844x390"],

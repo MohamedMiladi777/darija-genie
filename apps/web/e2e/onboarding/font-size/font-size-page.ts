@@ -1,4 +1,4 @@
-import type { ScreenArtwork } from "../shared/onboarding-artwork-helpers"
+import type { RecolouredArtwork } from "../shared/onboarding-artwork-helpers"
 import { continueButton, option } from "../shared/onboarding-controls"
 
 // The font size screen (/onboarding/font-size): what its tests share.
@@ -13,7 +13,7 @@ const optionNames = ["Small", "Medium", "Large"] as const
  * The calligraphy artwork: a red letter م (meem) before a mandala and a
  * column of smaller calligraphy, in six colours that change with the theme.
  */
-export const fontSizeArtwork: ScreenArtwork = {
+export const fontSizeArtwork: RecolouredArtwork = {
   path: fontSizePath,
   name: "font-size",
   file: "/assets/images/font-size-artwork.svg",
@@ -38,6 +38,7 @@ export const fontSizeArtwork: ScreenArtwork = {
     continueButton(page),
   ],
   choose: (page) => option(page, "Large"),
+  next: continueButton,
   nextPath: /\/onboarding\/script$/,
   // Measured on the screen before the artwork existed.
   knownMisfits: ["320x568", "844x390"],

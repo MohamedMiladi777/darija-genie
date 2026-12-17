@@ -1,7 +1,8 @@
 import { cn } from "@workspace/ui/lib/utils"
 
 /**
- * An SVG picture whose colours come from the page's palette.
+ * An SVG picture: calligraphy coloured by the page's palette, or a painting
+ * that keeps its own colours.
  * - `name`: what tests and styles call it (`data-artwork`).
  * - `src`: the file in `public/`, which holds the drawing in `<g id="artwork">`.
  * - `viewBox`: the file's own viewBox, so the page draws it at the same
@@ -14,7 +15,7 @@ export type Artwork = {
 }
 
 /**
- * Draws an artwork file in the page's colours. `<use>` lets the file's paths
+ * Draws an artwork file on the page. `<use>` lets the file's paths
  * read CSS variables such as `--foreground`, so one file works in light and
  * dark mode. An `<img>` can't see the page's CSS.
  */

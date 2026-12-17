@@ -4,7 +4,6 @@ import { expect, test } from "../../fixtures"
 import { screenSizes } from "../../helpers/screen-sizes"
 import { saveTheme, themes } from "../../helpers/theme"
 import { artworkOn, type ScreenArtwork } from "./onboarding-artwork-helpers"
-import { continueButton } from "./onboarding-controls"
 
 /**
  * Where an artwork sits, at every screen size in both themes. Each screen's
@@ -44,7 +43,7 @@ export function testArtworkLayout(screen: ScreenArtwork): void {
             expect(art.y + art.height).toBeLessThanOrEqual(heading.y)
           }
 
-          // It never overlaps a choice or Continue.
+          // It never overlaps anything to press.
           for (const control of screen.controls(page)) {
             const box = (await control.boundingBox())!
             const overlaps =
@@ -62,15 +61,15 @@ export function testArtworkLayout(screen: ScreenArtwork): void {
           expect(overflow).toBeLessThanOrEqual(0)
         })
 
-        test("Continue fits the screen", async ({ page }) => {
+        test("the button that moves on fits the screen", async ({ page }) => {
           test.fail(
             screen.knownMisfits.includes(size),
-            "Continue was already off-screen here before the artwork (#8)"
+            "The button was already off-screen here before the artwork (#8)"
           )
           await page.goto(screen.path)
           await page.evaluate(() => document.fonts.ready)
 
-          await expect(continueButton(page)).toBeInViewport({ ratio: 1 })
+          await expect(screen.next(page)).toBeInViewport({ ratio: 1 })
         })
       })
     }
@@ -93,7 +92,7 @@ export function testArtworkLayout(screen: ScreenArtwork): void {
           await page.evaluate(() => document.fonts.ready)
           layouts.push({
             artwork: await artwork(page).boundingBox(),
-            continue: await continueButton(page).boundingBox(),
+            next: await screen.next(page).boundingBox(),
           })
         }
 

@@ -1,11 +1,18 @@
 # Tracing artwork
 
-Turns a picture into an SVG that follows the app's light and dark colours.
-Used for `public/assets/images/font-size-artwork.svg` and
-`script-artwork.svg`.
+Turns a picture into an SVG for the onboarding screens. The results are in
+`public/assets/images/`, and there are two kinds:
+
+- **Recoloured:** `font-size-artwork.svg` and `script-artwork.svg` follow the
+  app's light and dark colours.
+- **Paintings:** `interaction-artwork.svg` and `ready-artwork.svg` keep their
+  own colours in both themes.
 
 Needs Python 3 and [ImageMagick 7](https://imagemagick.org) (`magick`). SVGO
-runs through `pnpm dlx`, so it isn't a dependency of the app.
+runs through `pnpm dlx`, so it isn't a dependency of the app. The paintings
+also need [Pillow](https://python-pillow.github.io).
+
+## Steps for recoloured artwork
 
 1. **Reduce the colours** with ImageMagick. The median filter removes paper
    and canvas texture first.
@@ -14,8 +21,18 @@ runs through `pnpm dlx`, so it isn't a dependency of the app.
 3. **SVGO** shrinks the file (`svgo.config.mjs`).
 4. **`finish.py`** swaps each colour for a CSS variable and crops the picture.
 
-The source pictures, `script.jpeg` and `font-size.jpeg`, are not in the
-repository. The commands below expect them in the repository root. Run them
+## Steps for paintings
+
+1. **`trace-painting.py`** cuts out the paper, picks the colours and draws
+   their outlines. Settings for each painting are at the top of the file.
+2. **SVGO** shrinks the file. `--precision 0` rounds to whole numbers, which is
+   fine because the picture is traced at twice its size.
+3. **`finish.py --keep-colours`** crops the picture.
+
+## Source pictures
+
+`script.jpeg`, `font-size.jpeg`, `interaction.jpeg` and `Atay.jpeg` are not in
+the repository. The commands below expect them in the repository root. Run them
 from `apps/web`.
 
 ## Script screen
@@ -49,4 +66,24 @@ python3 $T/finish.py $W/small.svg public/assets/images/font-size-artwork.svg \
   --colour "#a8140c=art-letter-highlight,#a8140c" \
   --colour "#6e0605=art-letter,#6e0605" \
   --colour "#3a0102=art-letter-shadow,#3a0102"
+```
+
+## Interaction screen
+
+```sh
+T=scripts/trace-artwork; W=$(mktemp -d)
+python3 $T/trace-painting.py interaction ../../interaction.jpeg $W/traced.svg
+pnpm dlx svgo@4.1.0 --config $T/svgo.config.mjs --precision 0 $W/traced.svg -o $W/small.svg
+python3 $T/finish.py $W/small.svg public/assets/images/interaction-artwork.svg \
+  --view-box "50 450 1320 1330" --keep-colours
+```
+
+## Ready screen
+
+```sh
+T=scripts/trace-artwork; W=$(mktemp -d)
+python3 $T/trace-painting.py ready ../../Atay.jpeg $W/traced.svg
+pnpm dlx svgo@4.1.0 --config $T/svgo.config.mjs --precision 0 $W/traced.svg -o $W/small.svg
+python3 $T/finish.py $W/small.svg public/assets/images/ready-artwork.svg \
+  --view-box "0 0 1472 1824" --keep-colours
 ```

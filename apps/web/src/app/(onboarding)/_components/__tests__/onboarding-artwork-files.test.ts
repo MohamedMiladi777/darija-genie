@@ -6,10 +6,17 @@ import path from "node:path"
 import { describe, expect, it } from "vitest"
 
 import { fontSizeArtwork } from "@/app/(onboarding)/_components/font-size-artwork"
+import { interactionArtwork } from "@/app/(onboarding)/_components/interaction-artwork"
+import { readyArtwork } from "@/app/(onboarding)/_components/ready-artwork"
 import { scriptArtwork } from "@/app/(onboarding)/_components/script-artwork"
 
-// Add each new picture here. The first test fails if one is forgotten.
-const artworks = [fontSizeArtwork, scriptArtwork]
+// Add each new picture to one of these. The first test fails if one is
+// forgotten.
+// Drawn in the palette's colours, so each theme recolours them.
+const recolouredArtworks = [fontSizeArtwork, scriptArtwork]
+// Full-colour paintings, which keep their own colours in both themes.
+const paintings = [interactionArtwork, readyArtwork]
+const artworks = [...recolouredArtworks, ...paintings]
 
 // This file lives in src/app/(onboarding)/_components/__tests__/, so the app
 // is five folders up.
@@ -18,6 +25,21 @@ const css = readFileSync(
   path.join(appFolder, "../../packages/ui/src/styles/globals.css"),
   "utf8"
 )
+
+/** An artwork's file, as text. */
+function readArtwork(src: string): string {
+  return readFileSync(path.join(appFolder, "public", src), "utf8")
+}
+
+/** Every `<path …>` tag in a file. */
+function pathsIn(svg: string): string[] {
+  return [...svg.matchAll(/<path\b[^>]*>/g)].map(([tag]) => tag)
+}
+
+/** An artwork file's size in kilobytes. */
+function kilobytes(src: string): number {
+  return statSync(path.join(appFolder, "public", src)).size / 1024
+}
 
 /** The custom properties a CSS rule block declares, by name. */
 function declaredIn(selector: string): Map<string, string> {
@@ -43,15 +65,7 @@ it("checks every artwork file in the images folder", () => {
 
 // describe.each runs the same checks once per artwork, named after it.
 describe.each(artworks)("$name artwork file", (artwork) => {
-  const svgPath = path.join(appFolder, "public", artwork.src)
-  const svg = readFileSync(svgPath, "utf8")
-
-  // Every path's colour, as written: style="fill:var(--name,#fallback)".
-  const paths = [...svg.matchAll(/<path\b[^>]*>/g)].map(([tag]) => tag)
-  const fills = paths.map((tag) => {
-    const match = /style="fill:var\(--([\w-]+),(#[0-9a-f]{6})\)"/i.exec(tag)
-    return match ? { name: match[1]!, fallback: match[2]!.toLowerCase() } : null
-  })
+  const svg = readArtwork(artwork.src)
 
   it("has a group with id=artwork for <use> to draw", () => {
     expect(svg).toMatch(/<g id="artwork">/)
@@ -72,8 +86,20 @@ describe.each(artworks)("$name artwork file", (artwork) => {
     expect(svg).not.toMatch(/d="M0 0h\d+v\d+H0z"/)
   })
 
+  it("draws something", () => {
+    expect(pathsIn(svg).length).toBeGreaterThan(0)
+  })
+})
+
+describe.each(recolouredArtworks)("$name recoloured artwork", (artwork) => {
+  // Every path's colour, as written: style="fill:var(--name,#fallback)".
+  const paths = pathsIn(readArtwork(artwork.src))
+  const fills = paths.map((tag) => {
+    const match = /style="fill:var\(--([\w-]+),(#[0-9a-f]{6})\)"/i.exec(tag)
+    return match ? { name: match[1]!, fallback: match[2]!.toLowerCase() } : null
+  })
+
   it("colours every path with a custom property", () => {
-    expect(paths.length).toBeGreaterThan(0)
     expect(fills.every(Boolean)).toBe(true)
     // No colour written as a plain attribute, which can't follow the theme.
     expect(paths.some((tag) => /\sfill="/.test(tag))).toBe(false)
@@ -97,6 +123,26 @@ describe.each(artworks)("$name artwork file", (artwork) => {
   })
 
   it("stays under 150 KB", () => {
-    expect(statSync(svgPath).size).toBeLessThan(150 * 1024)
+    expect(kilobytes(artwork.src)).toBeLessThan(150)
+  })
+})
+
+describe.each(paintings)("$name painting", (painting) => {
+  const paths = pathsIn(readArtwork(painting.src))
+
+  it("paints every path in a solid colour of its own", () => {
+    for (const tag of paths) {
+      expect.soft(tag).toMatch(/ fill="#(?:[0-9a-f]{3}|[0-9a-f]{6})"/)
+    }
+  })
+
+  it("has no see-through paint, which the dark page would show through", () => {
+    expect(paths.filter((tag) => /opacity/.test(tag))).toEqual([])
+  })
+
+  it("stays under 800 KB", () => {
+    // Paintings need far more shapes than flat artwork. Browsers download
+    // them compressed, at about a third of this.
+    expect(kilobytes(painting.src)).toBeLessThan(800)
   })
 })

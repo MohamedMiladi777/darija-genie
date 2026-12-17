@@ -166,3 +166,20 @@ describe('PreferenceScreen kind="interaction"', () => {
     ).toHaveAttribute("aria-pressed", "true")
   })
 })
+
+describe("PreferenceScreen pictures", () => {
+  it.each([
+    ["fontSize", "font-size"],
+    ["script", "script"],
+    ["interaction", "interaction"],
+  ] as const)("shows the %s screen its own picture", (kind, artwork) => {
+    const { container } = render(
+      <PreferenceScreen kind={kind} nextHref="/onboarding/ready" />
+    )
+    const pictures = [...container.querySelectorAll("[data-artwork]")]
+
+    expect(pictures.map((svg) => svg.getAttribute("data-artwork"))).toEqual([
+      artwork,
+    ])
+  })
+})

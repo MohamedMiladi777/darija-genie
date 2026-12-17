@@ -11,8 +11,10 @@ import {
   ToggleGroup,
   ToggleGroupItem,
 } from "@workspace/ui/components/toggle-group"
+import { cn } from "@workspace/ui/lib/utils"
 
 import { fontSizeArtwork } from "@/app/(onboarding)/_components/font-size-artwork"
+import { interactionArtwork } from "@/app/(onboarding)/_components/interaction-artwork"
 import { OnboardingArtwork } from "@/app/(onboarding)/_components/onboarding-artwork"
 import { scriptArtwork } from "@/app/(onboarding)/_components/script-artwork"
 
@@ -25,6 +27,10 @@ import {
 
 type PreferenceKind = "fontSize" | "script" | "interaction"
 
+// The calligraphy pictures are tall and narrow, so they can be 560px high
+// beside the choices.
+const tallArtworkHeight = "lg:h-[clamp(16rem,70dvh,35rem)]"
+
 const configs = {
   fontSize: {
     heading: "Choose your font size",
@@ -35,6 +41,7 @@ const configs = {
     multiple: false,
     // A picture instead of the round icon (Figma: Font size screen, B).
     artwork: fontSizeArtwork,
+    artworkHeight: tallArtworkHeight,
     options: [
       {
         value: "small",
@@ -65,6 +72,7 @@ const configs = {
     multiple: false,
     // A picture instead of the round icon (Figma: Script screen, B).
     artwork: scriptArtwork,
+    artworkHeight: tallArtworkHeight,
     options: [
       {
         value: "latin",
@@ -87,6 +95,11 @@ const configs = {
     storageKey: "darija-genie:interaction-modes",
     fallback: "text",
     multiple: true,
+    // A picture instead of the round icon (Figma: Interaction screen).
+    artwork: interactionArtwork,
+    // Nearly square, so it is wider than the others at the same height. 387px
+    // high is 384px wide, which leaves the choices their full width.
+    artworkHeight: "lg:h-[clamp(16rem,70dvh,24.1875rem)]",
     options: [
       {
         value: "text",
@@ -128,27 +141,20 @@ export default function PreferenceScreen({
   return (
     <main className="flex min-h-svh items-center justify-center bg-background px-6 py-10 text-foreground">
       <div className="flex w-full max-w-4xl flex-col items-center gap-10 lg:flex-row lg:justify-center lg:gap-16">
-        {"artwork" in config ? (
-          // The height follows the screen, like the theme screen's lamp:
-          // clamp(min, preferred, max), where dvh is the visible height.
-          // - Stacked (phones, tablets): 30% of the height, 128–300px, so
-          //   the choices below still fit.
-          // - Beside the choices (lg, 1024px and up): 70%, up to 560px.
-          // The width follows from the picture's shape.
-          <OnboardingArtwork
-            artwork={config.artwork}
-            className="h-[clamp(8rem,30dvh,18.75rem)] w-auto lg:h-[clamp(16rem,70dvh,35rem)]"
-          />
-        ) : (
-          // The interaction screen has no picture yet, so it keeps its icon.
-          <div className="flex size-44 shrink-0 items-center justify-center rounded-full bg-info text-primary shadow-sm md:size-52">
-            <MessageIcon
-              aria-hidden="true"
-              className="size-20 md:size-24"
-              strokeWidth={1.4}
-            />
-          </div>
-        )}
+        {/* The height follows the screen, like the theme screen's lamp:
+            clamp(min, preferred, max), where dvh is the visible height.
+            - Stacked (phones, tablets): 30% of the height, 128–300px, so
+              the choices below still fit.
+            - Beside the choices (lg, 1024px and up): 70%, up to each
+              picture's own limit (`artworkHeight`).
+            The width follows from the picture's shape. */}
+        <OnboardingArtwork
+          artwork={config.artwork}
+          className={cn(
+            "h-[clamp(8rem,30dvh,18.75rem)] w-auto",
+            config.artworkHeight
+          )}
+        />
 
         <section className="w-full max-w-md">
           <h1 className="text-center text-2xl font-medium tracking-wide text-foreground md:text-left">
